@@ -1,0 +1,617 @@
+{
+ "title": "Neonatology Revision I — Prematurity, Resuscitation, RDS, Sepsis & Jaundice",
+ "retests": {
+  "101": {
+   "stage": "R3",
+   "from": "Day 5 Q34 — DOPE equipment disconnection"
+  },
+  "102": {
+   "stage": "R3",
+   "from": "Day 6 Q60 — G6PD neonatal unconjugated jaundice with DAT-negative hemolysis"
+  },
+  "103": {
+   "stage": "R3",
+   "from": "Day 5 Q53 — Jensen BPD grade"
+  },
+  "104": {
+   "stage": "R3",
+   "from": "Day 10 Q47 — GIR to dextrose concentration"
+  }
+ },
+ "calc_items": [
+  {
+   "title": "Corrected age",
+   "question": "A baby born at 30 weeks' gestation is now 18 weeks old (chronological age). Calculate the corrected age.",
+   "working": "18 − (40 − 30) = 8 weeks corrected age.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 8,
+     "unit": "weeks"
+    }
+   ]
+  },
+  {
+   "title": "Percent weight loss",
+   "question": "Birth weight 3.2 kg; day-3 weight 2.88 kg. Calculate the percentage weight loss.",
+   "working": "(3.2 − 2.88)/3.2 × 100 = 10%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 10,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Glucose infusion rate",
+   "question": "A 2-kg infant receives D10W at 6 mL/h. Calculate the glucose infusion rate.",
+   "working": "GIR = % dextrose × mL/h ÷ (6 × kg) = 10 × 6 ÷ (6 × 2) = 5 mg/kg/min (equivalently 100 mg/mL × 6 ÷ (2 × 60)).",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 5,
+     "unit": "mg/kg/min"
+    }
+   ]
+  },
+  {
+   "title": "Rate of bilirubin rise",
+   "question": "TSB is 9 mg/dL at 20 hours and 12 mg/dL at 26 hours. Calculate the rate of rise.",
+   "working": "(12 − 9)/(26 − 20) = 0.5 mg/dL/h.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 0.5,
+     "unit": "mg/dL/h"
+    }
+   ]
+  },
+  {
+   "title": "Oxygenation index",
+   "question": "MAP 12 cmH2O, FiO2 0.6, PaO2 60 mmHg. Calculate the oxygenation index = MAP × FiO2 × 100 / PaO2.",
+   "working": "12 × 0.6 × 100/60 = 12.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 12,
+     "unit": ""
+    }
+   ]
+  }
+ ],
+ "question_fixes": {
+  "10": {
+   "question": "A 30-week neonate has recurrent apnoea. What contributes to apnoea of prematurity?",
+   "why": "irrelevant \"soft cranium\" detail in the stem"
+  },
+  "39": {
+   "options": {
+    "A": "An advanced airway (endotracheal tube or laryngeal mask) once compressions begin"
+   },
+   "why": "keyed option \"an effective secured airway when feasible\" was vague"
+  }
+ },
+ "added_why_not": {
+  "1": {
+   "A": "Early term is 37+0 to 38+6 weeks; a baby born at 33+4 weeks is still preterm.",
+   "B": "Extremely preterm means birth before 28+0 weeks; 33+4 weeks is well beyond that cut-off.",
+   "D": "Very preterm covers 28+0 to 31+6 weeks; 33+4 weeks falls in the moderate preterm band of 32+0 to 33+6 weeks."
+  },
+  "2": {
+   "A": "Term starts at 37+0 weeks; 29+2 weeks is far short of that.",
+   "C": "Moderate preterm is 32+0 to 33+6 weeks; 29+2 weeks falls in the very preterm band of 28+0 to 31+6 weeks.",
+   "D": "Late preterm is 34+0 to 36+6 weeks; 29+2 weeks is much more immature."
+  },
+  "3": {
+   "A": "Early term begins at 37+0 weeks; a 35-week baby is still preterm.",
+   "B": "Post-term means 42+0 weeks or more, the opposite end of the gestational range.",
+   "D": "Very preterm is 28+0 to 31+6 weeks; 35 weeks falls in the late preterm band of 34+0 to 36+6 weeks."
+  },
+  "4": {
+   "B": "Full term is 39+0 to 40+6 weeks; a 38-week baby falls in the early term band of 37+0 to 38+6 weeks.",
+   "C": "Post-term means 42+0 weeks or more, not 38 weeks.",
+   "D": "Late preterm ends at 36+6 weeks; a 38-week baby has reached early term."
+  },
+  "5": {
+   "A": "Birth before 34 weeks covers very and moderate preterm babies as well; 34 weeks is the lower limit of late preterm.",
+   "B": "Birth before 32 weeks defines very preterm (which includes extremely preterm babies); extremely preterm is specifically before 28 weeks.",
+   "C": "Birth before 37 weeks defines preterm birth in general, not the extremely preterm subgroup."
+  },
+  "6": {
+   "A": "LBW (under 2500 g) is true, but 1350 g is also under 1500 g, so the more specific class is VLBW.",
+   "B": "ELBW means under 1000 g; 1350 g is above that cut-off.",
+   "D": "Normal birth weight is 2500 g or more; 1350 g is well below that."
+  },
+  "7": {
+   "A": "LBW (under 2500 g) is true, but calling the baby only LBW ignores the stricter ELBW cut-off of under 1000 g that 850 g meets.",
+   "B": "VLBW (under 1500 g) is true, but 850 g is also under 1000 g, so the most specific class is ELBW.",
+   "C": "Normal birth weight is 2500 g or more; 850 g is far below that."
+  },
+  "8": {
+   "A": "Blood glucose screens for hypoglycaemia, which SGA babies are prone to, but it does not define SGA.",
+   "B": "Weight alone defines LBW, not SGA; you need the gestation (and sex) to know where the weight falls on the centile chart.",
+   "D": "The APGAR score measures how well the baby adapts right after birth, not how big it is for its gestation."
+  },
+  "9": {
+   "B": "Pyloric stenosis typically presents at 3 to 6 weeks of age with projectile non-bilious vomiting, not with desaturation during feeds.",
+   "C": "Congenital hypothyroidism can cause poor feeding, but it is not present 'in every case' and does not explain desaturation during feeds.",
+   "D": "Intussusception mainly affects infants aged 6 to 36 months, with colicky pain and red-currant jelly stools, not feeding desaturation in a newborn."
+  },
+  "10": {
+   "A": "Pyloric stenosis is a cause of vomiting in early infancy and has nothing to do with central apnea.",
+   "B": "Pulmonary embolism is rare in neonates and is not a mechanism of apnea of prematurity, let alone 'in all cases'.",
+   "C": "PDA closure does not cause apnea; apnea of prematurity is due to an immature brainstem respiratory drive."
+  },
+  "11": {
+   "A": "Convection is heat loss to moving air; drying a wet baby prevents evaporative loss, not convective loss.",
+   "B": "Radiation is heat loss to cooler objects nearby without contact; it does not depend on whether the skin is wet.",
+   "C": "Conduction is heat loss through direct contact with a colder surface, not through amniotic fluid evaporating from the skin."
+  },
+  "12": {
+   "A": "Evaporation is heat loss from wet skin; the problem here is skin touching a cold surface.",
+   "C": "Breathing loses some heat (partly by evaporation), but it is not the main route when a baby lies on a cold scale.",
+   "D": "Radiation needs no contact; lying directly on a cold scale is conduction."
+  },
+  "13": {
+   "A": "Evaporation needs moisture on the skin; this stem describes heat lost to a nearby cold surface.",
+   "C": "Metabolism produces heat (for example, through brown fat); it is not a way of losing heat.",
+   "D": "Conduction needs direct contact, but the stem says the baby is not touching the window."
+  },
+  "14": {
+   "A": "Evaporation needs wet skin; the stem describes moving cool air, which causes convective loss.",
+   "B": "Conduction needs contact with a cold solid surface, not air currents.",
+   "D": "Radiation is heat lost to nearby cold objects without contact; air currents carrying heat away is convection."
+  },
+  "15": {
+   "B": "Late preterm babies with documented hypoglycaemia and an unstable temperature are not transitioning normally and need active treatment.",
+   "C": "Plain water gives no calories and risks hyponatraemia; hypoglycaemia needs feeds or IV dextrose according to glucose levels.",
+   "D": "Holding feeds for 24 hours makes hypoglycaemia worse; early, frequent feeding (or IV dextrose if needed) is the right approach."
+  },
+  "16": {
+   "A": "Macrosomia means an overgrown baby, not a growth-restricted one.",
+   "C": "Head sparing means the head stays near normal while weight drops; it does not mean hydrocephalus.",
+   "D": "Post-term babies can show wasting, but a preserved head with low weight is the classic sign of asymmetric FGR from placental insufficiency."
+  },
+  "17": {
+   "A": "Hirschsprung disease is linked to term babies and to Down syndrome, not to prematurity, and certainly not in all cases.",
+   "B": "Neonatal appendicitis is extremely rare and has no specific link with severe prematurity.",
+   "D": "Pyloric stenosis typically affects term-born male infants at 3 to 6 weeks and is not specific to preterm babies."
+  },
+  "18": {
+   "A": "Delayed cord clamping does not remove the need for resuscitation; a non-vigorous baby still needs prompt initial steps and PPV.",
+   "C": "In preterm babies it is linked to less IVH and fewer transfusions, but it does not prevent every case of IVH.",
+   "D": "Delayed cord clamping has no role in treating sepsis."
+  },
+  "19": {
+   "A": "A 25-week baby loses a lot of water through its thin skin, so evaporative losses are high, not low.",
+   "C": "Extremely preterm babies have thin, poorly keratinised skin, which is the reverse of this option.",
+   "D": "Brown fat builds up in the third trimester, so a 25-week baby has very little of it."
+  },
+  "20": {
+   "A": "Birth weight is a mass, not an age; you cannot subtract it from chronological age.",
+   "B": "Weight divided by length is a body-proportion index (like the ponderal index), not an age correction.",
+   "D": "Corrected age subtracts the weeks of prematurity (40 minus gestation at birth) from chronological age; adding gestation is wrong."
+  },
+  "21": {
+   "A": "Routine tracheal suction is no longer recommended (even with meconium) and delays ventilation.",
+   "C": "Sodium bicarbonate is not routinely used in delivery-room resuscitation; the core problem is not enough ventilation.",
+   "D": "Compressions come only if HR stays under 60/min after 30 seconds of effective PPV; ventilation always comes first."
+  },
+  "22": {
+   "A": "Compressions are indicated only for HR under 60/min after 30 seconds of effective ventilation; at 80/min the baby needs PPV.",
+   "B": "Watching and waiting is not appropriate; apnea or HR under 100/min after initial steps needs PPV within the first minute.",
+   "D": "Atropine has no role in neonatal resuscitation; neonatal bradycardia is due to hypoxia and responds to ventilation."
+  },
+  "23": {
+   "A": "Blow-by oxygen does not help a baby with HR under 60/min despite effective ventilation; compressions with PPV are indicated.",
+   "B": "Oral glucose plays no part in managing persistent bradycardia during resuscitation.",
+   "D": "Stopping ventilation would be fatal; ventilation continues, now coordinated with compressions."
+  },
+  "24": {
+   "A": "15:2 is the two-rescuer ratio for infant and child CPR, not for newborns in the delivery room.",
+   "C": "30:2 is the single-rescuer and adult ratio, not the neonatal 3:1.",
+   "D": "5:1 is an outdated ratio; neonatal resuscitation uses 3 compressions to 1 breath (90 compressions and 30 breaths per minute)."
+  },
+  "25": {
+   "B": "Compressions are given over the sternum, not the costal margin, which risks rib and organ injury.",
+   "C": "Pressing on the upper abdomen does not compress the heart and can injure the liver.",
+   "D": "Pressing on the xiphoid risks liver injury; compressions go on the lower third of the sternum, just below the nipple line."
+  },
+  "26": {
+   "A": "Crying after 10 minutes is a late and non-specific sign; a rising HR shows effective ventilation within seconds.",
+   "B": "Passing stool has no link to whether ventilation is working.",
+   "D": "Skin colour is unreliable in newborns; SpO2 and especially heart rate are the measures to follow."
+  },
+  "27": {
+   "A": "Stopping support in a baby who needs ventilation is wrong; absent chest rise calls for ventilation corrective steps (MR SOPA).",
+   "B": "Phototherapy treats jaundice and has no role in the delivery room.",
+   "C": "Antibiotics may be needed later if sepsis is suspected, but they do not fix ineffective ventilation."
+  },
+  "28": {
+   "A": "10% oxygen is below room air and would be hypoxic; it is never used.",
+   "C": "100% oxygen at the start increases oxidative injury and mortality in term babies; start with 21% and titrate.",
+   "D": "50% is not the standard starting level for term babies; 21-30% is used for preterm babies, and FiO2 is titrated to SpO2 targets."
+  },
+  "29": {
+   "A": "The left foot shows postductal saturation, which may be lower if blood shunts through the ductus.",
+   "B": "The umbilical stump is not a pulse-oximetry site.",
+   "D": "The lower limbs are postductal; preductal saturation is measured on the right hand or wrist."
+  },
+  "30": {
+   "A": "Phototherapy treats hyperbilirubinaemia and plays no part in cardiac arrest.",
+   "B": "Diuretics are not part of the neonatal resuscitation algorithm.",
+   "D": "Oral iron treats or prevents anaemia and does nothing for acute bradycardia."
+  },
+  "31": {
+   "A": "Warmth and the initial assessment are still recommended for every newborn, including those with meconium.",
+   "B": "Prompt PPV for an apneic baby is the main recommendation; it should not be delayed for suction.",
+   "C": "Heart-rate monitoring guides every step of resuscitation and is still recommended."
+  },
+  "32": {
+   "A": "Coronary occlusion is a rare cause in newborns; nearly all bradycardia at birth is due to hypoxia.",
+   "B": "Hyperthyroidism causes a fast heart rate, not a slow one.",
+   "D": "Hypocalcaemia is not a routine cause of bradycardia at birth, let alone 'invariably'."
+  },
+  "33": {
+   "A": "Epinephrine is only for HR under 60/min despite effective ventilation and compressions, not for a vigorous baby.",
+   "B": "A vigorous baby with a good cry has a normal heart rate; compressions are not indicated.",
+   "D": "Intubation is not indicated for a vigorous baby, even one born through meconium."
+  },
+  "34": {
+   "A": "Compressions come only after assessment and 30 seconds of effective PPV; they are never the first step.",
+   "B": "Phototherapy and glucose are not part of the initial resuscitation sequence.",
+   "C": "Supporting breathing comes first; antibiotics can be started later if needed."
+  },
+  "35": {
+   "A": "Bathing straight after birth causes heavy evaporative heat loss and is contraindicated.",
+   "C": "A cold infusion would cause more hypothermia; therapeutic cooling is only for term HIE babies under protocol.",
+   "D": "For babies under 32 weeks, put them straight into a plastic wrap or bag without drying; leaving them to air-dry causes heavy evaporative loss."
+  },
+  "36": {
+   "A": "Weighing can wait; an apneic baby needs PPV within the first minute.",
+   "C": "Vitamin K is routine prophylaxis that can be given after stabilisation.",
+   "D": "Hearing screening is done before discharge, not during resuscitation."
+  },
+  "37": {
+   "A": "Better oxygenation means ventilation is getting through, so the airway is open.",
+   "B": "A baby breathing on its own does not have an obstructed airway.",
+   "D": "A rising HR is the best sign that ventilation is working, which argues against obstruction."
+  },
+  "38": {
+   "A": "Volume boluses are not routine; they are for suspected blood loss or hypovolaemia that does not respond to other steps.",
+   "B": "Oral glucose does not correct hypovolaemic shock and is unsafe in an unstable baby.",
+   "C": "Diuretics would reduce intravascular volume further and are contraindicated in hypovolaemia."
+  },
+  "39": {
+   "B": "Babies who need compressions are profoundly compromised and need ventilation support.",
+   "C": "Nasal cannula does not deliver positive-pressure breaths and cannot support a baby who needs compressions.",
+   "D": "Ventilation without PPV is not ventilation; also, FiO2 should be raised to 100% once compressions start."
+  },
+  "40": {
+   "B": "Aspirin has no role in newborn post-resuscitation care.",
+   "C": "Babies who needed resuscitation are at risk of hypoglycaemia, HIE and organ dysfunction, and need close monitoring.",
+   "D": "Keeping the temperature normal (or cooling under protocol for HIE) is a key part of post-resuscitation care."
+  },
+  "41": {
+   "A": "TTN is usually seen in term or near-term babies (often after caesarean) with hyperinflation and fluid in the fissures, not in a 29-week baby with ground-glass lungs.",
+   "B": "Bronchiolitis is a viral infection of older infants and does not cause respiratory distress right after birth.",
+   "D": "Congenital lobar emphysema causes one hyperlucent, overinflated lobe, not diffuse ground-glass opacity."
+  },
+  "42": {
+   "A": "A foreign body is a cause of airway obstruction in toddlers and has nothing to do with preterm RDS.",
+   "C": "RDS is caused by too little surfactant, not too much.",
+   "D": "Cardiac tamponade is a cause of obstructive shock and is not part of the cause of RDS."
+  },
+  "43": {
+   "A": "Stopping support in a baby who is getting worse is dangerous; CPAP failure calls for escalation.",
+   "B": "Phototherapy thresholds are unrelated to worsening respiratory distress.",
+   "D": "Iron dosing is irrelevant to acute respiratory deterioration."
+  },
+  "44": {
+   "A": "Maternal loop diuretics do not speed up fetal lung maturity.",
+   "C": "Low-dose aspirin is used earlier in pregnancy to prevent pre-eclampsia; it does not reduce RDS.",
+   "D": "Vitamin C does not mature fetal lungs; antenatal corticosteroids are the proven treatment."
+  },
+  "45": {
+   "B": "Hyperinflation fits TTN or meconium aspiration; RDS causes low lung volumes.",
+   "C": "A single hyperlucent lobe suggests congenital lobar emphysema or air trapping, not the diffuse changes of RDS.",
+   "D": "A large pleural effusion suggests hydrops or chylothorax; it is not a feature of RDS."
+  },
+  "46": {
+   "B": "ECMO is a last-resort therapy for refractory respiratory failure, not first-line support for RDS.",
+   "C": "Leaving a preterm baby in respiratory distress without support is unsafe; early CPAP is recommended.",
+   "D": "HFOV is a rescue or selective mode of ventilation, not routine first-line support for spontaneously breathing babies."
+  },
+  "47": {
+   "A": "Congenital hypothyroidism develops slowly and does not cause sudden asymmetry or collapse.",
+   "B": "Physiological jaundice does not cause acute cardiorespiratory collapse.",
+   "C": "Feeding intolerance does not explain sudden asymmetric chest signs, severe desaturation and hypotension on positive pressure."
+  },
+  "48": {
+   "A": "CPAP does not make surfactant appear instantly; it helps keep alveoli open while endogenous surfactant builds up.",
+   "C": "CPAP does not protect against infection; the nasal interface can even cause local injury.",
+   "D": "CPAP may lower the FiO2 a baby needs, but it does not remove the risk of oxygen toxicity."
+  },
+  "49": {
+   "A": "High tidal volumes cause volutrauma; lung-protective ventilation uses about 4 to 6 mL/kg.",
+   "B": "Repeated intubations cause airway trauma and lung injury, so they should be avoided.",
+   "C": "Unrestricted oxygen promotes BPD and ROP; FiO2 should be titrated to target saturations."
+  },
+  "50": {
+   "A": "Surfactant can improve compliance within minutes, so settings often need weaning quickly.",
+   "C": "Surfactant improves compliance; it does not worsen it.",
+   "D": "Better compliance with unchanged pressures increases the risk of pneumothorax rather than preventing it."
+  },
+  "51": {
+   "A": "Pulmonary hypoplasia is a separate condition (for example, with CDH or oligohydramnios), not a feature that points to TTN.",
+   "B": "Low lung volumes with ground-glass opacity are typical of RDS, not TTN.",
+   "C": "Severe surfactant deficiency is a feature of preterm RDS, not of a term baby after caesarean."
+  },
+  "52": {
+   "A": "Milia are harmless keratin cysts on the face and cause no respiratory or systemic illness.",
+   "B": "Neonatal acne is a harmless skin condition with no link to respiratory distress.",
+   "C": "Erythema toxicum is a harmless rash in well babies and does not mimic RDS."
+  },
+  "53": {
+   "A": "Anaemia reduces oxygen-carrying content, not CO2 clearance; it would not by itself raise PaCO2 in a ventilated neonate.",
+   "B": "Hyperbilirubinaemia has no direct effect on CO2 elimination and does not explain a rising PaCO2.",
+   "D": "Improved ventilation would lower PaCO2; a rising PaCO2 means alveolar minute ventilation (tidal volume x rate) has fallen."
+  },
+  "54": {
+   "A": "PEEP does not replace ventilator rate; rate and tidal volume govern minute ventilation and CO2 removal, while PEEP holds end-expiratory volume.",
+   "B": "PEEP (or CPAP) can reduce obstructive apnoea, but it cannot prevent all apnoeas, especially central apnoea of prematurity.",
+   "D": "PEEP has no role in bilirubin clearance; that depends on phototherapy, hepatic conjugation and stooling."
+  },
+  "55": {
+   "A": "Congenital cataract is an in-utero developmental or infective (e.g. rubella) defect, not a consequence of postnatal ventilation; oxygen exposure is linked to ROP instead.",
+   "C": "Hypertrophic pyloric stenosis is unrelated to ventilation or oxygen; it is linked to male sex, family history and macrolide exposure.",
+   "D": "Necrotising fasciitis is a rare soft-tissue infection, not an expected sequel of ventilation, and the word invariably makes it plainly false."
+  },
+  "56": {
+   "B": "APGAR is a retrospective summary score and is not used to guide resuscitation steps or oxygen titration.",
+   "C": "Serum bilirubin has no role in delivery-room oxygen decisions.",
+   "D": "Visual assessment of colour is unreliable for judging oxygenation; NRP uses right-hand preductal SpO2 against minute-specific targets."
+  },
+  "57": {
+   "A": "Neonatal acne is a benign skin condition and has nothing to do with hypoxaemia or a saturation gradient.",
+   "B": "G6PD deficiency causes haemolysis and jaundice, not a pre- to postductal saturation difference.",
+   "D": "Reflux does not produce a pre/postductal gradient; a difference of more than about 3-5% points to right-to-left ductal shunting, as in PPHN."
+  },
+  "58": {
+   "A": "Room air in a stable infant avoids excess oxygen and does not add oxygen toxicity risk.",
+   "C": "Weaning excess oxygen early lowers exposure to hyperoxia and so reduces, not increases, oxidative injury.",
+   "D": "Targeted SpO2 monitoring is how hyperoxia is avoided; it protects against oxygen toxicity."
+  },
+  "59": {
+   "B": "TEF is a congenital malformation present from birth, not a later outcome of ventilation, and invariably makes this false.",
+   "C": "Croup is an acute viral laryngotracheitis of older infants and toddlers, not the chronic lung outcome expected after prolonged preterm ventilation.",
+   "D": "Bronchiolitis obliterans is a rare post-infectious or post-transplant disease and is not present from birth; the expected outcome here is BPD."
+  },
+  "60": {
+   "A": "Periodic breathing during sleep is a benign immature respiratory pattern without retractions or lung disease.",
+   "C": "Normal breathing between pauses fits isolated apnoea of prematurity, not surfactant deficiency, which causes continuous distress.",
+   "D": "A normal lung examination without distress argues against RDS, which presents with grunting, retractions and a diffuse ground-glass chest X-ray."
+  },
+  "61": {
+   "A": "Maternal myopia has no link with neonatal infection.",
+   "B": "Maternal iron supplementation is routine antenatal care and does not raise early-onset sepsis risk.",
+   "D": "A past appendectomy is not a risk factor; EOS risk comes from intra-amniotic infection, GBS colonisation, prolonged rupture of membranes and prematurity."
+  },
+  "62": {
+   "A": "Physiological transition does not cause sustained hypothermia, lethargy and poor feeding; calling it transition risks missing sepsis.",
+   "C": "Teething does not occur in newborns and does not cause systemic signs.",
+   "D": "Poor feeding together with hypothermia and lethargy is not normal variation; these nonspecific signs are classic red flags for neonatal sepsis."
+  },
+  "63": {
+   "A": "Stool occult blood is not used to diagnose sepsis and cannot identify the pathogen.",
+   "C": "A urine dipstick alone cannot identify the organism; urine culture is low-yield in early-onset sepsis, and blood culture is the key specimen.",
+   "D": "The Widal test is for enteric fever, has no role in neonatal sepsis, and is unreliable even in older children."
+  },
+  "64": {
+   "A": "Routine vancomycin is not first-line for EOS, which is mainly caused by GBS and E. coli (ampicillin plus gentamicin), and overuse drives resistance.",
+   "B": "Widal titre has no role in neonatal sepsis and cannot guide antibiotic choice.",
+   "D": "Resistance patterns differ widely between units and countries, so a single regimen for every setting ignores the local antibiogram."
+  },
+  "65": {
+   "A": "Fever is often absent in neonatal sepsis, and waiting for it delays treatment of shock.",
+   "B": "Cultures take 24-48 hours or more; in a shocked neonate antibiotics must start right after cultures are drawn, not after they turn positive.",
+   "C": "Discharging a newborn with poor perfusion and suspected sepsis is unsafe; this baby needs resuscitation and intensive care."
+  },
+  "66": {
+   "A": "Fourteen days of antibiotics for every at-risk but well infant is overtreatment; risk calculators or serial observation avoid unnecessary exposure.",
+   "C": "Ignoring maternal risk factors misses early-onset sepsis that can show up after birth; these infants need structured observation.",
+   "D": "The Widal test has no role in neonatal sepsis assessment."
+  },
+  "67": {
+   "B": "Escalating automatically in a well infant with negative cultures is poor stewardship and exposes the baby to needless broad-spectrum antibiotics.",
+   "C": "A negative culture from an adequate sample, together with a well infant, is key evidence for stopping antibiotics at 36-48 hours; ignoring it causes overtreatment.",
+   "D": "Twenty-one days is a course for complicated meningitis, not for a culture-negative well infant, in whom stopping early is usually right."
+  },
+  "68": {
+   "A": "Kernig sign is unreliable in neonates and is usually absent, so relying only on it misses meningitis.",
+   "B": "Rhinorrhoea is not a sign of neonatal meningitis.",
+   "D": "Photophobia cannot be judged in a neonate, who instead shows seizures, lethargy, irritability or a bulging fontanelle."
+  },
+  "69": {
+   "B": "Persistent bacteraemia demands more evaluation (repeat cultures, echo, imaging, line review), not less.",
+   "C": "Positive cultures on treatment are the opposite of cure and point to treatment failure or a hidden focus.",
+   "D": "Phototherapy treats hyperbilirubinaemia and plays no part in managing bacteraemia."
+  },
+  "70": {
+   "A": "Vibrio cholerae causes secretory diarrhoea and is not a cause of central-line infection in the NICU.",
+   "B": "Plasmodium vivax causes malaria, which is rare in neonates and not linked to catheters.",
+   "C": "Bordetella pertussis causes respiratory illness in young infants, not catheter-associated bloodstream infection."
+  },
+  "71": {
+   "B": "CRP is a nonspecific acute-phase protein and cannot identify an organism; only culture or molecular tests do that.",
+   "C": "CRP does not replace blood culture; it is used serially to support decisions, especially about stopping antibiotics.",
+   "D": "CRP does rise in infection, though it lags by 12-24 hours; it is not useless, just not definitive on its own."
+  },
+  "72": {
+   "B": "Antifungals are not indicated for a likely bacterial contaminant in a well infant; they are for proven or strongly suspected invasive candidiasis.",
+   "C": "Ignoring all positive cultures risks missing true bacteraemia; each one needs judgement based on organism, timing and clinical state.",
+   "D": "Treating a likely contaminant as definite disease leads to unnecessary antibiotics; a repeat culture and clinical review should decide first."
+  },
+  "73": {
+   "A": "Sharing unsterilised equipment spreads infection and increases late-onset sepsis.",
+   "B": "Daily review of whether each line is needed is a core part of central-line bundles; skipping it raises CLABSI risk.",
+   "C": "Routine unnecessary antibiotics select resistant organisms and fungi and are linked to NEC and death; they are not prevention."
+  },
+  "74": {
+   "B": "Hypoglycaemia needs correcting within minutes to prevent brain injury; culture results are irrelevant to the timing.",
+   "C": "Phototherapy treats jaundice and does nothing for hypoglycaemia.",
+   "D": "Withholding glucose in a hypoglycaemic septic neonate is dangerous; a dextrose bolus and infusion with monitoring are needed."
+  },
+  "75": {
+   "A": "Stool microscopy does not assess the CNS and cannot diagnose meningitis.",
+   "B": "The Widal test is for enteric fever and has no role in diagnosing meningitis.",
+   "C": "Serum ferritin is a nonspecific marker and cannot confirm or exclude meningitis; CSF cell count, glucose, protein and culture are needed."
+  },
+  "76": {
+   "B": "Bilirubin does not reflect tissue perfusion.",
+   "C": "Head circumference is a growth measure and does not reflect circulatory status.",
+   "D": "A hearing screen is a routine developmental screen and has nothing to do with assessing shock."
+  },
+  "77": {
+   "A": "Apnoea with bradycardia needs continuous cardiorespiratory monitoring at once; delaying it is unsafe.",
+   "B": "Waiting for culture leaves life-threatening apnoea untreated; airway and breathing support come first, alongside antibiotics.",
+   "D": "Oral feeds are unsafe in an apnoeic, bradycardic septic neonate because of aspiration risk; IV fluids and support are needed."
+  },
+  "78": {
+   "A": "Broad-spectrum antibiotics do cause harm, including resistance, fungal infection, NEC and higher mortality with prolonged courses.",
+   "B": "Prolonged empirical antibiotics are linked to more NEC in preterm infants, not to its prevention.",
+   "C": "Antibiotics do not improve growth in neonates, and disrupting the microbiome may harm later outcomes."
+  },
+  "79": {
+   "B": "A normal WBC count does not exclude neonatal sepsis or meningitis; an unstable febrile neonate with a bulging fontanelle must not be discharged.",
+   "C": "Antipyretics only treat the fever and leave probable meningitis untreated.",
+   "D": "Antibiotics should not be delayed for CT; in suspected meningitis empirical therapy starts at once and imaging follows when indicated."
+  },
+  "80": {
+   "A": "Maternal diet is irrelevant to catheter-related bloodstream infection.",
+   "C": "Bilirubin does not help assess a possible device-related infection.",
+   "D": "The APGAR score reflects condition at birth and has no bearing on late-onset line sepsis."
+  },
+  "81": {
+   "B": "Jaundice in the first 24 hours is pathological until proven otherwise (haemolysis, sepsis), so it cannot be assumed physiological.",
+   "C": "Discharging without review risks fast-rising haemolytic hyperbilirubinaemia and kernicterus.",
+   "D": "Sunlight is not a reliable or safe treatment and is never a substitute for measuring bilirubin."
+  },
+  "82": {
+   "A": "Delta bilirubin is conjugated bilirubin covalently bound to albumin; it does not cross the blood-brain barrier.",
+   "C": "Conjugated bilirubin is water-soluble and does not cause kernicterus.",
+   "D": "Urobilinogen is a gut-derived bilirubin breakdown product excreted in urine and stool; it is not neurotoxic."
+  },
+  "83": {
+   "A": "Gilbert syndrome causes mild unconjugated hyperbilirubinaemia with normal stools and urine.",
+   "B": "Breast-milk jaundice is unconjugated, with normal yellow stools and pale urine.",
+   "C": "Physiological jaundice is unconjugated and never causes acholic stools or dark urine, which signal cholestasis needing urgent biliary atresia work-up."
+  },
+  "84": {
+   "A": "Phototherapy does not replace or induce hepatic enzymes; it acts on bilirubin in the skin.",
+   "B": "Phototherapy does not increase red-cell production.",
+   "D": "Phototherapy is not dialysis and does not remove conjugated bilirubin; it converts unconjugated bilirubin into lumirubin and photoisomers that are excreted without conjugation."
+  },
+  "85": {
+   "A": "Maternal age is not used in phototherapy thresholds.",
+   "C": "Weight alone is not the basis; AAP 2022 uses gestational age, postnatal age in hours and neurotoxicity risk factors.",
+   "D": "Blood group incompatibility may signal haemolysis risk, but it does not set the threshold by itself."
+  },
+  "86": {
+   "A": "A positive DAT with anaemia points to antibody-mediated haemolysis, so physiological jaundice is not an adequate explanation.",
+   "B": "Congenital hypothyroidism prolongs unconjugated jaundice but does not cause a positive DAT or anaemia from haemolysis.",
+   "D": "Breast-milk jaundice is DAT-negative and causes no anaemia."
+  },
+  "87": {
+   "A": "G6PD deficiency does not increase albumin binding; reduced binding (acidosis, displacing drugs) would increase risk instead.",
+   "B": "G6PD deficiency does not cause excess bile drainage.",
+   "C": "G6PD-deficient neonates often have impaired conjugation (e.g. with Gilbert UGT1A1 variants), not increased conjugation."
+  },
+  "88": {
+   "A": "Sneezing is a normal newborn reflex to clear the nose and not a sign of encephalopathy.",
+   "B": "Normal feeding and tone argue against acute bilirubin encephalopathy, which shows lethargy, hypotonia then hypertonia or retrocollis, and poor suck.",
+   "C": "Diaper rash is a skin finding and has no neurological significance."
+  },
+  "89": {
+   "A": "Sunlight is uncontrolled and unreliable and is not used at escalation thresholds.",
+   "B": "Oral water does not lower bilirubin and may reduce milk intake; it has no role.",
+   "C": "Delaying a week at an exchange-level bilirubin risks kernicterus; escalation must be urgent."
+  },
+  "90": {
+   "A": "Breastfeeding should usually continue, with support; stopping it is not routinely needed and may harm lactation.",
+   "B": "Water or dextrose supplements do not lower bilirubin and may reduce milk intake; milk promotes stooling.",
+   "D": "Feeding does affect bilirubin: poor intake increases enterohepatic circulation and worsens hyperbilirubinaemia."
+  },
+  "91": {
+   "A": "Conjugated hyperbilirubinaemia at 3 weeks is never normal and must not be dismissed without tests.",
+   "B": "Breast-milk jaundice is unconjugated; diagnosing it without fractionation can miss biliary atresia, where outcome depends on early Kasai surgery.",
+   "D": "Phototherapy does not treat conjugated hyperbilirubinaemia and may cause bronze baby syndrome; the cause must be found."
+  },
+  "92": {
+   "A": "If both mother and infant are group O, there is no A or B antigen on the fetal red cells for maternal antibodies to target.",
+   "B": "When both are AB, the mother has no anti-A or anti-B antibodies, so ABO haemolysis cannot occur.",
+   "C": "Rh haemolytic disease needs an Rh-negative sensitised mother with an Rh-positive fetus; if both are Rh positive there is no Rh incompatibility."
+  },
+  "93": {
+   "A": "Reticulocytosis with a rapidly rising bilirubin is not physiological; it signals increased red-cell turnover.",
+   "B": "Obstructive cholestasis causes conjugated hyperbilirubinaemia without reticulocytosis.",
+   "C": "Vitamin D deficiency does not cause reticulocytosis or haemolytic jaundice."
+  },
+  "94": {
+   "B": "The eyes must be shielded during phototherapy to prevent possible retinal damage.",
+   "C": "Feeding should continue during phototherapy to maintain hydration and promote bilirubin excretion.",
+   "D": "Repeat bilirubin is needed to confirm response and to decide when to stop."
+  },
+  "95": {
+   "A": "Normal albumin gives good binding capacity and does not lower tolerance; hypoalbuminaemia (below 3 g/dL) is the risk factor.",
+   "B": "Adequate feeding reduces enterohepatic circulation and is protective.",
+   "D": "A well full-term infant has the highest tolerance; lower thresholds apply to preterm, unwell or haemolysing infants."
+  },
+  "96": {
+   "B": "Biliary atresia causes conjugated (direct) hyperbilirubinaemia, not prolonged unconjugated jaundice.",
+   "C": "Meconium aspiration is a respiratory disorder at birth and not a cause of prolonged unconjugated jaundice.",
+   "D": "Maternal fever relates to peripartum infection risk, not to prolonged unconjugated jaundice."
+  },
+  "97": {
+   "A": "Poor intake does not increase albumin binding; dehydration and acidosis if anything reduce effective binding.",
+   "B": "Starvation reduces stooling and bilirubin excretion rather than increasing biliary excretion.",
+   "C": "Poor intake slows gut transit and increases enterohepatic recirculation; this option states the opposite of the true mechanism."
+  },
+  "98": {
+   "A": "Isolated unconjugated hyperbilirubinaemia is the pattern of physiological, breast-milk or haemolytic jaundice, not cholestasis.",
+   "C": "Normal total bilirubin does not define cholestasis; cholestasis is a raised direct fraction (about >1 mg/dL).",
+   "D": "The transient physiological peak is unconjugated at day 3-5 and resolves, unlike cholestasis."
+  },
+  "99": {
+   "A": "Feeding should continue after phototherapy because it helps prevent rebound.",
+   "C": "Discharge regardless of trend ignores rebound risk, which is highest with haemolysis and early-started phototherapy.",
+   "D": "AAP 2022 recommends a rebound bilirubin check, timed by risk, especially with haemolysis."
+  },
+  "100": {
+   "A": "Feeding support is an evidence-based adjunct that complements phototherapy rather than inappropriately replacing it.",
+   "B": "Medical phototherapy is the guideline treatment itself, so it cannot be the inappropriate substitute.",
+   "C": "Exchange transfusion is the guideline escalation when thresholds or encephalopathy signs are reached, not an inappropriate substitute."
+  },
+  "101": {
+   "A": "Displacement means ETT malposition (extubation or main-bronchus intubation); here the tube is not the problem but the circuit is disconnected.",
+   "B": "Obstruction refers to a blocked ETT (secretions, kinking); a visibly disconnected circuit is an equipment fault.",
+   "C": "Pneumothorax gives asymmetric breath sounds and transillumination, but the visible disconnection explains the event and must be fixed first."
+  },
+  "102": {
+   "A": "ABO isoimmune haemolysis is usually DAT-positive (or weakly so); a negative DAT does not prove it, and the family history points to G6PD.",
+   "C": "Biliary atresia causes conjugated hyperbilirubinaemia with pale stools, not severe unconjugated jaundice with anaemia.",
+   "D": "Breast-milk jaundice causes no anaemia and rarely severe early hyperbilirubinaemia; anaemia with family history implies haemolysis."
+  },
+  "103": {
+   "A": "An infant needing 3 L/min nasal cannula at 36 weeks PMA clearly has BPD under Jensen 2019.",
+   "B": "Jensen grade 1 is nasal cannula at 2 L/min or less; 3 L/min exceeds that.",
+   "D": "Jensen grade 3 requires invasive mechanical ventilation, which this infant does not need."
+  },
+  "104": {
+   "A": "3.0 does not result from the correct formula (100 mg/mL x 6 mL/h / 2 kg / 60 = 5); it would need about 3.6 mL/h of D10.",
+   "C": "7.5 would need 9 mL/h of D10 in a 2-kg baby (or D15 at 6 mL/h); it is a calculation slip.",
+   "D": "10.0 comes from forgetting to divide by weight (100 x 6 / 60 = 10 mg/min, not mg/kg/min)."
+  }
+ }
+}

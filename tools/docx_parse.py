@@ -353,7 +353,7 @@ def parse_inline_v5(doc, parts):
     Generic distractor lines ("Distractor audit:", "Option audit:", "Distractor review:", "Other options: …") are dropped.
     """
     paras = [(h, el) for h, els in parts for el in els if el.tag == W + 'p']
-    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$)')   # Days 44–51 variants
+    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|D\d+-Q\d+:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$)')   # Days 44–52 variants
     if not any(keyrx.match(text(el)) for _, el in paras):
         return None
     qs, by, problems, fixed = [], {}, [], []
@@ -366,6 +366,14 @@ def parse_inline_v5(doc, parts):
         m = (re.match(r'^Q(\d+)\s+\[(D\d+-[QR]\d+)\]\s+(\S.+)$', t) or re.match(r'^Q(\d+)\s+\[([^\]]+)\]\s+(\S.+)$', t)
              or re.match(r'^D\d+-[QP](\d+)\s+\[([^\]]+)\]\s+(\S.+)$', t))
         rt = re.match(r'^RT(\d+)\s+\[ERR-D(\d+)-Q(\d+)\]\s+(?![—–-]\s*KEY\b)(\S.+)$', t)
+        # Day 52: heading "RET-D52-01 | source ERR-D5-Q34 | DOPE / equipment failure", stem in the next paragraph
+        r52 = re.match(r'^RET-D\d+-(\d+)\s*\|\s*source\s+(?:ERR|CALC)-D(\d+)-([QC])(\d+)\s*\|\s*(.+)$', t)
+        if r52:
+            src = f"Day {r52[2]} {'Q' if r52[3] == 'Q' else 'C'}{r52[4]} — {r52[5].strip()}"
+            rt = [None, r52[1], None, None, '']
+            rt_src = src
+        else:
+            rt_src = rt and f'Day {rt[2]} Q{rt[3]}'
         if m or rt:
             if m:
                 tag = m[2].strip()      # Day 44 "[PID | High-difficulty]": a level may follow the topic after "|"
@@ -375,12 +383,15 @@ def parse_inline_v5(doc, parts):
                 nbase = max(nbase, cur['num'])
             else:
                 cur = {'num': nbase + int(rt[1]), 'level': '', 'question': rt[4].strip(), 'options': [], 'ans': None, 'core': '',
-                       'why_not': {}, 'retest_from': f'Day {rt[2]} Q{rt[3]}', 'rt': int(rt[1])}
+                       'why_not': {}, 'retest_from': rt_src, 'rt': int(rt[1])}
             if cur['num'] in by:
                 problems.append(f"Q{cur['num']}: numbered twice")
             by[cur['num']] = cur
             qs.append(cur)
             tgt = cur
+            continue
+        if cur is not None and not cur['question'] and not cur['options'] and not re.match(r'^[A-D]\.\s', t):
+            cur['question'] = t.strip()          # Day 52 retest: stem paragraph under the heading
             continue
         mo = cur is not None and len(cur['options']) < 4 and re.match(r'^([A-D])\.\s+(.+)$', t)
         if mo:
@@ -398,6 +409,21 @@ def parse_inline_v5(doc, parts):
             tgt['ans'] = mk[3]
             lev = mk[2].strip()
             tgt['level'] = tgt['level'] or ('High' if lev.lower() == 'high-difficulty' else lev if lev.lower() in LEVELS else '')
+            continue
+        mk = re.match(r'^D\d+-Q(\d+):\s*([A-D])\s*[—–]\s*(.+)$', t)
+        if mk:     # Day 52 key part: "D52-Q001: C — Moderate preterm. Moderate preterm is 32+0 through 33+6 weeks."
+            tgt = by.get(int(mk[1]))
+            if not tgt:
+                problems.append(f'key for unknown Q{mk[1]}')
+                continue
+            tgt['ans'] = mk[2]
+            opt = tgt['options'][int('ABCD'.index(mk[2]))] if len(tgt['options']) == 4 else ''
+            rest = mk[3].strip()
+            if opt and rest.startswith(opt):
+                rest = rest[len(opt):].lstrip('. ').strip()
+            elif opt:
+                fixed.append(f"Q{tgt['num']}: key-part option wording differs from option {mk[2]}")
+            tgt['core'] = rest
             continue
         mk = re.match(r'^RT(\d+)\s*\[ERR-D\d+-Q\d+\]\s*[—–-]\s*KEY ([A-D])\.\s*(.+)$', t)
         if mk:

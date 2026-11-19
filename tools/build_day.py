@@ -44,6 +44,8 @@ RULES = [
     (r'^clinical case examiner interpretations$', 'caseanswers'), (r'^data interpretation station keys$', 'stationanswers'),
     (r'^25 active[ -]recall prompts$|^active recall \(25\)$|^active recall — 1?5 prompts$|^active recall — 25 prompts$', 'recall'),
     (r'^25 rapid revision pearls$|^rapid revision pearls \(25\)$', 'revision'), (r'^fifteen examination traps$|^15 examination traps$|^exam traps \(15\)$', 'pearls'),
+    (r'^five-hour revision workflow$', 'overview'), (r'^original advanced revision paper|^provisional key and question-specific|^four additional source-matched', 'mcq'),   # Day 52
+    (r'^numerical drills \(5\)$', 'calc'), (r'^verified notebook status|^verified arithmetic', 'plan'), (r'^post-edit v4 regression|^medical-source register', 'references'),
     (r'^75 (?:original )?(?:four-option )?mcqs\b', 'mcq'), (r'^five arithmetic drills|^five numerical drills$|^five calculation drills$', 'calc'),   # Days 44–51
     (r'^five-hour (?:plan|schedule|study schedule|learning plan)|^learning objectives and coverage map$|^study plan and objectives$', 'overview'),
     (r'question-level (?:v4 )?(?:audit |release )?ledger|^five stages, six controls|^v6 review and release|^source register and safety limits$|^v4 (?:source and safety register|stage)'
@@ -460,6 +462,11 @@ def build(day, docx, keep_order=False):
                 secs_.append(s_)
                 continue
             for b, x in zip(s_['blocks'], ps_):
+                ma = not x and b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*C0*(\d+)\.\s+(.+)$', b['html'])
+                tg = ma and next((s for s in secs_ if re.match(rf'^Case {int(ma[1])}\b', s['title'])), None)
+                if tg:     # Day 52: answers listed after the cases as "C1. answer" -> hidden under case 1
+                    tg['blocks'].append({'t': 'p', 'html': f'<strong>Answer:</strong> {ma[2]}'})
+                    continue
                 if not x:
                     (secs_[-1]['blocks'] if secs_ else s_['blocks']).append(b)
                     continue
@@ -469,6 +476,18 @@ def build(day, docx, keep_order=False):
                     blocks.append({'t': 'p', 'html': f'<strong>Answer:</strong> {x[0]}'})
                     moved += 1
                 secs_.append({'title': f'Case {k} — {x[1]}' if x[1] else f'Case {k}', 'h1': '', 'blocks': blocks})
+        # Day 52: a "Case solutions" sub-section lists "C1. answer" … -> each answer hidden under its case
+        for s_ in [s for s in secs_ if re.search(r'solutions?$|answers?$', s['title'], re.I)]:
+            keep_ = []
+            for b in s_['blocks']:
+                ma = b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*C(?:ase\s*)?0*(\d+)[.:]\s+(.+)$', b['html'])
+                tg = ma and next((s for s in secs_ if re.match(rf'^Case {int(ma[1])}\b', s['title'])), None)
+                if tg:
+                    tg['blocks'].append({'t': 'p', 'html': f'<strong>Answer:</strong> {ma[2]}'})
+                else:
+                    keep_.append(b)
+            s_['blocks'] = keep_
+        secs_ = [s for s in secs_ if s['blocks'] or not re.search(r'solutions?$|answers?$', s['title'], re.I)]
         pages['cases']['sections'] = secs_
         total_blocks += moved
         # Day 41: case sections titled only by their topic ("Febrile neutropenia") -> "Case N — topic" (topic hidden)
@@ -498,7 +517,11 @@ def build(day, docx, keep_order=False):
                 secs_.append(s_)
                 continue
             for b, x in zip(s_['blocks'], ps_):
-                if x:
+                ma = not x and b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*S0*(\d+) answer:\s*(.+)$', b['html'])
+                tg = ma and next((s for s in secs_ if re.match(rf'^Visual Station {int(ma[1])}\b', s['title'])), None)
+                if tg:     # Day 52: "S1 answer: …" listed after the stations -> hidden under station 1
+                    tg['blocks'].append({'t': 'p', 'html': f'<strong>Interpretation:</strong> {ma[2]}'})
+                elif x:
                     secs_.append({'title': f'Visual Station {int(x[1])} — {x[2].strip()}', 'h1': '', 'blocks': [{'t': 'p', 'html': x[3]}]})
                 else:
                     (secs_[-1]['blocks'] if secs_ else s_['blocks']).append(b)
