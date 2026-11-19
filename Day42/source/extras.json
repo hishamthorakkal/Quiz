@@ -438,5 +438,13 @@
    "C": "Undertreatment produces high TSH and low or low-normal FT4, the opposite of this profile.",
    "D": "Coeliac disease impairs levothyroxine absorption, causing under- rather than over-replacement, and needs serology to confirm."
   }
+ },
+ "question_fixes": {
+  "60": {
+   "options": {
+    "C": "A normal TSH-based screen does not exclude central hypothyroidism"
+   },
+   "why": "keyed option read \"never excludes … in all programmes\""
+  }
  }
 }

@@ -409,7 +409,7 @@
    "D": "Hypnozoites are malaria liver forms and irrelevant to pertussis."
   },
   "70": {
-   "A": "This option is incoherent; vaccinated contacts can still need PEP, especially when they live with or care for high-risk persons.",
+   "A": "Vaccination does not make contacts the only group needing PEP; protection wanes, and PEP targets high-risk contacts and those living with or caring for high-risk persons.",
    "B": "PEP is recommended for household and high-risk contacts, so 'no contacts' is wrong.",
    "D": "Widal is a typhoid test and is unrelated to pertussis exposure."
   },
@@ -437,6 +437,18 @@
    "A": "Pertussis apnoea is a respiratory complication of infants and unrelated to peritonitis.",
    "B": "Postvaricella ataxia is a cerebellar complication, not an abdominal emergency.",
    "D": "SSPE is a late measles complication with progressive neurological decline, not peritonitis."
+  }
+ },
+ "question_fixes": {
+  "6": {
+   "question": "In dengue with thrombocytopenia but no clinically significant bleeding, which blood product is NOT routinely indicated?",
+   "why": "stem did not say which situation it meant"
+  },
+  "70": {
+   "options": {
+    "A": "Only fully vaccinated adult contacts"
+   },
+   "why": "option A read \"Only previously vaccinated adults never\""
   }
  }
 }

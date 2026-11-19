@@ -438,5 +438,19 @@
    "B": "Antitussives mask symptoms and do not identify or treat the cause of persistent wet cough.",
    "C": "Persistent wet cough after pneumonia warrants follow-up for bronchiectasis, protracted bacterial bronchitis, aspiration or immunodeficiency."
   }
+ },
+ "question_fixes": {
+  "10": {
+   "question": "A previously well 2-year-old has fast-breathing pneumonia without chest indrawing or danger signs. For how long does WHO 2024 recommend oral amoxicillin?",
+   "why": "awkward stem (\"allows oral amoxicillin for?\")"
+  },
+  "31": {
+   "question": "Which treatment is not recommended routinely in paediatric non-CF bronchiectasis?",
+   "why": "stem asked \"which drug\" but two options were not drugs"
+  },
+  "51": {
+   "question": "A toddler has sudden choking and unilateral reduced air entry; the chest radiograph is normal. What is required?",
+   "why": "the explanation refers to a normal radiograph that the stem did not mention"
+  }
  }
 }

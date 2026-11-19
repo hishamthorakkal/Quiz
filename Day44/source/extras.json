@@ -300,7 +300,7 @@
   },
   "48": {
    "A": "IV fluids are appropriate adjuncts for shock alongside adrenaline; the drug classically misused in place of adrenaline is an antihistamine.",
-   "B": "IM adrenaline is itself the first-line treatment, so it cannot be a substitute for itself.",
+   "B": "IM adrenaline is the first-line treatment itself; the question asks what is wrongly relied on instead of it.",
    "D": "Airway support is essential life support alongside adrenaline; the commonly misused substitute is an antihistamine."
   },
   "49": {
@@ -385,8 +385,8 @@
   },
   "65": {
    "A": "Bacterial meningitis is an acute febrile illness, not an eight-week afebrile oligoarthritis.",
-   "B": "Osteomyelitis is a mimic to exclude, not the diagnosis reached by exclusion; 'always' also overstates it.",
-   "C": "Leukaemia is a mimic to exclude, not the diagnosis reached after exclusion."
+   "B": "Septic arthritis or osteomyelitis is a mimic that must be excluded first, not the diagnosis reached after exclusion.",
+   "C": "Acute leukaemia is a mimic that must be excluded first (bone pain, cytopenias), not the diagnosis reached after exclusion."
   },
   "66": {
    "A": "Morning stiffness alone suggests inflammatory arthritis, not malignancy.",
@@ -437,6 +437,23 @@
    "A": "Serum sickness is an immune-complex reaction occurring days after exposure, not recurrence of anaphylaxis.",
    "B": "Contact urticaria follows direct skin contact and needs a new exposure.",
    "D": "Type IV dermatitis is delayed and localised, not recurrent systemic anaphylaxis."
+  }
+ },
+ "question_fixes": {
+  "48": {
+   "question": "Which treatment is commonly but wrongly relied on in place of IM adrenaline in anaphylaxis?",
+   "options": {
+    "B": "IM adrenaline into the anterolateral thigh"
+   },
+   "why": "stem asked what is \"not a substitute for IM adrenaline\" while option B was IM adrenaline itself"
+  },
+  "65": {
+   "question": "A child has asymmetric oligoarthritis for eight weeks and no fever. Which diagnosis can be made only after mimics such as infection and malignancy are excluded?",
+   "options": {
+    "B": "Septic arthritis or osteomyelitis",
+    "C": "Acute leukaemia"
+   },
+   "why": "awkward stem; distractors relied on \"always\""
   }
  }
 }

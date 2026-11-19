@@ -515,5 +515,15 @@
   "73": "Bradycardia with restrictive intake indicates malnutrition and cardiovascular compromise in anorexia nervosa; a daytime heart rate below 50/min is a criterion for hospital admission.",
   "74": "Adolescents should receive age-appropriate explanation and have their assent sought, while legal consent follows applicable law (in India, generally a parent or guardian under 18).",
   "75": "Shared decision-making, simplified regimens and reminders (alarms, apps, routines) tailored to the adolescent's barriers improve adherence in chronic illness."
+ },
+ "question_fixes": {
+  "14": {
+   "question": "A child on ART has a raised viral load. Which finding should prompt a formal treatment-failure assessment before any regimen switch?",
+   "why": "awkward stem"
+  },
+  "34": {
+   "question": "Which vaccine series in India's UIP is given at 6, 10 and 14 weeks?",
+   "why": "several UIP vaccines fall at 6/10/14 weeks; only one is among the options"
+  }
  }
 }

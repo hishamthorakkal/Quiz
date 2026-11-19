@@ -438,5 +438,31 @@
    "B": "Iron overload is a chronic complication of repeated transfusion affecting liver, heart and endocrine organs; it does not cause an abrupt Hb fall with reticulocytopenia.",
    "D": "Sequestration causes an acute Hb fall with a rapidly enlarging spleen and a raised, not low, reticulocyte count; reticulocytopenia points to aplastic crisis."
   }
+ },
+ "question_fixes": {
+  "31": {
+   "question": "A child has established severe tumour lysis with high urate; G6PD status is normal. Most appropriate urate-lowering treatment?",
+   "why": "stem asked for a diagnosis but the options are treatments"
+  },
+  "32": {
+   "question": "A paediatric referral note describes established severe tumour lysis with high urate; G6PD is normal. Which treatment best fits?",
+   "why": "stem asked for an interpretation but the options are treatments"
+  },
+  "33": {
+   "question": "During a multidisciplinary case review, established severe tumour lysis with high urate (G6PD normal) is documented. Select the best urate-lowering treatment.",
+   "why": "stem asked for a classification but the options are treatments"
+  },
+  "34": {
+   "question": "A chemotherapy recipient has fever and an ANC of 200/µL. Most appropriate immediate management?",
+   "why": "stem asked for a diagnosis but the options are management actions"
+  },
+  "35": {
+   "question": "A paediatric referral note describes a chemotherapy recipient with fever and an ANC of 200/µL. Which management best fits?",
+   "why": "stem asked for an interpretation but the options are management actions"
+  },
+  "36": {
+   "question": "During a multidisciplinary case review, a chemotherapy recipient with fever and an ANC of 200/µL is documented. Select the best immediate management.",
+   "why": "stem asked for a classification but the options are management actions"
+  }
  }
 }

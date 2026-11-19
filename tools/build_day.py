@@ -679,7 +679,22 @@ def build(day, docx, keep_order=False):
                     raise SystemExit(f'reason_fixes Q{n}: the keyed option cannot be moved')
                 q['why_not']['ABCD'.index(b)] = old['ABCD'.index(a)]
             q['explanation'] = dp.compose_explanation(q)
+    def fix_wording(qs_):
+        # extras "question_fixes": {"48": {"question": "…", "options": {"B": "…"}, "why": "…"}} — the user asked (19 Nov 2026)
+        # for flagged stems/options to be corrected on the site. Document letters; the keyed answer itself never moves.
+        # The explanation ends with a note that the wording was corrected (the document's wording is in the source).
+        for n, fx in extras.get('question_fixes', {}).items():
+            q = next(q for q in qs_ if q['num'] == int(n))
+            if fx.get('question'):
+                q['question'] = fx['question']
+            for L, txt in fx.get('options', {}).items():
+                q['options']['ABCD'.index(L)] = txt
+            if len(set(q['options'])) != 4:
+                raise SystemExit(f'question_fixes Q{n}: options are no longer distinct')
+            q['core'] = q['core'].rstrip() + ' (Question wording corrected for this site — the document version was ambiguous.)'
+            q['explanation'] = dp.compose_explanation(q)
     fix_reasons(qs)
+    fix_wording(qs)
     # Source answer keys can be patterned (e.g. A-B-C-D repeating), so options are shuffled once —
     # unless the source already carries a randomised key (--keep-order), so site letters match the doc.
     if keep_order:
@@ -689,6 +704,7 @@ def build(day, docx, keep_order=False):
         dp.shuffle_options(qs, seed=f'Day{day}')
     fresh, _, _ = dp.parse_mcqs(doc, parts, extras.get('explanation_option_text'))   # independent, unshuffled re-parse
     fix_reasons(fresh)
+    fix_wording(fresh)
     for q, f0 in zip(qs, fresh):
         ok = (sorted(q['options']) == sorted(f0['options']) and q['options'][q['answer']] == f0['options'][f0['answer']]
               and all(q['options'][i] == f0['options'][j] and v == f0['why_not'][j] for i, v in q['why_not'].items()
@@ -718,7 +734,8 @@ def build(day, docx, keep_order=False):
     # answer for the stated clinical question; verify current local protocol"); written explanations replace it, labelled
     for n, txt in extras.get('added_explanations', {}).items():
         q = next(q for q in qs if q['num'] == int(n))
-        q['core'] = '(Added — not from source) ' + txt.strip()
+        note = ' (Question wording corrected for this site — the document version was ambiguous.)'
+        q['core'] = '(Added — not from source) ' + txt.strip() + (note if note.strip() in q['core'] else '')
         q['explanation'] = dp.compose_explanation(q)
     # Day 35: also {"<question number>": {"<source letter>": "reason"}} (source letters, so it survives the shuffle)
     awn = extras.get('added_why_not', {})

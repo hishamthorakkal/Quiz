@@ -70,7 +70,7 @@
   },
   "2": {
    "B": "A fixed low FVC without variability suggests restriction or fixed disease; asthma is defined by variability and reversibility of expiratory airflow limitation.",
-   "C": "Spirometry is often normal between attacks, so a normal result does not exclude asthma; this statement is false and is not an obstructive pattern.",
+   "C": "Spirometry is often normal between episodes, so a normal result neither shows variable obstruction nor excludes asthma.",
    "D": "An isolated low DLCO points to gas-transfer or interstitial/vascular disease; DLCO is typically normal in asthma and does not show airflow variability."
   },
   "3": {
@@ -437,6 +437,26 @@
    "B": "Inhaler demonstration is essential because poor technique is a common cause of treatment failure.",
    "C": "Most coughs and wheeze episodes are viral; antibiotics for every cough promote resistance without benefit.",
    "D": "Activity should not be restricted; good control and an action plan allow normal activity."
+  }
+ },
+ "question_fixes": {
+  "2": {
+   "options": {
+    "C": "Normal spirometry between episodes"
+   },
+   "why": "option C was a statement, not a spirometric pattern"
+  },
+  "44": {
+   "question": "Which treatment is not routinely recommended in typical bronchiolitis?",
+   "why": "stem asked for a \"drug\" but only one option was a drug"
+  },
+  "45": {
+   "question": "Which treatment is not routinely recommended in uncomplicated bronchiolitis?",
+   "why": "stem asked for a \"medication\" but only one option was a medication"
+  },
+  "58": {
+   "question": "What does current evidence show about routine nebulised hypertonic saline in emergency-department bronchiolitis care?",
+   "why": "stem asked what it \"reliably improves\" while the key says there is no consistent benefit"
   }
  }
 }
