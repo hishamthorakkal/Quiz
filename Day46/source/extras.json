@@ -1,0 +1,442 @@
+{
+ "title": "Dengue, Malaria, Enteric Fever, Measles, Varicella & Pertussis",
+ "calc_items": [
+  {
+   "title": "Dengue haematocrit rise",
+   "question": "Baseline haematocrit 35%, current 42%. Calculate the relative rise in haematocrit.",
+   "working": "(42 − 35)/35 × 100 = 20%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 20,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Maintenance fluid",
+   "question": "Calculate the Holliday–Segar daily maintenance fluid for an 18-kg child (an estimate, not a dengue-shock prescription).",
+   "working": "1000 + 50 × (18 − 10) = 1400 mL/day.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 1400,
+     "unit": "mL/day"
+    }
+   ]
+  },
+  {
+   "title": "Malaria parasitaemia",
+   "question": "400 parasitised red cells are counted among 20,000 red cells. Calculate the parasitaemia.",
+   "working": "400/20,000 × 100 = 2%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 2,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Relative risk",
+   "question": "Illness occurred in 12/100 exposed and 3/100 unexposed children. Calculate the relative risk.",
+   "working": "(12/100)/(3/100) = 4.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 4,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Pertussis incidence",
+   "question": "There are 45 pertussis cases among 15,000 children. Calculate the incidence per 100,000.",
+   "working": "45/15,000 × 100,000 = 300 per 100,000.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 300,
+     "unit": "per 100,000"
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "A": "The convalescent phase follows the critical phase and is marked by reabsorption of leaked fluid, not the onset of capillary leakage.",
+   "B": "The incubation period precedes symptoms entirely; plasma leakage occurs only after the febrile phase, around defervescence.",
+   "C": "The febrile phase is dominated by high fever and viraemia; clinically significant leakage typically begins as the fever settles, which defines the critical phase."
+  },
+  "2": {
+   "A": "Transient sneezing is a trivial upper respiratory symptom and is not among the WHO dengue warning signs.",
+   "C": "Mild pruritus alone is common in recovery and not a warning sign; WHO lists persistent vomiting, abdominal pain, mucosal bleeding and lethargy instead.",
+   "D": "Isolated rhinorrhoea is not a dengue warning sign and carries no prognostic weight for plasma leakage or shock."
+  },
+  "3": {
+   "A": "Thrombocytopenia is expected in dengue and by itself does not define severe dengue; the definition rests on severe leakage, bleeding or organ involvement.",
+   "B": "NS1 positivity only confirms infection and says nothing about severity.",
+   "C": "Duration of fever alone is not a severity criterion; severe dengue is defined by complications such as shock, severe bleeding or organ impairment."
+  },
+  "4": {
+   "A": "Tachycardia, narrow pulse pressure and cool extremities indicate poor perfusion, the opposite of an uncomplicated convalescence.",
+   "C": "Urticaria does not cause narrow pulse pressure or cool peripheries; these are haemodynamic signs of plasma leakage and shock.",
+   "D": "Drug fever does not explain narrowed pulse pressure and cold extremities; these perfusion changes point to dengue shock needing urgent fluids."
+  },
+  "5": {
+   "A": "MCV reflects red cell size, not intravascular volume, so it does not track plasma leakage.",
+   "B": "A falling haematocrit with stable perfusion suggests recovery or haemodilution (or bleeding if unstable), not ongoing plasma leakage.",
+   "C": "ESR is a non-specific inflammatory marker and does not reflect haemoconcentration from plasma leakage."
+  },
+  "6": {
+   "A": "Packed red cells are appropriate for major haemorrhage in dengue, so this is an indicated use of blood products.",
+   "C": "Component therapy is justified when proven coagulopathy coexists with bleeding, unlike prophylactic platelets for a low count alone.",
+   "D": "Life-threatening bleeding is a clear indication for blood products; the non-indicated use is prophylactic platelets without bleeding."
+  },
+  "7": {
+   "B": "Aspirin impairs platelet function and raises bleeding risk in thrombocytopenic dengue patients, and carries Reye syndrome risk in children.",
+   "C": "Ibuprofen is an NSAID that worsens bleeding risk and gastritis in dengue and should be avoided.",
+   "D": "Diclofenac is an NSAID and is avoided in dengue because of bleeding and gastrointestinal risk."
+  },
+  "8": {
+   "A": "A malaria smear is useful when evaluating co-infection or differentials but cannot diagnose dengue.",
+   "B": "IgG rises late (and early in secondary infection is hard to interpret); seroconversion needs paired sera and is not useful on day 2.",
+   "D": "Widal is a serological test for enteric fever and has no role in dengue diagnosis."
+  },
+  "9": {
+   "A": "Defervescence does not indicate recovery in dengue; shock often begins as the fever subsides.",
+   "B": "Platelet count does not reflect perfusion and does not guide fluid resuscitation response.",
+   "D": "IgM titres only support diagnosis and do not change with resuscitation."
+  },
+  "10": {
+   "A": "Platelet transfusion does not treat fluid overload and is not indicated for low counts without significant bleeding.",
+   "B": "Urine output is a key marker of perfusion and fluid status; ignoring it risks further overload or missed shock.",
+   "C": "Fluids must be tapered as leakage ends and reabsorption starts; continuing the same rate worsens pulmonary oedema."
+  },
+  "11": {
+   "B": "Mild myalgia is a common febrile-phase symptom and not a feature of organ impairment.",
+   "C": "Transient anorexia is non-specific and does not meet severe dengue criteria.",
+   "D": "A mild rash is typical of dengue and does not indicate severe organ involvement."
+  },
+  "12": {
+   "A": "Abdominal pain, lethargy and mucosal bleeding are WHO warning signs requiring admission and monitoring, not discharge.",
+   "B": "Waiting for a platelet threshold delays care; warning signs mandate assessment regardless of the platelet count.",
+   "D": "Aspirin is contraindicated in dengue because it aggravates bleeding."
+  },
+  "13": {
+   "A": "P. knowlesi has no hypnozoite stage and does not relapse; it is a zoonotic species with rapid 24-hour replication.",
+   "B": "P. falciparum does not form hypnozoites; its recurrences are recrudescence, not true relapse.",
+   "D": "P. malariae can recrudesce years later from persistent low-level blood-stage parasites, but it does not form hepatic hypnozoites."
+  },
+  "14": {
+   "A": "P. malariae causes a milder quartan fever and is associated with nephrotic syndrome, not cerebral malaria.",
+   "C": "P. ovale causes mild relapsing tertian malaria and rarely severe disease.",
+   "D": "P. vivax can occasionally cause severe malaria, but cerebral malaria is predominantly a falciparum complication; 'exclusively' makes this wrong."
+  },
+  "15": {
+   "B": "Dengue IgM detects antibodies to dengue virus and cannot identify malaria parasites.",
+   "C": "Widal detects Salmonella antibodies and has no role in malaria diagnosis.",
+   "D": "Mantoux tests for tuberculosis infection and is unrelated to malaria."
+  },
+  "16": {
+   "A": "Altered consciousness with falciparum parasitaemia is severe malaria; antipyretics alone delay life-saving parenteral therapy.",
+   "B": "Primaquine targets hypnozoites and gametocytes and does not treat severe falciparum blood-stage infection.",
+   "D": "Severe malaria can deteriorate within hours; waiting for another fever spike is dangerous."
+  },
+  "17": {
+   "A": "Azithromycin has weak, slow antimalarial activity and is not used as monotherapy for severe malaria.",
+   "B": "Oral chloroquine is inappropriate for severe malaria, and falciparum is widely chloroquine-resistant in India.",
+   "D": "Metronidazole acts on anaerobes, amoebae and Giardia and has no antimalarial role."
+  },
+  "18": {
+   "A": "Alpha-1 antitrypsin deficiency affects lung and liver and does not influence primaquine safety.",
+   "B": "Biotinidase deficiency is a metabolic disorder unrelated to primaquine-induced haemolysis.",
+   "C": "Lactase deficiency causes carbohydrate intolerance and has no bearing on primaquine use."
+  },
+  "19": {
+   "A": "Mild headache is common in uncomplicated malaria and is not a severity criterion.",
+   "C": "Mild splenomegaly is frequent in malaria and does not define severe disease.",
+   "D": "Low-grade fever alone fits uncomplicated malaria and is not a severe-malaria criterion."
+  },
+  "20": {
+   "A": "An arterial blood gas assesses acidosis and oxygenation but is not a malaria diagnostic test.",
+   "B": "Blood culture for Salmonella tests for enteric fever, not malaria.",
+   "D": "Tissue biopsy is not a malaria test; the pitfall is that a single RDT can miss low parasitaemia or HRP2-deleted parasites."
+  },
+  "21": {
+   "A": "Nephrotic syndrome is classically linked to chronic P. malariae infection, not severe falciparum malaria.",
+   "B": "Hypercalcaemia is not a feature of severe malaria; hypoglycaemia is the classic metabolic complication.",
+   "C": "Otitis media is unrelated to falciparum malaria and is not a recognised complication."
+  },
+  "22": {
+   "A": "P. knowlesi resembles P. malariae with band forms and does not enlarge RBCs or show Schüffner dots.",
+   "C": "P. malariae infects normal-sized or small RBCs with band forms and lacks Schüffner dots.",
+   "D": "P. falciparum does not enlarge RBCs; it shows fine rings, multiple infection, Maurer clefts and banana-shaped gametocytes."
+  },
+  "23": {
+   "B": "Salmonella is identified by culture, not by a thick blood film.",
+   "C": "Platelet function is assessed by aggregometry or analysers, not thick films.",
+   "D": "Blood grouping uses agglutination with antisera, not a thick smear."
+  },
+  "24": {
+   "A": "Hair colour has no effect on antimalarial choice.",
+   "B": "Height alone does not alter drug choice; dosing is weight/age-based, and the regimen depends on species, resistance and host factors.",
+   "C": "ABO group does not influence antimalarial selection, whereas G6PD status does."
+  },
+  "25": {
+   "A": "Stool occult blood is non-specific and does not identify Salmonella Typhi.",
+   "B": "NS1 is a dengue antigen test and does not diagnose enteric fever.",
+   "D": "Widal has poor sensitivity and specificity early in illness and gives no susceptibility data."
+  },
+  "26": {
+   "A": "Vibrio cholerae causes cholera with secretory watery diarrhoea, not typhoid.",
+   "B": "Shigella sonnei causes bacillary dysentery, not enteric fever.",
+   "C": "Campylobacter jejuni causes acute enterocolitis and is linked to Guillain-Barré syndrome, not typhoid."
+  },
+  "27": {
+   "A": "Coronary aneurysm is a Kawasaki disease complication, not typhoid.",
+   "C": "Hydrops fetalis results from fetal anaemia or heart failure (e.g., parvovirus, alloimmunisation), not childhood typhoid.",
+   "D": "Sydenham chorea follows group A streptococcal infection, not typhoid."
+  },
+  "28": {
+   "B": "Widal agglutinins typically rise from the second week, so it is not 'always negative after day 7'.",
+   "C": "Widal is a serological test and cannot determine antibiotic susceptibility.",
+   "D": "Widal detects antibodies by agglutination; it does not culture bacteria."
+  },
+  "29": {
+   "A": "Platelet count does not determine which antibiotic will cover the infecting strain.",
+   "C": "Susceptibility is not uniform; MDR, fluoroquinolone-resistant and XDR typhoid vary by region.",
+   "D": "Rose spots are uncommon and do not guide antibiotic choice."
+  },
+  "30": {
+   "B": "Guarding with free air indicates perforation and peritonitis; discharge would be life-threatening.",
+   "C": "Serology is irrelevant here; perforation needs immediate resuscitation and surgery.",
+   "D": "Free intraperitoneal air is inconsistent with constipation and signals a surgical emergency."
+  },
+  "31": {
+   "A": "S. Typhi is not airborne; it spreads via contaminated food and water.",
+   "B": "Typhoid has no insect vector; mosquito transmission applies to dengue and malaria.",
+   "D": "Transplacental infection is rare and not the usual route; transmission is faecal-oral."
+  },
+  "32": {
+   "A": "Oral polio vaccine protects against poliomyelitis, not typhoid.",
+   "B": "BCG is a live vaccine against tuberculosis, not typhoid.",
+   "C": "Live varicella vaccine protects against chickenpox, not typhoid."
+  },
+  "33": {
+   "A": "Serum IgE reflects atopy and does not inform typhoid antibiotic choice.",
+   "B": "Reticulocyte count assesses marrow response and has no role in tailoring typhoid therapy.",
+   "D": "Skin-prick testing evaluates allergy, not organism susceptibility."
+  },
+  "34": {
+   "B": "Stridor is not a feature of enteric fever; it suggests upper airway disease such as croup or diphtheria.",
+   "C": "Koplik spots are pathognomonic of measles, not enteric fever.",
+   "D": "Crops of vesicles at different stages characterise varicella, not enteric fever."
+  },
+  "35": {
+   "A": "The lens is not a carrier site for S. Typhi.",
+   "B": "The adrenal medulla is not a reservoir for chronic typhoid carriage.",
+   "C": "The thymus is not implicated in typhoid carriage; the gallbladder, especially with gallstones, is."
+  },
+  "36": {
+   "B": "Platelet transfusion has no role in typhoid control.",
+   "C": "Typhoid has no vector, so vector control is irrelevant; safe water, sanitation and vaccination are key.",
+   "D": "Typhoid is not airborne; prevention targets faecal-oral transmission."
+  },
+  "37": {
+   "A": "Jaundice is not part of the measles prodrome.",
+   "C": "Isolated parotid swelling suggests mumps, not measles.",
+   "D": "Vesicles are not a measles feature; the prodrome is fever with cough, coryza and conjunctivitis."
+  },
+  "38": {
+   "A": "Strawberry tongue occurs in scarlet fever and Kawasaki disease, not measles.",
+   "B": "Oral thrush is candidal infection, not a measles enanthem.",
+   "D": "Forchheimer spots are soft-palate petechiae associated mainly with rubella, not the characteristic measles enanthem."
+  },
+  "39": {
+   "A": "Measles has no tick vector; ticks transmit rickettsial and other infections.",
+   "C": "Measles is not faecal-oral; it spreads by airborne droplet nuclei.",
+   "D": "Blood exposure is not the route; measles is respiratory and highly contagious by air."
+  },
+  "40": {
+   "A": "Routine steroids are not recommended in measles and may worsen immunosuppression.",
+   "B": "Aspirin has no therapeutic role in measles and is avoided in children because of Reye syndrome risk.",
+   "D": "Primaquine is an antimalarial with no role in measles."
+  },
+  "41": {
+   "B": "Guillain-Barré is not an expected complication of every measles case and is not a delayed progressive disease.",
+   "C": "Congenital CMV is a separate intrauterine infection, not a measles sequela.",
+   "D": "Measles does not invariably cause bacterial meningitis; the late progressive complication is SSPE."
+  },
+  "42": {
+   "A": "Vesicles at different stages describe varicella, not measles.",
+   "B": "Petechiae confined to palms is not the measles pattern.",
+   "C": "Measles causes a maculopapular rash, not urticaria."
+  },
+  "43": {
+   "A": "90 days is far too long for measles incubation.",
+   "B": "One year is not a measles incubation interval.",
+   "D": "Two hours is far too short; measles rash typically appears around 14 days after exposure."
+  },
+  "44": {
+   "A": "Widal tests for enteric fever and cannot confirm measles.",
+   "B": "A thick smear detects malaria parasites, not measles.",
+   "D": "G6PD assay assesses haemolysis risk and does not diagnose measles."
+  },
+  "45": {
+   "A": "BCG protects against tuberculosis, not measles.",
+   "B": "Rabies vaccine is for rabies prophylaxis and does not prevent measles.",
+   "C": "Pneumococcal polysaccharide vaccine protects against pneumococcus, not measles."
+  },
+  "46": {
+   "A": "Nephrolithiasis does not cause tachypnoea and hypoxaemia and is not a measles complication.",
+   "B": "Biliary atresia is a neonatal cholestatic disorder unrelated to measles.",
+   "C": "Coronary aneurysm is a Kawasaki complication and does not explain respiratory distress in measles."
+  },
+  "47": {
+   "A": "Droplet precautions are insufficient because measles spreads via airborne droplet nuclei.",
+   "B": "Contact precautions without respiratory protection fail to prevent airborne measles transmission.",
+   "C": "Patients remain infectious until about four days after rash onset, so isolation must continue."
+  },
+  "48": {
+   "A": "Aspirin has no role in measles post-exposure prophylaxis.",
+   "B": "Antibiotics do not prevent viral measles infection.",
+   "C": "Primaquine is an antimalarial and does not prevent measles."
+  },
+  "49": {
+   "A": "Varicella lesions progress from macules to vesicles; absence of vesicles argues against it.",
+   "B": "Palmar desquamation is typical of Kawasaki disease or scarlet fever, not varicella.",
+   "D": "Uniform fixed petechiae suggest vasculitis or meningococcaemia, not varicella."
+  },
+  "50": {
+   "B": "Rubella virus causes German measles, a mild maculopapular rash.",
+   "C": "HHV-6 causes roseola infantum (exanthem subitum).",
+   "D": "Parvovirus B19 causes erythema infectiosum (fifth disease)."
+  },
+  "51": {
+   "A": "Oseltamivir is an influenza neuraminidase inhibitor and has no activity against VZV.",
+   "C": "Primaquine is an antimalarial, not an antiviral.",
+   "D": "Artesunate is an antimalarial and is not used for varicella."
+  },
+  "52": {
+   "A": "Coronary aneurysm is a Kawasaki complication and not a varicella sequela.",
+   "B": "Intestinal perforation is a typhoid complication, not varicella.",
+   "D": "Hypnozoite relapse relates to vivax/ovale malaria, not varicella."
+  },
+  "53": {
+   "A": "Prior uncomplicated otitis is not a contraindication to any vaccine.",
+   "B": "A mild afebrile URI does not preclude vaccination.",
+   "D": "Stable iron deficiency is not a vaccine contraindication."
+  },
+  "54": {
+   "B": "Vesicles are highly infectious; precautions continue until all lesions crust.",
+   "C": "Standard precautions alone do not prevent airborne VZV spread.",
+   "D": "Varicella is not enterically transmitted; airborne and contact precautions are needed."
+  },
+  "55": {
+   "A": "IgG positivity indicates past or recent infection, not the end of infectiousness.",
+   "B": "Contagiousness begins 1-2 days before vesicles appear, so the first vesicle marks peak, not end, of infectivity.",
+   "C": "The first fever spike occurs within the infectious period, not at its end."
+  },
+  "56": {
+   "A": "HUS is linked to Shiga toxin-producing E. coli, not aspirin with varicella.",
+   "C": "Nephrotic syndrome is not associated with aspirin use during varicella.",
+   "D": "Waterhouse-Friderichsen syndrome is adrenal haemorrhage in meningococcal sepsis, not aspirin-related."
+  },
+  "57": {
+   "B": "Anti-D immunoglobulin prevents Rh alloimmunisation and has no anti-VZV activity.",
+   "C": "BCG is an active tuberculosis vaccine, not passive VZV immunisation.",
+   "D": "Tetanus toxoid is active immunisation against tetanus, not passive varicella protection."
+  },
+  "58": {
+   "A": "Itching is a normal feature of varicella and does not indicate bacterial infection.",
+   "B": "Clear-fluid vesicles are typical uninfected varicella lesions.",
+   "D": "Crusting is the normal healing phase of varicella lesions."
+  },
+  "59": {
+   "A": "Varicella vaccine is not a polysaccharide vaccine; it contains live attenuated Oka-strain virus.",
+   "C": "Routine varicella vaccines are not mRNA vaccines.",
+   "D": "Toxoid vaccines target bacterial toxins (tetanus, diphtheria), not VZV."
+  },
+  "60": {
+   "A": "Kawasaki disease is not caused by neonatal exposure to maternal varicella.",
+   "C": "Cerebral malaria is unrelated to maternal varicella.",
+   "D": "Congenital typhoid is not a consequence of maternal varicella."
+  },
+  "61": {
+   "A": "Haemophilus ducreyi causes chancroid, a genital ulcer disease.",
+   "B": "Corynebacterium diphtheriae causes diphtheria with pseudomembrane, not whooping cough.",
+   "D": "Streptococcus pyogenes causes pharyngitis, scarlet fever and impetigo, not pertussis."
+  },
+  "62": {
+   "A": "Pertussis cough is typically non-productive; haemoptysis is not invariable.",
+   "B": "A single exercise-induced cough suggests asthma, not pertussis.",
+   "C": "A barking cough is typical of croup (laryngotracheobronchitis), not pertussis."
+  },
+  "63": {
+   "A": "Biliary atresia is a congenital cholangiopathy unrelated to pertussis.",
+   "B": "Renal stones are not a pertussis complication.",
+   "C": "Hydrops fetalis is a fetal condition and is not caused by infant pertussis."
+  },
+  "64": {
+   "A": "Isoniazid is antitubercular and inactive against Bordetella.",
+   "C": "Aminoglycosides are not recommended for pertussis treatment or prophylaxis.",
+   "D": "Artemisinins are antimalarials with no antibacterial role."
+  },
+  "65": {
+   "B": "A thick smear is for malaria, not pertussis.",
+   "C": "Widal tests for enteric fever, not pertussis.",
+   "D": "Measles IgM confirms measles, not pertussis."
+  },
+  "66": {
+   "B": "Eosinopenia is non-specific and not diagnostic of pertussis.",
+   "C": "Neutropenia is not typical; pertussis toxin causes leukocytosis with lymphocytosis.",
+   "D": "Macrocytosis is not a feature of pertussis."
+  },
+  "67": {
+   "A": "BCG prevents severe tuberculosis, not pertussis.",
+   "B": "Measles vaccine does not protect against pertussis.",
+   "D": "Hepatitis B vaccine alone contains no pertussis antigen."
+  },
+  "68": {
+   "B": "Pertussis is highly transmissible; omitting precautions risks nosocomial spread to vulnerable infants.",
+   "C": "Pertussis spreads by droplets, not airborne; precautions can stop after 5 days of effective antibiotics.",
+   "D": "Contact precautions alone do not address respiratory droplet transmission."
+  },
+  "69": {
+   "B": "Typhoid perforation is unrelated to pertussis.",
+   "C": "Antibiotics do not reverse established toxin-mediated airway damage; paroxysms persist despite late treatment.",
+   "D": "Hypnozoites are malaria liver forms and irrelevant to pertussis."
+  },
+  "70": {
+   "A": "This option is incoherent; vaccinated contacts can still need PEP, especially when they live with or care for high-risk persons.",
+   "B": "PEP is recommended for household and high-risk contacts, so 'no contacts' is wrong.",
+   "D": "Widal is a typhoid test and is unrelated to pertussis exposure."
+  },
+  "71": {
+   "A": "The critical plasma-leak phase belongs to dengue, not pertussis.",
+   "B": "Desquamation is a convalescent feature of Kawasaki disease or scarlet fever, not a pertussis phase.",
+   "C": "The hypnozoite stage refers to dormant liver forms of vivax/ovale malaria."
+  },
+  "72": {
+   "A": "Pertussis does affect the lower airways and can cause pneumonia.",
+   "B": "Infants are highly susceptible and have the highest pertussis mortality.",
+   "C": "PCR is often positive in infants; the whoop is absent because they cannot generate forceful inspiration and may present with apnoea."
+  },
+  "73": {
+   "A": "Whooping cough is a pertussis feature unrelated to dengue shock.",
+   "B": "Koplik spots are pathognomonic of measles, not dengue.",
+   "C": "Vesicles in crops characterise varicella, not dengue."
+  },
+  "74": {
+   "A": "Widal tests for typhoid and only delays treatment of comatose malaria.",
+   "B": "Serology has no role in acute malaria; waiting delays life-saving treatment.",
+   "C": "Antihistamines do not treat malaria; coma demands emergency parenteral therapy."
+  },
+  "75": {
+   "A": "Pertussis apnoea is a respiratory complication of infants and unrelated to peritonitis.",
+   "B": "Postvaricella ataxia is a cerebellar complication, not an abdominal emergency.",
+   "D": "SSPE is a late measles complication with progressive neurological decline, not peritonitis."
+  }
+ }
+}

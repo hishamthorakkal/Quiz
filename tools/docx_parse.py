@@ -353,7 +353,7 @@ def parse_inline_v5(doc, parts):
     Generic distractor lines ("Distractor audit:", "Option audit:", "Distractor review:", "Other options: …") are dropped.
     """
     paras = [(h, el) for h, els in parts for el in els if el.tag == W + 'p']
-    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|Provisional (?:key|answer):\s*[A-D]\s*[.—–-]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$)')
+    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$)')   # Days 44–51 variants
     if not any(keyrx.match(text(el)) for _, el in paras):
         return None
     qs, by, problems, fixed = [], {}, [], []
@@ -368,8 +368,9 @@ def parse_inline_v5(doc, parts):
         rt = re.match(r'^RT(\d+)\s+\[ERR-D(\d+)-Q(\d+)\]\s+(?![—–-]\s*KEY\b)(\S.+)$', t)
         if m or rt:
             if m:
-                tag = m[2].strip()
-                lev = 'High' if tag.lower() == 'high-difficulty' else tag if tag.lower() in LEVELS else ''
+                tag = m[2].strip()      # Day 44 "[PID | High-difficulty]": a level may follow the topic after "|"
+                lev = next(('High' if x.lower() == 'high-difficulty' else x for x in (p_.strip() for p_ in tag.split('|'))
+                            if x.lower() in LEVELS or x.lower() == 'high-difficulty'), '')
                 cur = {'num': int(m[1]), 'level': lev, 'question': m[3].strip(), 'options': [], 'ans': None, 'core': '', 'why_not': {}}
                 nbase = max(nbase, cur['num'])
             else:
@@ -439,10 +440,15 @@ def parse_inline_v5(doc, parts):
             elif not any(b in mk[3] for b in BOILERPLATE):
                 tgt['why_not'][mk[1]] = mk[3].strip()
             continue
-        mk = re.match(r'^(?:Provisional key|Provisional answer|Key):\s*([A-D])\s*[.—–|-]\s*(.+)$', t)
+        # "Provisional key: A." / "Provisional answer: A." / "Key: A —" / Day 44 "PROVISIONAL KEY D —" / Day 46 "Answer: D —" /
+        # Day 49 "Provisional key D." (no colon) / Day 50 "Provisional answer C:"
+        mk = (re.match(r'^(?i:provisional key|provisional answer|key):?\s*([A-D])\s*[.:—–|-]\s*(.+)$', t)
+              or re.match(r'^Answer:\s*([A-D])\s*[—–]\s*(.+)$', t))
         if mk:     # Day 42 "Provisional answer: B. core. Four-option second-best audit … remain pending." (status tail dropped)
             tgt['ans'] = mk[1]
             core = re.split(r'\s*\|\s*(?:Other options|Source):', mk[2])[0].strip()   # Day 43 "| Source: … PENDING." dropped
+            core = re.split(r'\s*(?:COMPETING OPTIONS\b|Second-best alternatives:)', core)[0].strip()   # Days 44, 50 audit tails
+            core = re.sub(r'^Rationale:\s*', '', core)                                                  # Day 47
             tgt['core'] = re.sub(r'\s*Four-option second-best audit[^.]*pending\.?\s*$', '', core).strip()
             continue
         mk = re.match(r'^([A-D]) audit:\s*(.+)$', t)

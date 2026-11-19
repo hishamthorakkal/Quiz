@@ -1,0 +1,442 @@
+{
+ "title": "Asthma, Acute Severe Asthma, Bronchiolitis & Preschool Wheeze",
+ "calc_items": [
+  {
+   "title": "PEF variability",
+   "question": "Highest PEF 300 and lowest 220 L/min. Calculate the amplitude as a percentage of the mean.",
+   "working": "(300 − 220)/260 × 100 = 30.8%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 30.8,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Volume arithmetic only",
+   "question": "A hypothetical solution contains 5 mg/mL; the prescribed quantity is 12.5 mg. Calculate the volume.",
+   "working": "12.5/5 = 2.5 mL (illustrative arithmetic, not treatment advice).",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 2.5,
+     "unit": "mL"
+    }
+   ]
+  },
+  {
+   "title": "FEV1 improvement",
+   "question": "FEV1 is 1.2 L at baseline and 1.38 L after bronchodilator. Calculate the percentage improvement from baseline.",
+   "working": "(1.38 − 1.2)/1.2 × 100 = 15%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 15,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Maintenance fluid",
+   "question": "Calculate the Holliday–Segar daily maintenance fluid for a 24-kg child (not an asthma fluid order).",
+   "working": "1000 + 500 + 20 × 4 = 1580 mL/day.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 1580,
+     "unit": "mL/day"
+    }
+   ]
+  },
+  {
+   "title": "Risk ratio",
+   "question": "Admission occurred in 18/100 exposed and 6/100 unexposed children. Calculate the risk ratio.",
+   "working": "0.18/0.06 = 3.0.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 3,
+     "unit": ""
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "B": "Bronchiectasis causes chronic wet productive cough with persistent crackles, not episodic exercise-related wheeze with variable airflow limitation.",
+   "C": "Foreign body aspiration gives sudden onset after choking with focal, persistent signs, not recurrent episodic symptoms with variable airflow limitation.",
+   "D": "Pulmonary oedema in children reflects cardiac or renal disease with crackles and breathlessness, not episodic exercise-triggered wheeze with reversible obstruction."
+  },
+  "2": {
+   "B": "A fixed low FVC without variability suggests restriction or fixed disease; asthma is defined by variability and reversibility of expiratory airflow limitation.",
+   "C": "Spirometry is often normal between attacks, so a normal result does not exclude asthma; this statement is false and is not an obstructive pattern.",
+   "D": "An isolated low DLCO points to gas-transfer or interstitial/vascular disease; DLCO is typically normal in asthma and does not show airflow variability."
+  },
+  "3": {
+   "A": "Serum sodium has no role in assessing poor asthma control; the common causes of uncontrolled symptoms are poor adherence and faulty inhaler technique.",
+   "B": "Bronchoscopy is reserved for selected cases with suspected structural lesions or foreign body, not as a routine step before treatment escalation.",
+   "D": "Blood culture is irrelevant to frequent reliever use without features of sepsis; adherence and technique should be checked before any step-up."
+  },
+  "4": {
+   "B": "Oral antihistamines help allergic rhinitis but do not treat airway inflammation or reduce asthma exacerbation risk.",
+   "C": "Mucolytics have no proven role in asthma control and do not reduce exacerbations.",
+   "D": "Antibiotics do not treat the eosinophilic airway inflammation of asthma and are not controllers; ICS-containing therapy reduces exacerbation risk."
+  },
+  "5": {
+   "A": "ICS do not cause hypoglycaemia; mouth rinsing addresses local oropharyngeal deposition, not metabolic effects.",
+   "B": "Otitis media is not a recognised ICS adverse effect; rinsing targets oral candidiasis and dysphonia from oropharyngeal deposition.",
+   "C": "Rinsing aims to reduce oropharyngeal deposition and swallowed drug, which lowers rather than increases systemic absorption."
+  },
+  "6": {
+   "A": "Congenital cataract is an ocular condition with no link to asthma control.",
+   "B": "Otitis externa is a local ear infection that does not worsen lower-airway asthma control.",
+   "C": "Appendicitis is an acute surgical condition unrelated to asthma control; allergic rhinitis is the classic upper-airway comorbidity aggravating asthma."
+  },
+  "7": {
+   "A": "Oral rehydration solution is not an airway trigger and does not precipitate bronchospasm.",
+   "B": "Iron supplementation does not trigger asthma symptoms; viral respiratory infections are the commonest exacerbation trigger in children.",
+   "C": "A BCG scar is merely evidence of past vaccination and is not an asthma trigger."
+  },
+  "8": {
+   "A": "Nocturnal cough and wheeze recurring over several nights reflect uncontrolled asthma, not bacterial pneumonia, which presents with fever and focal signs.",
+   "C": "Recurrent nocturnal symptoms indicate active, poorly controlled disease, the opposite of remission or cure.",
+   "D": "Night waking with wheeze is an objective asthma control domain and should not be attributed to anxiety alone."
+  },
+  "9": {
+   "B": "Eczema with recurrent wheeze reflects atopy and increases, rather than argues against, the likelihood of asthma.",
+   "C": "Variable wheeze provoked by exercise is a typical asthma feature, not a pointer to an alternative diagnosis.",
+   "D": "Bronchodilator response supports reversible airflow obstruction and therefore supports asthma."
+  },
+  "10": {
+   "A": "A peak flow meter measures expiratory flow; it is a monitoring tool, not a drug-delivery device.",
+   "B": "Nebulisers are not needed in all situations; pMDI with spacer is as effective for most children and is the preferred delivery method.",
+   "C": "An oxygen mask alone delivers no drug; a valved holding chamber is required to improve pMDI deposition and overcome coordination problems."
+  },
+  "11": {
+   "A": "Serum bilirubin reflects liver function and gives no information on airflow variability.",
+   "B": "A single CRP measures systemic inflammation and cannot demonstrate variable airflow limitation.",
+   "C": "Blood urea reflects renal function and hydration, not airway variability; serial PEF is the bedside alternative when spirometry is unavailable."
+  },
+  "12": {
+   "A": "Sputum colour does not guide asthma step selection; treatment decisions weigh current symptom control and future exacerbation risk.",
+   "B": "Height percentile is monitored for ICS safety but is not by itself the basis for choosing a treatment step.",
+   "D": "Today's cough frequency is a snapshot of one symptom; step choice must consider overall control and future risk of exacerbations."
+  },
+  "13": {
+   "B": "Scolding and stopping treatment worsens adherence and leaves the adolescent at risk of exacerbations.",
+   "C": "Ignoring the stated barrier perpetuates non-adherence; addressing it collaboratively is central to adolescent asthma care.",
+   "D": "Raising the dose without addressing the reason for non-use does not solve poor adherence and adds unnecessary drug exposure."
+  },
+  "14": {
+   "B": "High bilirubin reflects hepatobiliary disease or haemolysis and has no relation to type 2 airway inflammation.",
+   "C": "A positive Widal test relates to enteric fever serology, not allergic airway inflammation.",
+   "D": "Low creatinine reflects low muscle mass and is unrelated to type 2 airway inflammation; FeNO is the supportive biomarker."
+  },
+  "15": {
+   "A": "Asthma causes predominantly expiratory wheeze; exertional inspiratory stridor without wheeze points to upper airway dysfunction instead.",
+   "C": "Pleural effusion causes dullness and reduced breath sounds, not exertional inspiratory stridor.",
+   "D": "Bronchiolitis is a viral illness of infants with crackles and wheeze, not exercise-provoked inspiratory stridor in older children."
+  },
+  "16": {
+   "A": "CT is not routine for every child with persistent symptoms; modifiable causes such as technique, adherence and exposures should be reviewed first.",
+   "C": "Persistent asthma symptoms do not imply bacterial infection, so reflex antibiotics are inappropriate.",
+   "D": "Stopping treatment risks severe exacerbation; the correct step is to reassess why therapy is failing."
+  },
+  "17": {
+   "A": "Action plans are an educational tool that depends on caregiver education rather than replacing it.",
+   "B": "An asthma action plan is a self-management tool; it plays no role in diagnosing cystic fibrosis.",
+   "C": "Action plans complement but never replace regular review of control, technique and treatment."
+  },
+  "18": {
+   "B": "Vaccination, including influenza vaccine, is recommended in asthma and is not an exposure to avoid.",
+   "C": "Clean drinking water is not an asthma risk factor and needs no minimisation.",
+   "D": "Regular exercise is encouraged in asthma; symptoms with exercise should prompt better control, not avoidance."
+  },
+  "19": {
+   "B": "Exercise-induced bronchoconstriction is not infective, so antibiotics before sport have no role.",
+   "C": "Banning exercise is inappropriate; good asthma control and pre-exercise reliever use allow full participation.",
+   "D": "Recurrent exercise symptoms often signal poor control that may need ICS-containing therapy, so avoiding ICS is wrong."
+  },
+  "20": {
+   "A": "Growth should be monitored in children on ICS, so never monitoring growth contradicts safety practice.",
+   "B": "Antibiotics are not asthma controllers and do not treat airway inflammation.",
+   "C": "Maintenance oral steroids are a last resort because of systemic toxicity; inhaled steroids at lowest effective dose are first-line."
+  },
+  "21": {
+   "A": "Inability to speak in sentences with marked retractions indicates a severe attack needing immediate care, not delayed clinic review.",
+   "B": "Discharge without reassessment is unsafe in a severe exacerbation with high risk of deterioration.",
+   "D": "Oral iron is irrelevant to an acute severe asthma attack, which needs urgent assessment, oxygen and bronchodilators."
+  },
+  "22": {
+   "A": "Mild rhinorrhoea is a minor upper respiratory symptom and does not indicate respiratory failure.",
+   "B": "Loud wheeze with good speech indicates air movement and a less severe attack; a silent chest with drowsiness is far more ominous.",
+   "D": "Isolated eczema is a marker of atopy, not a sign of impending respiratory failure."
+  },
+  "23": {
+   "B": "Montelukast is a slow-acting controller and has no role as first-line acute bronchodilator.",
+   "C": "Inhaled antibiotics do not relieve bronchospasm and are not used in acute asthma.",
+   "D": "Mucolytics do not bronchodilate and may worsen bronchospasm; inhaled salbutamol is the first-line reliever."
+  },
+  "24": {
+   "B": "Amoxicillin is an antibiotic without bronchodilator effect and is not an acute asthma adjunct.",
+   "C": "Budesonide alone is not an adequate rescue in moderate-severe attacks; ipratropium added to SABA is the established inhaled adjunct.",
+   "D": "Hypertonic saline is not used in acute asthma and can provoke bronchospasm."
+  },
+  "25": {
+   "A": "Systemic steroids treat airway inflammation independent of antibiotics; antibiotic failure is not a criterion for starting them.",
+   "B": "Giving steroids only after discharge delays benefit; early administration in the emergency course reduces admission and relapse.",
+   "C": "Systemic corticosteroids are standard in moderate-severe paediatric exacerbations, so never using them in children is wrong."
+  },
+  "26": {
+   "B": "Fluid restriction is not a treatment for hypoxaemia; hydration should be maintained appropriately.",
+   "C": "Sedatives depress respiratory drive and can precipitate respiratory failure in acute asthma.",
+   "D": "Diuretics have no role in asthma-related hypoxaemia, which is due to V/Q mismatch, not fluid overload."
+  },
+  "27": {
+   "A": "Waiting for fever delays treatment of a deteriorating airway; persistent severe symptoms need immediate escalation.",
+   "C": "Cough suppressants do not treat bronchospasm and may mask deterioration.",
+   "D": "Sending home a child with persistent severe symptoms is unsafe; poor response mandates escalation and close monitoring."
+  },
+  "28": {
+   "A": "IV iron treats iron deficiency and has no bronchodilator action.",
+   "C": "IV vitamin K corrects coagulopathy and is irrelevant to refractory asthma.",
+   "D": "IV acyclovir treats herpes virus infections and has no role in refractory bronchospasm; IV magnesium is the recognised adjunct."
+  },
+  "29": {
+   "A": "Asthma does not typically produce consolidation; X-ray is usually normal or shows hyperinflation only.",
+   "B": "Imaging is diagnostic, not therapeutic, so it cannot cure asthma.",
+   "C": "X-rays do image the lungs; the reason to avoid routine films is that they rarely change management of uncomplicated attacks."
+  },
+  "30": {
+   "A": "Early mild respiratory alkalosis is the expected response to tachypnoea and is not ominous by itself.",
+   "B": "Normal pH in a clinically well child is reassuring, not a warning sign.",
+   "D": "Low bicarbonate after beta-agonists may reflect lactic acidosis but is not the classic sign of exhaustion; normal or rising PaCO2 in a distressed child is."
+  },
+  "31": {
+   "A": "Oxygen for hypoxaemia is a core part of acute asthma care and should not be avoided.",
+   "C": "Repeated clinical assessment is essential to detect deterioration and guide escalation.",
+   "D": "Inhaled bronchodilators are first-line therapy in acute asthma and must not be withheld."
+  },
+  "32": {
+   "A": "Hair colour has no bearing on acute asthma severity.",
+   "B": "Tonsil size alone does not assess lower-airway obstruction or response to treatment.",
+   "D": "Birth order is irrelevant to serial assessment; work of breathing and air entry track response."
+  },
+  "33": {
+   "A": "Iron deficiency does not cause sudden chest pain with unilateral reduced breath sounds.",
+   "B": "Allergic rhinitis is an upper-airway condition and cannot explain acute asymmetric breath sounds and chest pain.",
+   "D": "Constipation does not cause sudden unilateral reduction of breath sounds; air leak must be excluded."
+  },
+  "34": {
+   "A": "Having no prior exacerbations lowers, not raises, future exacerbation risk.",
+   "C": "Good controller adherence is protective and reduces future exacerbation risk.",
+   "D": "Normal activity between attacks indicates good control and is not a future-risk marker."
+  },
+  "35": {
+   "B": "Improvement in one auscultatory finding is insufficient; discharge needs sustained clinical stability, education and a plan.",
+   "C": "Follow-up after an exacerbation is essential to review control, controller therapy and triggers.",
+   "D": "Asthma exacerbations are rarely bacterial, so routine antibiotics are not a discharge requirement."
+  },
+  "36": {
+   "B": "Heliox does not correct hypoxaemia and cannot replace oxygen; its lower oxygen fraction may worsen it.",
+   "C": "Heliox only reduces turbulent flow transiently and is not curative.",
+   "D": "Heliox is a hospital-only adjunct in acute severe disease, never a home controller."
+  },
+  "37": {
+   "A": "Normal speech and activity indicate recovery and support discharge.",
+   "B": "Stable room-air saturation is a discharge criterion, not a reason to stay.",
+   "C": "Good inhaler technique supports safe discharge rather than arguing against it."
+  },
+  "38": {
+   "A": "Constipation does not mimic acute wheeze or require emergency airway treatment.",
+   "B": "Controlled allergic rhinitis causes nasal symptoms, not acute life-threatening wheeze.",
+   "C": "Mild eczema is a chronic skin condition and does not mimic an acute asthma attack."
+  },
+  "39": {
+   "B": "Lower cost is not a risk and does not justify delay; the real concern is clinical deterioration.",
+   "C": "Deteriorating children do not reliably recover spontaneously, and delay risks respiratory arrest.",
+   "D": "Delay does not improve oxygenation; a deteriorating child is more likely to become hypoxaemic and hypercapnic."
+  },
+  "40": {
+   "A": "There is no feature suggesting tuberculosis; empirical antitubercular therapy without evaluation is inappropriate.",
+   "B": "Fever with focal crackles demands careful examination and evaluation, not avoidance.",
+   "C": "Most asthma wheeze is not bacterial; antibiotics are justified only when evidence supports concomitant bacterial pneumonia."
+  },
+  "41": {
+   "A": "Plasmodium vivax causes malaria, not bronchiolitis.",
+   "C": "Pertussis causes paroxysmal cough with whoop or apnoea in infants, but it is not the commonest cause of bronchiolitis.",
+   "D": "Salmonella Typhi causes enteric fever, not a lower respiratory viral illness of infants."
+  },
+  "42": {
+   "A": "First-episode wheeze after coryza in a young infant is typical bronchiolitis; cystic fibrosis is not implied by definition.",
+   "B": "Pulmonary TB presents with chronic cough, weight loss and contact history, not an acute post-coryzal wheeze at 3 months.",
+   "C": "Persistent asthma cannot be established at a first wheezing episode in a 3-month-old after a viral prodrome."
+  },
+  "43": {
+   "A": "Routine salbutamol is not recommended because bronchodilators do not consistently improve outcomes in bronchiolitis.",
+   "B": "Bronchiolitis is viral, so routine antibiotics are not indicated.",
+   "C": "Systemic steroids have not shown benefit in typical bronchiolitis and are not routinely recommended."
+  },
+  "44": {
+   "A": "Maintaining hydration is a core supportive measure in bronchiolitis and is recommended.",
+   "B": "Feeding support, nasogastric or IV when needed, is a recommended part of supportive care.",
+   "D": "Oxygen for hypoxaemia is recommended supportive therapy, unlike routine salbutamol."
+  },
+  "45": {
+   "A": "Supplemental oxygen when saturation is low is standard supportive care.",
+   "B": "Enteral feeding support is recommended when oral intake is inadequate.",
+   "D": "Gentle superficial nasal suction for obstructing secretions is an acceptable supportive measure, unlike routine steroids."
+  },
+  "46": {
+   "B": "An isolated runny nose with no distress does not warrant admission.",
+   "C": "Mild cough with good feeding can be managed at home with safety-netting advice.",
+   "D": "Normal breathing without hypoxaemia or poor feeding is not an admission criterion."
+  },
+  "47": {
+   "B": "A healthy older child with mild rhinitis is at low risk; severe bronchiolitis mainly affects young, premature or comorbid infants.",
+   "C": "Bronchiolitis is a disease of infants; an adult with acne is not a relevant risk group.",
+   "D": "A recovered adolescent is beyond the bronchiolitis age range and has no increased risk."
+  },
+  "48": {
+   "A": "Chest radiography cannot replace pulse oximetry, which assesses oxygenation directly.",
+   "B": "Bronchiolitis is a clinical diagnosis; X-ray is not the gold standard and findings are non-specific.",
+   "D": "Serial X-rays are not indicated and add radiation and unnecessary antibiotic prescribing without benefit."
+  },
+  "49": {
+   "A": "Antibiotics are not always toxic; they are avoided because bronchiolitis is viral, not because of toxicity.",
+   "B": "Infants are not universally allergic to antibiotics; this is not the reason for avoiding them.",
+   "D": "RSV is a virus (pneumovirus), which is why antibiotics do not treat it."
+  },
+  "50": {
+   "B": "Mild nasal congestion is an expected feature of bronchiolitis, not a warning sign.",
+   "C": "Occasional sneezing is a benign upper-airway symptom of viral infection.",
+   "D": "Normal quiet breathing is reassuring; recurrent apnoea is the dangerous pattern in young infants."
+  },
+  "51": {
+   "A": "Home ventilation is not routine for acute bronchiolitis; support is given in monitored hospital settings when indicated.",
+   "B": "Withholding oxygen in persistent hypoxaemia is unsafe; oxygen and HFNC are used when indicated.",
+   "C": "Hyperbaric oxygen has no role in bronchiolitis."
+  },
+  "52": {
+   "B": "Stopping all fluids risks dehydration and hypoglycaemia in an infant already struggling to feed.",
+   "C": "Forcing large oral feeds in a breathless infant increases aspiration and distress.",
+   "D": "Parenteral nutrition is not routine; nasogastric or IV fluids usually suffice for short illnesses."
+  },
+  "53": {
+   "A": "Suction relieves nasal obstruction but cannot replace oxygen for hypoxaemia.",
+   "B": "Deep or frequent routine suction is associated with longer stay and mucosal trauma and is not recommended.",
+   "D": "Suction is symptomatic and has no effect on the course of RSV infection."
+  },
+  "54": {
+   "A": "Diffuse crackles are typical of bronchiolitis and do not suggest an alternative diagnosis.",
+   "B": "Mild feeding reduction is common in routine bronchiolitis.",
+   "D": "A typical viral prodrome supports, rather than argues against, bronchiolitis."
+  },
+  "55": {
+   "A": "Antibiotics do not prevent viral RSV disease.",
+   "C": "Daily salbutamol has no preventive effect on RSV infection or its severity.",
+   "D": "Vitamin C has no proven efficacy in preventing severe RSV disease."
+  },
+  "56": {
+   "A": "Antibiotic prophylaxis for staff does not prevent viral RSV transmission.",
+   "C": "Sharing suction equipment promotes cross-infection and should be avoided.",
+   "D": "Omitting hand washing increases nosocomial spread; RSV is transmitted by contact with secretions and fomites."
+  },
+  "57": {
+   "A": "An RSV antigen result confirms the virus but does not measure severity or guide disposition.",
+   "B": "X-ray infiltrates correlate poorly with severity and do not determine disposition.",
+   "D": "Platelet count does not reflect bronchiolitis severity; clinical assessment of breathing, oxygenation and feeding does."
+  },
+  "58": {
+   "A": "Hypertonic saline does not produce immediate viral clearance.",
+   "B": "No nebulised therapy cures bronchiolitis, which is self-limiting.",
+   "D": "Hypertonic saline has not been shown to reliably prevent admission in the emergency setting."
+  },
+  "59": {
+   "B": "Cyanotic pauses in a 6-week-old are apnoeic episodes requiring admission, not reassurance.",
+   "C": "Antihistamines have no role in bronchiolitis and do not treat apnoea.",
+   "D": "Outpatient follow-up is unsafe for an infant with cyanotic apnoeas needing monitoring."
+  },
+  "60": {
+   "A": "Hydration assessment is needed in every case to guide feeding support and admission decisions.",
+   "B": "Bronchiolitis is a clinical diagnosis, so clinical assessment is essential.",
+   "C": "Pulse oximetry when indicated identifies hypoxaemia and guides oxygen therapy and disposition."
+  },
+  "61": {
+   "B": "Wheeze only with colds and well between episodes does not imply congenital heart disease.",
+   "C": "Cystic fibrosis is suggested by poor growth and chronic wet cough, not purely cold-associated wheeze with normal intervals.",
+   "D": "Complete symptom resolution between episodes argues against fixed obstruction."
+  },
+  "62": {
+   "A": "An isolated viral wheeze episode does not significantly raise the likelihood of persistent asthma.",
+   "B": "Absence of atopy and symptoms lowers the probability of persistent asthma.",
+   "C": "Normal growth alone is non-specific and does not predict persistent asthma; eczema and parental asthma do."
+  },
+  "63": {
+   "B": "Interval symptoms with play and at night are not explained by bronchiolitis, an acute viral illness of infancy.",
+   "C": "Foreign body is suspected after choking or with focal signs, not in every child with interval multiple-trigger symptoms.",
+   "D": "Bacterial pneumonia causes fever and focal signs, not recurrent interval wheeze provoked by play and night."
+  },
+  "64": {
+   "B": "Brief wheeze with colds is typical episodic viral wheeze, not a red flag.",
+   "C": "Normal growth is reassuring; failure to thrive is the red flag.",
+   "D": "Bronchodilator response supports asthma or viral wheeze rather than an alternative pathology."
+  },
+  "65": {
+   "A": "Allergic rhinitis does not cause abrupt wheeze while eating; this history mandates excluding aspiration.",
+   "B": "RSV bronchiolitis follows a viral prodrome, not sudden onset during eating peanuts.",
+   "C": "Congenital hypothyroidism is unrelated to acute wheeze during eating."
+  },
+  "66": {
+   "B": "Routine CT for all preschool wheezers adds radiation and is reserved for suspected structural disease.",
+   "C": "The Widal test is serology for enteric fever and is irrelevant to wheeze assessment.",
+   "D": "A single total IgE lacks specificity and cannot by itself establish preschool asthma."
+  },
+  "67": {
+   "B": "Permanent high-dose oral steroids carry major systemic toxicity and are not a diagnostic trial approach.",
+   "C": "A trial without follow-up cannot assess response, which is the purpose of the trial.",
+   "D": "Antibiotics are not controllers and do not test asthma likelihood."
+  },
+  "68": {
+   "A": "Uncomplicated eczema does not cause localised recurrent pneumonia.",
+   "B": "Simple rhinitis is an upper-airway condition and cannot explain recurrent same-lobe pneumonia.",
+   "C": "Iron deficiency does not produce localised recurrent wheeze and pneumonia; same-region recurrence implies anatomical obstruction."
+  },
+  "69": {
+   "A": "Seasonal itchy eyes suggest allergic conjunctivitis and atopy, not aspiration.",
+   "C": "Exercise-only cough suggests exercise-induced bronchoconstriction rather than aspiration.",
+   "D": "Isolated headache has no relation to aspiration-related wheeze."
+  },
+  "70": {
+   "A": "Clubbing and chronic productive cough are atypical for simple viral wheeze and demand investigation.",
+   "B": "Acute otitis media does not cause clubbing or chronic productive cough.",
+   "D": "Allergic rhinitis causes nasal symptoms and never clubbing."
+  },
+  "71": {
+   "B": "Dengue NS1 detects acute dengue infection and is irrelevant to CF.",
+   "C": "The Widal test is for enteric fever, not cystic fibrosis.",
+   "D": "Serum uric acid does not diagnose CF; sweat chloride testing is the standard diagnostic test."
+  },
+  "72": {
+   "B": "Bronchial smooth-muscle spasm causes intrathoracic expiratory wheeze, not predominantly inspiratory noise.",
+   "C": "Pleural effusion causes dullness and reduced breath sounds, not inspiratory noisy breathing.",
+   "D": "Pulmonary oedema causes crackles and dyspnoea, not stridor, and is not always the cause of inspiratory noise."
+  },
+  "73": {
+   "A": "Many preschool wheezers outgrow symptoms, so not all wheeze becomes asthma.",
+   "C": "Many children outgrow preschool wheeze, making this statement false.",
+   "D": "Phenotypes are unstable over time, which is exactly why reassessment is needed."
+  },
+  "74": {
+   "A": "Safe drinking water is not a respiratory risk factor.",
+   "C": "Outdoor play is encouraged and does not worsen recurrent wheeze.",
+   "D": "Vaccination protects against respiratory infections and does not worsen wheeze."
+  },
+  "75": {
+   "B": "Inhaler demonstration is essential because poor technique is a common cause of treatment failure.",
+   "C": "Most coughs and wheeze episodes are viral; antibiotics for every cough promote resistance without benefit.",
+   "D": "Activity should not be restricted; good control and an action plan allow normal activity."
+  }
+ }
+}

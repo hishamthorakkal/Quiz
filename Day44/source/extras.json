@@ -1,0 +1,442 @@
+{
+ "title": "Immunodeficiency, JIA, Childhood SLE & Anaphylaxis",
+ "calc_items": [
+  {
+   "title": "Absolute neutrophil count",
+   "question": "WBC 2,400/µL with neutrophils 20% and bands 5%. Calculate the absolute neutrophil count.",
+   "working": "2400 × 0.25 = 600/µL.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 600,
+     "unit": "/µL"
+    }
+   ]
+  },
+  {
+   "title": "Corrected calcium",
+   "question": "Total calcium 7.4 mg/dL, albumin 2.4 g/dL. Using Ca + 0.8 × (4 − albumin), calculate the corrected calcium.",
+   "working": "7.4 + 0.8 × 1.6 = 8.68 mg/dL; the formula is imperfect and ionised calcium is preferred when accuracy matters.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 8.68,
+     "unit": "mg/dL"
+    }
+   ]
+  },
+  {
+   "title": "Absolute lymphocyte count",
+   "question": "WBC 5,000/µL with lymphocytes 12%. Calculate the absolute lymphocyte count.",
+   "working": "5000 × 0.12 = 600/µL; interpret against age-specific ranges.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 600,
+     "unit": "/µL"
+    }
+   ]
+  },
+  {
+   "title": "Urine protein/creatinine ratio",
+   "question": "Urine protein 80 mg/dL and urine creatinine 40 mg/dL. Calculate the protein/creatinine ratio.",
+   "working": "80 ÷ 40 = 2.0 mg/mg; interpret against age-specific thresholds.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 2.0,
+     "unit": "mg/mg"
+    }
+   ]
+  },
+  {
+   "title": "Weight-based arithmetic (not a drug order)",
+   "question": "Calculate 0.01 mg/kg for a 25-kg child (arithmetic only — no route, formulation, maximum or indication implied).",
+   "working": "0.01 × 25 = 0.25 mg; do not apply without drug-specific route and maximum-dose guidance.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 0.25,
+     "unit": "mg"
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "A": "BTK mutation causes X-linked agammaglobulinaemia with absent B cells; the thymus, calcium and heart are normal.",
+   "B": "WAS mutation gives eczema, microthrombocytopenia and infections, not thymic aplasia, hypocalcaemia or conotruncal defects.",
+   "C": "ADA deficiency causes SCID with a small thymus and skeletal changes, but not hypoparathyroid hypocalcaemia or conotruncal heart disease."
+  },
+  "2": {
+   "A": "STAT3 loss causes hyper-IgE syndrome with very high IgE, eczema and cold abscesses, not panhypogammaglobulinaemia with absent tonsils.",
+   "C": "CD40 ligand deficiency causes X-linked hyper-IgM with normal or high IgM and present lymphoid tissue, not all immunoglobulins low.",
+   "D": "FOXP3 mutation causes IPEX (enteropathy, diabetes, eczema) from regulatory T-cell failure, not agammaglobulinaemia."
+  },
+  "3": {
+   "A": "CGD causes catalase-positive bacterial and fungal abscesses; it does not cause eczema or small-platelet thrombocytopenia.",
+   "B": "Ataxia telangiectasia presents with ataxia, telangiectasia and raised AFP; platelets are normal and eczema is not a hallmark.",
+   "D": "CVID is an antibody deficiency usually presenting later; it lacks the eczema and congenital microthrombocytopenia triad in a boy."
+  },
+  "4": {
+   "A": "Terminal complement defects cause Neisseria infection and are tested with CH50, not the dihydrorhodamine assay.",
+   "B": "IL-2 receptor signalling defects cause T-cell or combined immunodeficiency; DHR measures neutrophil oxidative burst, which they leave intact.",
+   "D": "BTK defects cause agammaglobulinaemia with encapsulated bacterial infections; neutrophil respiratory burst and DHR are normal."
+  },
+  "5": {
+   "A": "CGD neutrophils migrate normally and form pus and granulomas; cord separation is not delayed and baseline neutrophilia is not typical.",
+   "B": "Selective IgA deficiency is often asymptomatic or causes sinopulmonary infection; it does not affect cord separation or pus formation.",
+   "C": "Chediak-Higashi causes giant granules, partial albinism and neutropenia rather than marked neutrophilia with delayed cord separation."
+  },
+  "6": {
+   "A": "IgE deficiency is not a recognised cause of invasive neisserial infection.",
+   "B": "BTK deficiency predisposes broadly to encapsulated bacteria (pneumococcus, Haemophilus) and enteroviruses, not specifically recurrent Neisseria.",
+   "D": "Myeloperoxidase deficiency is usually asymptomatic or causes Candida infection in diabetics, not recurrent meningococcal disease."
+  },
+  "7": {
+   "A": "Vaccinating before immune evaluation risks disseminated vaccine-strain disease (e.g. BCG, rotavirus) in suspected SCID.",
+   "C": "Inactivated vaccines are safe, though they may be poorly immunogenic; it is live vaccines that must be avoided.",
+   "D": "Early live vaccines in profound T-cell deficiency can cause disseminated BCG, rotavirus or measles vaccine-strain infection."
+  },
+  "8": {
+   "A": "Wiskott-Aldrich causes eczema and microthrombocytopenia; it does not cause cerebellar ataxia or raised AFP.",
+   "C": "Hyper-IgE syndrome features eczema, cold abscesses and very high IgE, not ataxia, telangiectasia or elevated AFP.",
+   "D": "DiGeorge causes thymic hypoplasia, hypocalcaemia and cardiac defects, not progressive ataxia, telangiectasia or raised AFP."
+  },
+  "9": {
+   "A": "Transient hypogammaglobulinaemia occurs in infancy, usually with preserved vaccine responses, and resolves by early childhood.",
+   "B": "C9 deficiency predisposes mainly to Neisseria infection, with normal IgG and vaccine responses.",
+   "D": "X-linked SCID presents in early infancy with opportunistic infections and failure to thrive, not adolescent sinopulmonary infection."
+  },
+  "10": {
+   "A": "Hereditary angioedema causes recurrent non-pitting swelling and abdominal attacks, not infections or failure to thrive.",
+   "C": "Isolated IgA deficiency is often asymptomatic or causes mild sinopulmonary infection, not severe viral and fungal infection from infancy.",
+   "D": "Periodic fever syndromes cause recurrent sterile inflammatory fevers, not true opportunistic infection with failure to thrive."
+  },
+  "11": {
+   "A": "CRP is an acute-phase marker of inflammation and gives no information on specific antibody production.",
+   "B": "ESR is a nonspecific inflammation marker and does not test functional antibody responses.",
+   "D": "Serum albumin reflects nutrition, liver synthesis or protein loss, not antibody function."
+  },
+  "12": {
+   "A": "LAD-I causes delayed cord separation, leucocytosis and pus-less infections, not eczema, coarse facies or retained primary teeth.",
+   "C": "BTK deficiency causes agammaglobulinaemia without eczema, coarse facies or retained primary teeth.",
+   "D": "C1 inhibitor deficiency causes hereditary angioedema, not recurrent infections or eczema."
+  },
+  "13": {
+   "B": "Serum troponin assesses myocardial injury and has no role in screening for immunodeficiency.",
+   "C": "A plain abdominal radiograph does not assess immune function.",
+   "D": "Urinary ketones reflect metabolic state and give no information about the immune system."
+  },
+  "14": {
+   "A": "Unirradiated cellular products contain viable donor lymphocytes that can cause fatal transfusion-associated GVHD in SCID.",
+   "B": "Red cells and platelets both carry donor lymphocytes, so restricting precautions to platelets does not remove the GVHD risk.",
+   "C": "Unmodified whole blood contains viable lymphocytes and maximises GVHD risk; irradiated (and CMV-safe) components are needed."
+  },
+  "15": {
+   "B": "Food intolerance is not an infection phenotype and does not indicate a phagocyte defect.",
+   "C": "Seasonal rhinitis is an allergic phenomenon, not evidence of immunodeficiency.",
+   "D": "Recurrent urticaria is a mast-cell phenomenon and does not suggest phagocyte dysfunction."
+  },
+  "16": {
+   "B": "Bone marrow aspiration is reserved for suspected malignancy (cytopenias, bone pain, systemic features), not routine oligoarthritis.",
+   "C": "Troponin has no role; cardiac involvement is not a feature of oligoarticular JIA.",
+   "D": "Serum amylase is irrelevant; pancreatitis is not a complication screened for in oligoarticular JIA."
+  },
+  "17": {
+   "A": "Twelve months is not the ILAR threshold; six weeks of persistent arthritis is required.",
+   "B": "Two weeks is too short and would include transient viral or reactive arthritis.",
+   "C": "Forty-eight hours describes acute arthritis, far below the six-week JIA requirement."
+  },
+  "18": {
+   "A": "Septic arthritis is excluded by the stem and does not cause quotidian fever with an evanescent salmon rash.",
+   "B": "Reactive arthritis follows enteric or genitourinary infection with asymmetric lower-limb arthritis, without quotidian fever and salmon rash.",
+   "D": "Oligoarticular JIA lacks systemic features such as quotidian fever and evanescent rash."
+  },
+  "19": {
+   "A": "A flare typically raises platelets and fibrinogen; falling platelets and fibrinogen with high ferritin signal MAS.",
+   "B": "Isolated ITP does not explain hyperferritinaemia and hypofibrinogenaemia.",
+   "C": "Iron deficiency causes low ferritin, the opposite of this picture."
+  },
+  "20": {
+   "A": "RF-positive polyarthritis involves five or more, usually small, joints symmetrically, without enthesitis or HLA-B27 association.",
+   "C": "Enthesitis with HLA-B27 positivity is an ILAR exclusion for oligoarticular JIA and defines enthesitis-related arthritis.",
+   "D": "Systemic JIA requires quotidian fever with rash, serositis or organomegaly, absent here."
+  },
+  "21": {
+   "A": "JIA is not infective; antibiotics are not part of disease-modifying therapy.",
+   "C": "Rehabilitation and physiotherapy are core components of JIA care, not something to avoid.",
+   "D": "Raising urate has no therapeutic role in JIA."
+  },
+  "22": {
+   "B": "Labelling the joint as JIA risks missing septic arthritis, which can destroy the joint within days.",
+   "C": "ANA neither diagnoses nor excludes infection; waiting delays joint aspiration and antibiotics.",
+   "D": "Physiotherapy alone ignores a possible septic joint, which needs urgent aspiration and antibiotics."
+  },
+  "23": {
+   "A": "Nocturnal cramps suggest benign growing pains or mechanical causes, not inflammatory synovitis.",
+   "B": "Absence of morning symptoms argues against inflammatory arthritis, which characteristically causes morning stiffness.",
+   "D": "Activity-related pain without swelling suggests mechanical or overuse pain."
+  },
+  "24": {
+   "A": "JIA uveitis is often silent until damage occurs; waiting for visual loss defeats the purpose of screening.",
+   "B": "Absence of symptoms does not exclude uveitis, which is typically asymptomatic in oligoarticular JIA.",
+   "D": "ANA positivity increases, rather than excludes, uveitis risk."
+  },
+  "25": {
+   "A": "Absent sweat glands suggest ectodermal dysplasia, not psoriatic arthritis.",
+   "C": "Congenital cataracts are unrelated to psoriatic JIA.",
+   "D": "Neonatal hypocalcaemia suggests DiGeorge or parathyroid disorders, not psoriatic JIA."
+  },
+  "26": {
+   "A": "RF-positive polyarthritis carries the highest erosive risk among JIA categories, so joint destruction is likely without treatment.",
+   "C": "RF-positive disease tends to persist into adulthood; spontaneous resolution is least likely in this category.",
+   "D": "Axial disease characterises enthesitis-related arthritis; RF-positive disease affects peripheral small joints."
+  },
+  "27": {
+   "B": "HLA-B27 is common in healthy people and only supports enthesitis-related arthritis; it is not diagnostic.",
+   "C": "ESR is nonspecific; it may be normal in JIA or raised in infection and malignancy.",
+   "D": "ANA is common in healthy children and serves as a uveitis risk marker, not a diagnostic test."
+  },
+  "28": {
+   "A": "Live vaccines are generally avoided during significant immunosuppression and do nothing to address toxicity.",
+   "B": "Cytopenias and transaminitis are recognised methotrexate toxicities that require action.",
+   "C": "Increasing the dose would worsen marrow and liver toxicity."
+  },
+  "29": {
+   "A": "A falling ESR with cytopenias and persistent fever reflects fibrinogen consumption in MAS, not improvement.",
+   "B": "Iron deficiency does not lower ESR or cause cytopenias amid persisting fever.",
+   "D": "Dehydration does not explain cytopenias or a falling ESR with ongoing fever."
+  },
+  "30": {
+   "A": "Bony tenderness without inflammation suggests bone pathology (trauma, infection, malignancy), not synovitis.",
+   "B": "Bruising suggests trauma or a bleeding disorder, not synovitis.",
+   "C": "Normal motion without swelling describes a normal joint or arthralgia, not active synovitis."
+  },
+  "31": {
+   "B": "JIA without systemic features does not cause malar rash, proteinuria or complement consumption.",
+   "C": "HSP causes palpable purpura and nephritis with usually normal complement, not malar rash with low C3/C4.",
+   "D": "Acute rheumatic fever causes migratory arthritis and carditis after streptococcal infection, not malar rash or hypocomplementaemic nephritis."
+  },
+  "32": {
+   "A": "Anti-mitochondrial antibody is the marker of primary biliary cholangitis, not SLE.",
+   "B": "Anti-CCP is specific for rheumatoid arthritis (and RF-positive JIA), not SLE.",
+   "D": "Rheumatoid factor is nonspecific and does not track lupus nephritis."
+  },
+  "33": {
+   "A": "Creatinine monitoring is essential when nephritis is suspected, not something to stop.",
+   "C": "Haematuria, proteinuria and hypertension indicate likely lupus nephritis requiring urgent evaluation.",
+   "D": "Hypertension and proteinuria are not explained by cystitis; glomerular disease must be assessed."
+  },
+  "34": {
+   "A": "Anti-Jo-1 is associated with antisynthetase syndrome in myositis, not neonatal heart block.",
+   "C": "Anti-centromere is associated with limited systemic sclerosis, not neonatal lupus.",
+   "D": "Anti-CCP is a rheumatoid arthritis marker and is not linked to congenital heart block."
+  },
+  "35": {
+   "A": "Platelet storage pool defects cause bleeding with a normal aPTT, not thrombosis.",
+   "C": "Vitamin K deficiency prolongs PT more than aPTT and causes bleeding, not thrombosis.",
+   "D": "Factor VIII deficiency prolongs aPTT but causes bleeding rather than thrombosis."
+  },
+  "36": {
+   "A": "Isolated C9 deficiency is an inherited defect with Neisseria risk, not a marker of lupus nephritis activity.",
+   "B": "Normal complement does not exclude nephritis; urinalysis and biopsy determine renal involvement.",
+   "D": "Active immune-complex disease consumes complement, lowering rather than raising C3 and C4."
+  },
+  "37": {
+   "A": "Seasonal allergy does not cause fever, cytopenias and very high ferritin.",
+   "B": "Tension headache does not explain fever, rash, cytopenias or hyperferritinaemia.",
+   "C": "Iron deficiency causes low ferritin, opposite to this picture."
+  },
+  "38": {
+   "A": "Mild myopia is a refractive error, not a neuropsychiatric lupus feature.",
+   "C": "Dental caries are unrelated to CNS lupus.",
+   "D": "Exercise soreness is a benign musculoskeletal symptom, not neuropsychiatric involvement."
+  },
+  "39": {
+   "A": "Spirometry assesses lung function and does not detect nephritis.",
+   "C": "Serum lipase assesses pancreatitis, not renal involvement.",
+   "D": "Audiometry tests hearing and has no role in renal surveillance."
+  },
+  "40": {
+   "A": "Coombs-positive haemolysis is immune-mediated, not an inherited bleeding disorder.",
+   "C": "Malignancy may need exclusion, but Coombs-positive haemolysis with thrombocytopenia in known SLE is a recognised lupus manifestation.",
+   "D": "Folate deficiency causes macrocytic anaemia without a positive Coombs test."
+  },
+  "41": {
+   "A": "ANA is an autoantibody and does not measure glomerular filtration.",
+   "B": "ANA is not a marker of bacterial infection.",
+   "C": "ANA is sensitive but nonspecific, positive in healthy children and other diseases, so it cannot prove SLE alone."
+  },
+  "42": {
+   "A": "Prolonged glucocorticoids suppress, not improve, linear growth.",
+   "B": "Steroids cause hyperglycaemia, weight gain, dyslipidaemia and hypertension.",
+   "D": "Glucocorticoids increase, not abolish, infection risk."
+  },
+  "43": {
+   "A": "Antibody titres do not distinguish infection from flare, and delaying assessment risks missing sepsis.",
+   "B": "Assuming drug reaction risks missing infection or active lupus.",
+   "D": "Treating every fever as flare with more immunosuppression risks worsening an unrecognised infection."
+  },
+  "44": {
+   "A": "Glycosuria after sweets reflects hyperglycaemia or tubular handling, not glomerulonephritis.",
+   "B": "A normal urinalysis argues against active glomerulonephritis.",
+   "C": "Alkaline urine is nonspecific and does not indicate glomerular inflammation."
+  },
+  "45": {
+   "A": "Anti-AChR antibodies cause myasthenia gravis, not antiphospholipid syndrome.",
+   "C": "Anti-tissue transglutaminase is the coeliac disease marker.",
+   "D": "Anti-GBM antibodies cause Goodpasture disease, not antiphospholipid syndrome."
+  },
+  "46": {
+   "B": "Viral exanthems do not cause rapid-onset wheeze and hypotension after food.",
+   "C": "Chronic urticaria requires wheals for over six weeks and lacks respiratory and circulatory compromise.",
+   "D": "Eczema is a chronic skin condition and does not cause acute wheeze or hypotension."
+  },
+  "47": {
+   "A": "Salbutamol only treats bronchospasm and does not reverse shock or upper airway oedema.",
+   "C": "Antihistamines relieve skin symptoms but act slowly and do not treat airway or circulatory compromise.",
+   "D": "Corticosteroids act too slowly for acute anaphylaxis and have no proven benefit in preventing biphasic reactions."
+  },
+  "48": {
+   "A": "IV fluids are appropriate adjuncts for shock alongside adrenaline; the drug classically misused in place of adrenaline is an antihistamine.",
+   "B": "IM adrenaline is itself the first-line treatment, so it cannot be a substitute for itself.",
+   "D": "Airway support is essential life support alongside adrenaline; the commonly misused substitute is an antihistamine."
+  },
+  "49": {
+   "A": "Kawasaki disease causes fever, conjunctivitis, mucosal changes and rash, not recurrent angioedema with low C4.",
+   "C": "IgE-mediated reactions usually include urticaria and have normal C4.",
+   "D": "Acute rheumatic fever causes carditis and migratory arthritis, not recurrent angioedema with low C4."
+  },
+  "50": {
+   "A": "Serotonin is not the mediator of hereditary angioedema.",
+   "C": "Dopamine has no role in hereditary angioedema.",
+   "D": "Histamine drives allergic angioedema; HAE is bradykinin-mediated, explaining its poor antihistamine response."
+  },
+  "51": {
+   "B": "Contact dermatitis is a delayed skin reaction, not repetitive vomiting and lethargy.",
+   "C": "Classic IgE anaphylaxis is usually rapid with urticaria, wheeze or hypotension; delayed isolated vomiting with lethargy fits FPIES.",
+   "D": "Lactose intolerance causes bloating and diarrhoea, not repetitive vomiting with lethargy hours after a food."
+  },
+  "52": {
+   "B": "Broad panels without history yield many clinically irrelevant positive sensitisations.",
+   "C": "Positive IgE shows sensitisation only; many sensitised children tolerate the food.",
+   "D": "A single negative test does not exclude allergy when the history is convincing."
+  },
+  "53": {
+   "B": "Eosinophil count is nonspecific and does not confirm reactivity to a food.",
+   "C": "Total IgE is nonspecific and does not identify allergy to a particular food.",
+   "D": "ESR is an inflammation marker with no role in food allergy diagnosis."
+  },
+  "54": {
+   "A": "Skin testing belongs to later evaluation; waiting delays life-saving adrenaline.",
+   "C": "Emollients treat eczema and are irrelevant to anaphylaxis.",
+   "D": "Oral antihistamines do not treat bronchospasm or hypotension."
+  },
+  "55": {
+   "A": "Isolated urticaria does not require intubation; airway intervention is for airway compromise.",
+   "C": "Food-induced urticaria is not infection; antibiotics are not indicated.",
+   "D": "Exposure history is central to identifying the trigger and risk of progression."
+  },
+  "56": {
+   "A": "Arthritis is not a consequence of accidental food allergen exposure.",
+   "B": "Asthma increases the risk of acute severe respiratory reactions, not merely delayed eczema.",
+   "D": "Asthma increases rather than prevents respiratory involvement during reactions."
+  },
+  "57": {
+   "A": "Bradykinin angioedema responds poorly to antihistamines.",
+   "C": "Eosinophilia is not a feature of bradykinin angioedema.",
+   "D": "Bradykinin angioedema typically occurs without hives."
+  },
+  "58": {
+   "A": "Total IgE is often raised in eczema and does not identify specific food allergy.",
+   "B": "Unrestricted panels detect irrelevant sensitisation and lead to unnecessary elimination.",
+   "D": "Unnecessary permanent elimination risks poor nutrition and may promote loss of tolerance."
+  },
+  "59": {
+   "A": "Oral fluids are inadequate and unsafe in shock; IV or IO isotonic fluids are needed.",
+   "C": "Persistent hypotension requires continuous monitoring and escalation, not delay.",
+   "D": "A hypotensive child needs resuscitation and observation, not discharge."
+  },
+  "60": {
+   "B": "Caregiver education on recognition and adrenaline use is essential after anaphylaxis.",
+   "C": "Avoidance alone does not prepare caregivers for accidental exposures; an emergency plan is required.",
+   "D": "Topical steroids do not prevent or treat anaphylaxis."
+  },
+  "61": {
+   "A": "XLA causes low IgG, IgA and IgM with absent B cells.",
+   "B": "SCID causes severe infections in infancy with T-cell deficiency and usually low immunoglobulins of all classes.",
+   "C": "CGD has normal or high immunoglobulins with catalase-positive abscesses; it does not cause isolated low IgA."
+  },
+  "62": {
+   "A": "CD8 is a cytotoxic T-cell co-receptor, not the T-B costimulatory ligand needed for class switching.",
+   "B": "BTK is a B-cell signalling kinase, not a T-cell ligand; its defect causes XLA, not hyper-IgM.",
+   "D": "C3 is a complement component; its deficiency causes pyogenic infections, not hyper-IgM."
+  },
+  "63": {
+   "B": "DiGeorge does not cause giant granules or albinism.",
+   "C": "CVID causes antibody deficiency without giant neutrophil granules or pigment defects.",
+   "D": "LAD causes leucocytosis and delayed cord separation, not giant granules or albinism."
+  },
+  "64": {
+   "B": "Ceruloplasmin is used for Wilson disease, not SCID characterisation.",
+   "C": "Serum urate does not define the SCID phenotype.",
+   "D": "Bone age is irrelevant to immunophenotyping."
+  },
+  "65": {
+   "A": "Bacterial meningitis is an acute febrile illness, not an eight-week afebrile oligoarthritis.",
+   "B": "Osteomyelitis is a mimic to exclude, not the diagnosis reached by exclusion; 'always' also overstates it.",
+   "C": "Leukaemia is a mimic to exclude, not the diagnosis reached after exclusion."
+  },
+  "66": {
+   "A": "Morning stiffness alone suggests inflammatory arthritis, not malignancy.",
+   "B": "A mild knee effusion alone is typical of oligoarticular JIA.",
+   "D": "ANA positivity is common in JIA and healthy children and does not indicate malignancy."
+  },
+  "67": {
+   "A": "Assuming drug efficacy ignores the serious infection risk of biologics.",
+   "C": "Live vaccines are contraindicated during biologic immunosuppression and do not treat acute illness.",
+   "D": "CRP may be blunted by biologics, especially IL-6 blockade, so a normal CRP cannot exclude infection."
+  },
+  "68": {
+   "A": "Skin pigmentation changes are not organ-threatening.",
+   "B": "Refractive error is unrelated to lupus activity.",
+   "D": "Dental enamel changes are not organ-threatening."
+  },
+  "69": {
+   "A": "Anti-GBM causes Goodpasture disease, not drug-induced lupus.",
+   "B": "Anti-CCP is associated with rheumatoid arthritis.",
+   "D": "Anti-mitochondrial antibody is associated with primary biliary cholangitis."
+  },
+  "70": {
+   "A": "Otitis externa does not cause hypertension with seizures.",
+   "C": "Seizures with hypertension should not be attributed to migraine without excluding PRES and CNS lupus.",
+   "D": "Benign positional vertigo causes positional vertigo, not hypertension with seizures."
+  },
+  "71": {
+   "B": "Anti-Ro is not associated with cleft palate.",
+   "C": "Congenital hypothyroidism is not an anti-Ro complication.",
+   "D": "Neural tube defects relate to periconceptional folate status, not anti-Ro antibodies."
+  },
+  "72": {
+   "A": "Lactose malabsorption causes gastrointestinal symptoms, not exercise-associated anaphylaxis.",
+   "B": "Vasovagal events do not cause multisystem allergic features after wheat and exercise.",
+   "C": "Contact dermatitis is a delayed localised skin reaction, not anaphylaxis."
+  },
+  "73": {
+   "A": "Pallor with rapid improvement when supine is typical of vasovagal syncope.",
+   "B": "Brief dizziness alone fits vasovagal syncope.",
+   "D": "Bradycardia without skin symptoms favours vasovagal syncope; anaphylaxis usually causes tachycardia."
+  },
+  "74": {
+   "A": "Antibiotics do not prevent allergic reactions.",
+   "B": "Eliminating all foods is unsafe and unnecessary; avoidance should be trigger-specific.",
+   "C": "Schools need communication and an action plan to manage accidental exposures."
+  },
+  "75": {
+   "A": "Serum sickness is an immune-complex reaction occurring days after exposure, not recurrence of anaphylaxis.",
+   "B": "Contact urticaria follows direct skin contact and needs a new exposure.",
+   "D": "Type IV dermatitis is delayed and localised, not recurrent systemic anaphylaxis."
+  }
+ }
+}

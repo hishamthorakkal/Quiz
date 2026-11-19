@@ -1,0 +1,442 @@
+{
+ "title": "Pneumonia, Empyema, CF, Bronchiectasis & PCD, Dermatology, Orthopaedics, ENT & OSA",
+ "calc_items": [
+  {
+   "title": "Weight-based dose arithmetic only",
+   "question": "Calculate a hypothetical 40 mg/kg/dose for a 20-kg child (arithmetic only, not a prescription).",
+   "working": "20 × 40 = 800 mg per dose; check WHO eligibility, maximum, formulation and local protocol.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 800,
+     "unit": "mg"
+    }
+   ]
+  },
+  {
+   "title": "Pleural drainage",
+   "question": "A 300-mL pleural collection has 75 mL drained. Calculate the percentage drained.",
+   "working": "75/300 × 100 = 25%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 25,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "BMI",
+   "question": "Weight 42 kg, height 1.40 m. Calculate the BMI.",
+   "working": "42/1.40² = 21.43 kg/m²; interpret on BMI-for-age charts.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 21.43,
+     "unit": "kg/m²"
+    }
+   ]
+  },
+  {
+   "title": "Spirometry change",
+   "question": "FEV1 is 1.20 L before and 1.38 L after bronchodilator. Calculate the percentage change from baseline.",
+   "working": "(1.38 − 1.20)/1.20 × 100 = 15%; interpretation uses current paediatric criteria.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 15,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Saturation difference",
+   "question": "SpO2 improves from 87% to 95%. Calculate the difference.",
+   "working": "95 − 87 = 8 percentage points.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 8,
+     "unit": "percentage points"
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "A": "Fluconazole is an antifungal with no activity against Streptococcus pneumoniae, the main bacterial cause of childhood CAP.",
+   "B": "Metronidazole covers anaerobes and protozoa only; it does not treat pneumococcus and has no role as first-line CAP therapy.",
+   "C": "Ciprofloxacin has poor pneumococcal activity and is not recommended first-line in children; fluoroquinolones are reserved for specific resistant infections."
+  },
+  "2": {
+   "A": "Rhinorrhoea alone is a common upper respiratory feature and does not indicate severe illness.",
+   "B": "Normal play reflects a well, alert child and is reassuring, the opposite of a danger sign.",
+   "C": "An isolated mild cough is a non-specific symptom, not one of the WHO/IMNCI general danger signs."
+  },
+  "3": {
+   "A": "SpO2 86% with marked recession is hypoxaemic severe pneumonia needing admission; home observation is unsafe.",
+   "B": "Oxygen must never be delayed for imaging; hypoxaemia is treated immediately and the radiograph obtained once the child is stabilised.",
+   "C": "Antihistamines have no role in pneumonia and do nothing to correct hypoxaemia or respiratory distress."
+  },
+  "4": {
+   "A": "Mycobacterium leprae causes skin and peripheral nerve disease (leprosy), not an outbreak of atypical pneumonia.",
+   "C": "Candida pneumonia is rare and occurs in immunocompromised or critically ill patients, not school outbreaks in healthy children.",
+   "D": "Pneumocystis causes interstitial pneumonia in immunocompromised hosts (HIV, transplant), not community outbreaks in a well school-age child; Mycoplasma fits the epidemiology."
+  },
+  "5": {
+   "B": "Barium swallow evaluates the oesophagus and swallowing, not pleural fluid.",
+   "C": "Abdominal MRI does not image the pleural space and is unnecessary for suspected effusion.",
+   "D": "Cranial CT has no relevance to a suspected parapneumonic effusion and adds radiation without benefit."
+  },
+  "6": {
+   "A": "Enterobius vermicularis is a pinworm causing perianal itch; it does not cause pneumonia.",
+   "C": "Pertussis causes paroxysmal cough, and its pneumonia is usually patchy or secondary bacterial, not a round consolidation.",
+   "D": "Varicella pneumonia gives diffuse nodular infiltrates, mostly in adults or immunocompromised hosts, not the solitary round pneumonia typical of pneumococcus."
+  },
+  "7": {
+   "A": "Uncomplicated CAP does not require CT; CT is reserved for complications such as necrosis or abscess.",
+   "C": "A chest radiograph carries a very small radiation dose and does not cause immediate fibrosis; repeat films are avoided because they rarely change management.",
+   "D": "Radiographs can show consolidation; the point is that radiological resolution lags clinical recovery, so routine repeats add little."
+  },
+  "8": {
+   "A": "Hypotension, delayed capillary refill and confusion indicate shock, not recovery.",
+   "B": "Wheeze does not explain hypotension, poor perfusion and altered mental state.",
+   "C": "Viral rhinitis is a trivial upper airway illness and cannot account for circulatory failure."
+  },
+  "9": {
+   "B": "Bilateral symmetric wheeze with eczema suggests atopic asthma rather than a focal airway obstruction.",
+   "C": "Gradual failure to thrive points to chronic disease such as CF or immunodeficiency, not acute aspiration.",
+   "D": "Diffuse crackles after fever suggest infective bronchopneumonia, not the abrupt onset and focal signs of a foreign body."
+  },
+  "10": {
+   "A": "A 21-day course is far longer than any WHO recommendation for non-severe pneumonia and promotes resistance without benefit.",
+   "C": "A single dose is insufficient; WHO recommends a multi-day course of oral amoxicillin.",
+   "D": "Six months of antibiotics is a tuberculosis-type duration with no role in acute community-acquired pneumonia."
+  },
+  "11": {
+   "A": "An abdominal film does not image the pleural space and cannot show septations.",
+   "C": "An ECG records cardiac electrical activity and gives no information about pleural fluid.",
+   "D": "A bone scan assesses skeletal turnover and cannot characterise pleural fluid."
+  },
+  "12": {
+   "A": "Corticosteroids do not treat infected pleural collections and are not standard therapy for parapneumonic effusion.",
+   "B": "Antitussives do nothing for a large effusion causing respiratory compromise and may impair secretion clearance.",
+   "C": "A large effusion with compromise needs active drainage assessment; observation without reassessment risks deterioration."
+  },
+  "13": {
+   "A": "Chylothorax is defined by triglycerides and chylomicrons, not by low pH.",
+   "B": "A transudate has normal pH and low protein and LDH; pH below 7.2 indicates an inflammatory, infected exudate.",
+   "D": "Normal pleural fluid is alkaline (around 7.6); pH below 7.2 is clearly abnormal."
+  },
+  "14": {
+   "B": "Ascites is peritoneal fluid and unrelated to the pleural space.",
+   "C": "Serous pericardial fluid describes a pericardial effusion, not an infected pleural collection.",
+   "D": "Clear CSF is a normal cerebrospinal finding and has nothing to do with empyema."
+  },
+  "15": {
+   "B": "Inhaled insulin has no role in pleural disease and is not used in children.",
+   "C": "Oral iron treats iron deficiency and does not affect loculations or pleural drainage.",
+   "D": "Nebulised adrenaline is used for croup or airway oedema and does not break down pleural septations."
+  },
+  "16": {
+   "B": "Persistent fever after 48 hours signals possible inadequate source control or a resistant organism; stopping investigation could miss a treatable complication.",
+   "C": "Treatment failure is possible from residual collections, a blocked drain, abscess or resistant pathogens, and must be actively sought.",
+   "D": "Discharge is inappropriate while the child remains febrile with an unresolved pleural infection."
+  },
+  "17": {
+   "A": "Sweat chloride of 72 mmol/L is above the 60 mmol/L diagnostic threshold, so it supports rather than excludes CF.",
+   "B": "Sweat chloride is a CFTR function test; PCD is diagnosed with nasal NO, ciliary studies and genetics, and sweat chloride is normal in PCD.",
+   "C": "The intermediate range is 30-59 mmol/L; 72 mmol/L is in the CF-consistent range."
+  },
+  "18": {
+   "A": "A value of 42 mmol/L is in the intermediate range, which does not exclude CF in a symptomatic infant.",
+   "B": "Intermediate results require repeat testing, CFTR genotyping and follow-up; no follow-up risks missing CF or a CFTR-related disorder.",
+   "C": "Sweat chloride does not diagnose asthma, and an intermediate result with suggestive symptoms points toward CFTR evaluation."
+  },
+  "19": {
+   "A": "Na+/K+-ATPase is a separate basolateral pump; CFTR is an apical ATP-gated anion channel.",
+   "B": "Ciliary dynein defects cause primary ciliary dyskinesia, not cystic fibrosis.",
+   "D": "Haemoglobin subunit defects cause haemoglobinopathies; CFTR is an epithelial ion channel."
+  },
+  "20": {
+   "A": "Haematemesis is not a usual feature of pancreatic insufficiency; it occurs only with complications such as variceal bleeding in CF liver disease.",
+   "C": "Achalasia is not a recognised consequence of CF pancreatic insufficiency.",
+   "D": "Congenital aganglionosis is Hirschsprung disease, a separate developmental disorder, although it is a differential of meconium ileus."
+  },
+  "21": {
+   "A": "The Widal test is serology for enteric fever and says nothing about pancreatic function.",
+   "C": "Serum troponin is a marker of myocardial injury, not pancreatic exocrine function.",
+   "D": "Urine osmolality assesses renal concentrating ability, not fat malabsorption."
+  },
+  "22": {
+   "A": "Routine antifungals for all are not indicated; antifungal therapy is reserved for specific conditions such as ABPA.",
+   "B": "Regular sputum or airway culture surveillance is central to CF care to guide eradication and suppressive therapy.",
+   "D": "Airway clearance physiotherapy is a cornerstone of CF management and should not be avoided."
+  },
+  "23": {
+   "B": "Sweat chloride confirms CF but does not determine modulator eligibility, which depends on the specific CFTR variants.",
+   "C": "Blood group has no relationship to CFTR function or modulator response.",
+   "D": "Height is not an eligibility criterion; approvals are based on genotype and age, with weight used for dosing."
+  },
+  "24": {
+   "B": "Physiological reflux is common in healthy infants and is not a CF red flag.",
+   "C": "Mongolian spots are benign dermal melanocytosis unrelated to CF.",
+   "D": "Isolated transient jaundice is usually physiological; only prolonged cholestatic jaundice raises CF suspicion."
+  },
+  "25": {
+   "A": "CF is congenital but symptoms may emerge later, so a child can present after a negative screen.",
+   "B": "Carriers (heterozygotes) are generally asymptomatic; this does not explain a false-negative screen.",
+   "D": "Sweat testing remains the diagnostic standard; the issue is that screening, not sweat testing, can miss cases."
+  },
+  "26": {
+   "B": "Haemolysis does not cause salt-loss dehydration and is not a feature of CF.",
+   "C": "Renal glucose wasting is unrelated to CF; the salt loss comes from sweat, not urine.",
+   "D": "Aldosterone production is normal in CF; the defect is failure of chloride and sodium reabsorption in the sweat duct."
+  },
+  "27": {
+   "A": "A one-day dry cough is acute and non-specific, not suggestive of chronic suppurative lung disease.",
+   "B": "Hiccups are a diaphragmatic phenomenon unrelated to bronchiectasis.",
+   "C": "Nocturnal snoring suggests upper airway obstruction or OSA, not bronchiectasis."
+  },
+  "28": {
+   "A": "A skull radiograph does not image the airways.",
+   "B": "A barium meal evaluates the upper GI tract; it may help in aspiration workup but cannot show bronchial dilatation.",
+   "D": "A chest X-ray is insensitive and may be normal in bronchiectasis; CT is needed for confirmation."
+  },
+  "29": {
+   "A": "Routine DNase is not recommended in non-CF bronchiectasis and is not a universal cornerstone.",
+   "C": "Exercise is encouraged as it aids airway clearance and fitness; avoidance is harmful.",
+   "D": "Chronic systemic steroids are not recommended routinely and carry significant adverse effects in children."
+  },
+  "30": {
+   "B": "Three months is a long-term suppressive approach, not the duration for an acute exacerbation.",
+   "C": "Forty-eight hours is too short to clear a bronchiectasis exacerbation; ERS suggests 14 days.",
+   "D": "A single dose is inadequate for an acute exacerbation of chronic suppurative lung disease."
+  },
+  "31": {
+   "A": "Appropriate antibiotics for exacerbations are recommended in paediatric bronchiectasis.",
+   "B": "Vaccination, including influenza and pneumococcal, is recommended as standard care.",
+   "C": "Airway clearance is a core recommended therapy, not one to avoid."
+  },
+  "32": {
+   "B": "Congenital hypothyroidism causes prolonged jaundice, hypotonia and constipation, not situs inversus with chronic wet cough.",
+   "C": "Acute epiglottitis is an acute febrile airway emergency, not a chronic illness with laterality defects.",
+   "D": "Allergic rhinitis does not cause neonatal respiratory distress, chronic wet cough or situs inversus."
+  },
+  "33": {
+   "A": "Serum uric acid has no diagnostic role in ciliary disorders.",
+   "B": "Sweat glucose is not a diagnostic test; sweat chloride is used for CF, not PCD.",
+   "D": "The Widal test is serology for enteric fever and irrelevant to PCD."
+  },
+  "34": {
+   "A": "CFTR defects cause cystic fibrosis, not PCD; PCD involves ciliary structural or functional genes.",
+   "C": "Alpha globin defects cause alpha thalassaemia.",
+   "D": "Surfactant protein defects cause neonatal respiratory failure or interstitial lung disease, but not the laterality defects and chronic wet cough of PCD."
+  },
+  "35": {
+   "A": "Systemic antibiotics are used only for clinical secondary infection, not as routine baseline eczema care.",
+   "C": "Potent steroids applied everywhere indefinitely risk atrophy and systemic effects; topical steroids are used intermittently at the right potency for flares.",
+   "D": "Antifungal monotherapy does not treat atopic dermatitis, which is not a fungal infection."
+  },
+  "36": {
+   "A": "Acne is a pilosebaceous disorder without fever, mucositis or epidermal detachment.",
+   "C": "Tinea corporis is a localised dermatophyte infection, not a systemic drug reaction with skin sloughing.",
+   "D": "Molluscum causes small umbilicated papules and does not cause mucositis or detachment."
+  },
+  "37": {
+   "A": "Continuing the culprit drug worsens SJS/TEN; prompt withdrawal is associated with better outcomes.",
+   "C": "Bleach baths are an adjunct for eczema with recurrent infection and have no role in SJS/TEN.",
+   "D": "SJS/TEN is a dermatological emergency; delay increases mortality and complications."
+  },
+  "38": {
+   "A": "Vitiligo causes depigmented patches, not itch or burrows.",
+   "C": "Psoriasis causes scaly plaques, not interdigital burrows with intense nocturnal itch and household spread.",
+   "D": "Alopecia areata causes patchy hair loss without itch or burrows."
+  },
+  "39": {
+   "B": "Bullous impetigo causes flaccid bullae and honey-coloured crusts, not an annular plaque with an advancing scaly edge.",
+   "C": "Lichen sclerosus causes white atrophic plaques, usually anogenital, not annular scaly lesions.",
+   "D": "Petechial vasculitis causes non-blanching purpuric spots, not scaly annular plaques."
+  },
+  "40": {
+   "A": "Kawasaki disease causes fever, conjunctivitis, mucositis and rash but not palpable purpura on the legs.",
+   "C": "Scurvy causes perifollicular haemorrhage and gum disease, but post-URI palpable purpura with abdominal pain and arthralgia is classic IgA vasculitis.",
+   "D": "Contact dermatitis is an eczematous reaction at the contact site, without purpura, gut or joint involvement."
+  },
+  "41": {
+   "A": "Kernig sign tests for meningeal irritation, not hip stability.",
+   "B": "Babinski sign tests the corticospinal tract and is normally present in infants.",
+   "C": "Tinel sign tests peripheral nerve irritation, as in carpal tunnel syndrome."
+  },
+  "42": {
+   "A": "Lumbar MRI images the spine, not the infant hip.",
+   "B": "CT involves radiation and is not routine; it is used mainly after reduction to confirm hip position.",
+   "D": "Bone scintigraphy is used for occult bone pathology, not hip morphology in DDH."
+  },
+  "43": {
+   "A": "Physiological genu varum is painless and afebrile and does not cause refusal to bear weight.",
+   "C": "Osgood-Schlatter disease causes tibial tuberosity pain in active adolescents, without fever or hip restriction.",
+   "D": "Growing pains are nocturnal, bilateral and afebrile with a normal examination, unlike this febrile child with a painful hip."
+  },
+  "44": {
+   "B": "SCFE is displacement through the physis; avascular necrosis can complicate it but is not its defining pathology.",
+   "C": "Osteogenesis imperfecta is a collagen disorder causing bone fragility, not femoral head osteonecrosis.",
+   "D": "Rickets is defective mineralisation of growing bone, not avascular necrosis."
+  },
+  "45": {
+   "A": "Radial head subluxation (pulled elbow) affects the elbows of toddlers after traction.",
+   "B": "Clubfoot is a congenital foot deformity evident at birth.",
+   "C": "DDH is diagnosed in infancy and does not present as new hip or knee pain in an obese adolescent."
+  },
+  "46": {
+   "A": "Sweat chloride is a test for cystic fibrosis.",
+   "B": "Patch testing evaluates allergic contact dermatitis.",
+   "C": "The Widal test is for enteric fever and cannot identify the organism in osteomyelitis; blood and bone cultures are needed."
+  },
+  "47": {
+   "A": "Asthma causes expiratory wheeze, not barking cough with inspiratory stridor and hoarseness.",
+   "C": "Bronchiectasis causes chronic wet cough, not acute barking cough and stridor.",
+   "D": "Peritonsillar abscess causes a muffled voice, trismus and sore throat, usually in older children, not a barking cough."
+  },
+  "48": {
+   "A": "Forcible throat examination can provoke complete airway obstruction in suspected epiglottitis.",
+   "C": "Nebulised saline does not secure a threatened airway.",
+   "D": "Discharge is dangerous in a toxic drooling child with possible epiglottitis."
+  },
+  "49": {
+   "A": "Otitis externa causes ear canal pain and discharge, not tonsillar bulge or uvular deviation.",
+   "B": "Laryngomalacia causes inspiratory stridor in infants, not unilateral tonsillar swelling.",
+   "D": "Allergic rhinitis causes sneezing and congestion without tonsillar swelling or muffled voice."
+  },
+  "50": {
+   "A": "Tonsillitis does not cause postauricular swelling or pinna displacement.",
+   "B": "Cerumen impaction causes hearing loss but not postauricular erythema and swelling.",
+   "D": "A nasal polyp is unrelated to postauricular findings after otitis media."
+  },
+  "51": {
+   "A": "Prolonged observation risks complications such as pneumonia, bronchiectasis or complete obstruction.",
+   "B": "Sudden choking with unilateral signs points to aspiration, not tuberculosis.",
+   "C": "Antihistamines have no role in foreign-body aspiration."
+  },
+  "52": {
+   "A": "Five back blows are recommended for a conscious choking infant.",
+   "B": "Five chest thrusts are part of standard infant choking management, alternating with back blows.",
+   "C": "Calling for emergency help is appropriate and safe."
+  },
+  "53": {
+   "A": "Epilepsy is not suggested by snoring and witnessed apnoeas; nocturnal seizures have different features.",
+   "B": "Narcolepsy causes excessive sleepiness and cataplexy, not habitual snoring with apnoeas.",
+   "D": "Insomnia means difficulty initiating or maintaining sleep and does not cause snoring or witnessed apnoeas."
+  },
+  "54": {
+   "A": "The Widal test is unrelated to sleep disorders.",
+   "B": "Peak flow measures expiratory airflow and cannot detect sleep apnoea.",
+   "D": "Sweat chloride is a CF test with no role in OSA diagnosis."
+  },
+  "55": {
+   "B": "Myopia does not affect upper airway patency.",
+   "C": "Iron deficiency is associated with restless legs, not structural airway obstruction causing OSA.",
+   "D": "Acute gastroenteritis does not predispose to OSA."
+  },
+  "56": {
+   "A": "Residual OSA after surgery requires follow-up and further management, especially with obesity.",
+   "C": "CFTR modulators treat CF and have no role in OSA.",
+   "D": "Antibiotics do not treat obstructive sleep apnoea."
+  },
+  "57": {
+   "A": "Cough syrup does not address airway obstruction from craniofacial anomalies.",
+   "C": "Snoring with craniofacial anomalies carries high OSA risk and needs examination.",
+   "D": "Adenoidectomy without assessment may be inadequate; craniofacial cases need polysomnography and multilevel airway evaluation."
+  },
+  "58": {
+   "B": "Allergic rhinitis alone does not differentiate infant lower respiratory illnesses.",
+   "C": "Bronchodilator reversibility in a schoolchild describes asthma, not an infant's first viral episode.",
+   "D": "Exercise-induced wheeze in a teenager describes asthma, not infant bronchiolitis."
+  },
+  "59": {
+   "A": "Nasal suction when appropriate is a recommended supportive measure.",
+   "B": "Supplemental oxygen is recommended when saturations fall below threshold.",
+   "D": "Hydration support is recommended for infants unable to feed adequately."
+  },
+  "60": {
+   "A": "Bronchiolitis is an infant viral illness, not a description of severe asthma.",
+   "B": "Silent chest with exhaustion and altered consciousness is the opposite of mild stable asthma.",
+   "C": "Allergic rhinitis does not cause silent chest or impaired consciousness."
+  },
+  "61": {
+   "A": "Inhaled saline does not control airway inflammation in asthma.",
+   "B": "Daily oral antibiotics are not asthma controllers.",
+   "C": "Antitussives do not treat the underlying airway inflammation of asthma."
+  },
+  "62": {
+   "A": "CT is not first-line in poorly controlled asthma; technique and adherence must be checked first.",
+   "B": "Stopping all inhalers risks severe exacerbation.",
+   "D": "Stepping up without review can over-treat when the real problem is poor technique, adherence or misdiagnosis."
+  },
+  "63": {
+   "B": "Good inhaler technique is protective, not a risk factor.",
+   "C": "Normal exercise tolerance suggests well-controlled asthma.",
+   "D": "No prior exacerbations lowers, rather than raises, future risk."
+  },
+  "64": {
+   "A": "Most viral wheeze is not CF; CF is considered only with other suggestive features.",
+   "B": "A single chest X-ray cannot diagnose asthma, which is a clinical and functional diagnosis.",
+   "C": "Preschool wheeze needs follow-up because phenotypes evolve and alternative diagnoses may emerge."
+  },
+  "65": {
+   "A": "Iron deficiency does not explain recurrent pneumonia in the same lobe.",
+   "B": "Same-site recurrence strongly implies a focal underlying cause.",
+   "C": "Hypothyroidism does not cause localised recurrent pneumonia."
+  },
+  "66": {
+   "A": "Brief post-viral cough is common and benign.",
+   "B": "Normal growth is reassuring, not a red flag.",
+   "C": "Occasional sneezing is a benign upper airway symptom."
+  },
+  "67": {
+   "A": "The Widal test is serology for enteric fever.",
+   "B": "Bone age assesses skeletal maturity, not CF versus PCD.",
+   "C": "Troponin assesses myocardial injury."
+  },
+  "68": {
+   "B": "Iron deficiency does not cause unilateral absent breath sounds.",
+   "C": "Viral rhinitis does not produce focal lung findings.",
+   "D": "Atopic dermatitis is a skin condition with no focal chest signs."
+  },
+  "69": {
+   "B": "Asthma alone does not explain dextrocardia; laterality defects point to PCD.",
+   "C": "Reflux may cause recurrent aspiration but is not linked to dextrocardia.",
+   "D": "Simple rhinitis does not cause recurrent lower respiratory infections with situs anomaly."
+  },
+  "70": {
+   "A": "Vision assessment does not explain poor weight gain in CF.",
+   "C": "Blood group is irrelevant to growth.",
+   "D": "Hearing checks matter with aminoglycoside exposure, but hearing loss does not explain malabsorption and poor weight gain."
+  },
+  "71": {
+   "B": "MRI brain is irrelevant to pleural collections.",
+   "C": "Barium enema images the colon.",
+   "D": "PET is not a first-line test for pleural fluid and carries high radiation and cost."
+  },
+  "72": {
+   "A": "Mild rhinorrhoea is expected in bronchiolitis and is not a severity marker.",
+   "B": "Normal feeding is reassuring.",
+   "D": "An occasional sneeze is a benign upper airway symptom."
+  },
+  "73": {
+   "A": "Allergic conjunctivitis supports atopy and asthma, not CF.",
+   "B": "Exercise-only wheeze fits asthma or exercise-induced bronchoconstriction.",
+   "D": "A rapid salbutamol response favours asthma, not CF."
+  },
+  "74": {
+   "A": "Transient congestion is usually self-limited and not an urgent OSA concern.",
+   "B": "An asymptomatic child with normal growth does not need urgent OSA assessment.",
+   "D": "Snoring only during a cold is usually transient and low risk."
+  },
+  "75": {
+   "A": "Indefinite steroids are not indicated and do not address chronic suppurative causes.",
+   "B": "Antitussives mask symptoms and do not identify or treat the cause of persistent wet cough.",
+   "C": "Persistent wet cough after pneumonia warrants follow-up for bronchiectasis, protracted bacterial bronchitis, aspiration or immunodeficiency."
+  }
+ }
+}

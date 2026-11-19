@@ -44,6 +44,11 @@ RULES = [
     (r'^clinical case examiner interpretations$', 'caseanswers'), (r'^data interpretation station keys$', 'stationanswers'),
     (r'^25 active[ -]recall prompts$|^active recall \(25\)$|^active recall — 1?5 prompts$|^active recall — 25 prompts$', 'recall'),
     (r'^25 rapid revision pearls$|^rapid revision pearls \(25\)$', 'revision'), (r'^fifteen examination traps$|^15 examination traps$|^exam traps \(15\)$', 'pearls'),
+    (r'^75 (?:original )?(?:four-option )?mcqs\b', 'mcq'), (r'^five arithmetic drills|^five numerical drills$|^five calculation drills$', 'calc'),   # Days 44–51
+    (r'^five-hour (?:plan|schedule|study schedule|learning plan)|^learning objectives and coverage map$|^study plan and objectives$', 'overview'),
+    (r'question-level (?:v4 )?(?:audit |release )?ledger|^five stages, six controls|^v6 review and release|^source register and safety limits$|^v4 (?:source and safety register|stage)'
+     r'|^qa stage/control|^consulted-source (?:register|and clinical safety)|^stage totals / section totals|^truthful clinical-source register|^five-stage and six-control', 'references'),
+    (r'^fifteen traps\b|^15 examiner traps$', 'pearls'), (r'^notebook-linked retest register$|^error notebook / red', 'plan'), (r'^five data stations$', 'data'),
     (r'^blueprint and five-hour schedule$', 'overview'), (r'^original mcqs$|^individual distractor critiques', 'mcq'), (r'^error notebook integrity$', 'plan'),   # Day 43
     (r'^answer distribution and qa ledger$|^v4 qa stage|^truthful consulted-source register$|^critical-review amendment|^changes made in this revision$|^source evidence register|^full 75-item source|^mandatory v4 stage', 'references'),
     (r'^five calculation drills$', 'calc'), (r'^four decision algorithms$', 'tables'), (r'^fifteen examination traps$', 'pearls'),
@@ -437,10 +442,20 @@ def build(day, docx, keep_order=False):
             s_['title'] = f'Case {int(m_[1])} — {m_[2]}'
     # Days 37/38/40: cases written as plain paragraphs "Case 1. task" / "Case ALL: task" -> one section each ("Case N");
     # a label that is not a number names the diagnosis (Day 38), so it moves behind the reveal as the answer
+    # Days 44–51: "Case 1 — topic: text", "C1. topic: text", "C1 — topic: text", "Case 1: Topic. text", "Case 1 [PID] text"
+    # -> section "Case N — topic" (the portal hides the topic until the reveal); the text stays visible
+    def case_line(h):
+        h = re.sub(r'^(?:<[^>]+>)*', '', h)
+        m = (re.match(r'^(?:Case|C)\s*0*(\d+)\s*[—–]\s*([^:<]{2,50}):\s+(.+)$', h) or re.match(r'^C0*(\d+)\.\s+([^:<]{2,40}):\s+(.+)$', h)
+             or re.match(r'^Case 0*(\d+):\s+([^.:<]{2,40})\.\s+(\d.+)$', h) or re.match(r'^Case 0*(\d+)\s*\[([^\]]+)\]\s+(.+)$', h))
+        if m:
+            return m[1], m[2].strip(), m[3]
+        m = re.match(r'^Case ([^:.<]{1,30}?)(?:</[^>]+>)*\s*[:.]\s+(.+)$', h)
+        return (m[1].strip(), None, m[2]) if m else None
     if 'cases' in pages:
         secs_, moved = [], 0
         for s_ in pages['cases']['sections']:
-            ps_ = [b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*Case ([^:.<]{1,30}?)(?:</[^>]+>)*\s*[:.]\s+(.+)$', b['html']) for b in s_['blocks']]
+            ps_ = [b['t'] == 'p' and case_line(b['html']) for b in s_['blocks']]
             if s_['title'] or sum(1 for x in ps_ if x) < 3:
                 secs_.append(s_)
                 continue
@@ -448,12 +463,12 @@ def build(day, docx, keep_order=False):
                 if not x:
                     (secs_[-1]['blocks'] if secs_ else s_['blocks']).append(b)
                     continue
-                k = len([s for s in secs_ if re.match(r'^Case \d+$', s['title'])]) + 1
+                k = len([s for s in secs_ if re.match(r'^Case \d+\b', s['title'])]) + 1
                 blocks = [{'t': 'p', 'html': x[2]}]
-                if not x[1].strip().isdigit():
-                    blocks.append({'t': 'p', 'html': f'<strong>Answer:</strong> {x[1].strip()}'})
+                if x[1] is None and not x[0].isdigit():
+                    blocks.append({'t': 'p', 'html': f'<strong>Answer:</strong> {x[0]}'})
                     moved += 1
-                secs_.append({'title': f'Case {k}', 'h1': '', 'blocks': blocks})
+                secs_.append({'title': f'Case {k} — {x[1]}' if x[1] else f'Case {k}', 'h1': '', 'blocks': blocks})
         pages['cases']['sections'] = secs_
         total_blocks += moved
         # Day 41: case sections titled only by their topic ("Febrile neutropenia") -> "Case N — topic" (topic hidden)
@@ -462,12 +477,32 @@ def build(day, docx, keep_order=False):
                 s_['title'] = f'Case {k} — {s_["title"]}' if s_['title'] else f'Case {k}'
     if 'recall' in pages and len(pages['recall']['sections']) == 1:      # Day 41: "AR01: prompt" paragraphs (no answers) -> one card list
         for s_ in pages['recall']['sections']:
-            ms_ = [b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*AR\d+\s*[:.]\s*(.+)$', b['html']) for b in s_['blocks']]
+            ms_ = [b['t'] == 'p' and (re.match(r'^(?:<[^>]+>)*AR\d+\s*[:.]\s*(.+)$', b['html']) or re.match(r'^(?:<[^>]+>)*□\s*(.+)$', b['html']))
+                   for b in s_['blocks']]   # Day 44: "□ prompt" tick-box lines
             if sum(1 for x in ms_ if x) >= 5 and not any(x and re.search(r'(?i)answer:', x[1]) for x in ms_):
                 items = [x[1].strip() for x in ms_ if x]
                 rest_ = [b for b, x in zip(s_['blocks'], ms_) if not x]
                 total_blocks -= len(items) - 1
                 s_['blocks'] = [{'t': 'list', 'ordered': True, 'items': items}] + rest_
+    # Days 46–51: stations "Station 1 — topic: data", "S1. topic: data", "S1 — topic: data", "Station 1 [HIV]: data" ->
+    # "Visual Station N — topic" (topic hidden until the reveal), data visible, the interpretation behind the reveal
+    if 'data' in pages:
+        def st_line(h):
+            h = re.sub(r'^(?:<[^>]+>)*', '', h)
+            return (re.match(r'^(?:Station|S)\s*0*(\d+)\s*[—–]\s*([^:<]{2,40}):\s+(.+)$', h) or re.match(r'^S0*(\d+)\.\s+([^:<]{2,40}):\s+(.+)$', h)
+                    or re.match(r'^Station 0*(\d+)\s*\[([^\]]+)\]:\s+(.+)$', h))
+        secs_ = []
+        for s_ in pages['data']['sections']:
+            ps_ = [b['t'] == 'p' and st_line(b['html']) for b in s_['blocks']]
+            if s_['title'] or sum(1 for x in ps_ if x) < 3:
+                secs_.append(s_)
+                continue
+            for b, x in zip(s_['blocks'], ps_):
+                if x:
+                    secs_.append({'title': f'Visual Station {int(x[1])} — {x[2].strip()}', 'h1': '', 'blocks': [{'t': 'p', 'html': x[3]}]})
+                else:
+                    (secs_[-1]['blocks'] if secs_ else s_['blocks']).append(b)
+        pages['data']['sections'] = secs_
     # Day 31: stations written as plain paragraphs "Station 1: Peripheral smear" + "Interpretation: <data>: <answer>" —
     # each becomes its own station with the data visible and the answer hidden
     if 'data' in pages:
@@ -679,6 +714,12 @@ def build(day, docx, keep_order=False):
     # extras "added_why_not": {"<option text>": "reason"} — the document's wrong-option explanations are placeholders
     # ("EXPLANATION INCOMPLETE"); reasons written for the site, keyed by option text (shared by repeated questions)
     # and shown as "Why not the others (added — not from source)"
+    # extras "added_explanations": {"12": "text"} — Day 47: every document explanation is one stock sentence ("X is the best
+    # answer for the stated clinical question; verify current local protocol"); written explanations replace it, labelled
+    for n, txt in extras.get('added_explanations', {}).items():
+        q = next(q for q in qs if q['num'] == int(n))
+        q['core'] = '(Added — not from source) ' + txt.strip()
+        q['explanation'] = dp.compose_explanation(q)
     # Day 35: also {"<question number>": {"<source letter>": "reason"}} (source letters, so it survives the shuffle)
     awn = extras.get('added_why_not', {})
     if awn:

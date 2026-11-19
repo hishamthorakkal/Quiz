@@ -1,0 +1,519 @@
+{
+ "title": "HIV, Opportunistic Infections, Immunization, Child Abuse & Adolescent Health",
+ "calc_items": [
+  {
+   "title": "ART adherence",
+   "question": "A child took 28 of 30 prescribed daily ART doses. Calculate the adherence.",
+   "working": "28/30 × 100 = 93.3%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 93.3,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Vaccine coverage",
+   "question": "870 of 1,000 eligible children are vaccinated. Calculate the coverage.",
+   "working": "870/1000 × 100 = 87%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 87,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Absolute risk reduction",
+   "question": "Event rates are 12% in controls and 5% with the intervention. Calculate the absolute risk reduction.",
+   "working": "12 − 5 = 7 percentage points.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 7,
+     "unit": "percentage points"
+    }
+   ]
+  },
+  {
+   "title": "BMI",
+   "question": "An adolescent weighs 54 kg and is 1.60 m tall. Calculate the BMI.",
+   "working": "54/1.60² = 21.09 kg/m²; interpret on BMI-for-age charts.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 21.09,
+     "unit": "kg/m²"
+    }
+   ]
+  },
+  {
+   "title": "CD4 percentage",
+   "question": "CD4 count 450 cells/µL with total lymphocytes 1,800 cells/µL. Calculate the CD4 percentage.",
+   "working": "450/1800 × 100 = 25% (simplified illustrative arithmetic; clinical CD4% needs a validated assay).",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 25,
+     "unit": "%"
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "B": "Total IgE reflects atopy or parasitic infection and has no role in diagnosing HIV infection.",
+   "C": "Widal detects antibodies to Salmonella Typhi antigens for enteric fever, not HIV.",
+   "D": "Maternal antibody only shows the mother is infected or the infant is exposed; it cannot show whether the infant is infected."
+  },
+  "2": {
+   "A": "Infants do have immunoglobulin, both maternal IgG acquired transplacentally and their own; the problem is that maternal antibody confounds results.",
+   "B": "HIV is transmitted vertically in utero, intrapartum and through breastfeeding; infant infection is well documented.",
+   "D": "Antibodies indicate exposure or past infection, and in infants may be entirely maternal; they never prove active replicating infection."
+  },
+  "3": {
+   "A": "Current ART cannot eradicate the latent proviral reservoir in resting CD4 cells; viral rebound follows interruption.",
+   "C": "ART is lifelong antiviral therapy, not a symptomatic antipyretic measure.",
+   "D": "Children on ART still need routine immunization (with live-vaccine precautions); ART does not replace vaccines."
+  },
+  "4": {
+   "A": "Assuming contamination ignores a potentially real virologic failure and delays adherence intervention and resistance assessment.",
+   "C": "Stopping ART causes viral rebound, immune decline and OI risk; treatment is lifelong and should not be interrupted.",
+   "D": "CD4 count does not measure viral replication and HIV is not curable; a rising viral load needs action, not reassurance."
+  },
+  "5": {
+   "B": "Ferritin is an iron-store and acute-phase marker with no role in monitoring HIV replication.",
+   "C": "ESR is a nonspecific inflammatory marker and does not reflect HIV replication.",
+   "D": "Total lymphocyte count is a crude, nonspecific surrogate that correlates poorly with viral replication."
+  },
+  "6": {
+   "A": "Platelet distribution width is a platelet-size index and does not reflect cellular immunity.",
+   "C": "Reticulocyte count reflects marrow erythropoietic activity, not immune status.",
+   "D": "Serum sodium is an electrolyte measure with no role in staging immunosuppression."
+  },
+  "7": {
+   "A": "Discontinuing follow-up misses infections acquired later in the peripartum period or through breastfeeding.",
+   "B": "Widal is a typhoid serology and has no role in HIV diagnosis.",
+   "D": "Infection remains possible while breastfeeding continues and in the window before infant prophylaxis ends."
+  },
+  "8": {
+   "A": "Antenatal visits enable HIV testing, ART initiation and delivery planning; avoiding them increases transmission.",
+   "B": "Vitamin C has no proven effect on vertical HIV transmission.",
+   "D": "Antibiotics do not act against HIV; infant prophylaxis uses antiretrovirals."
+  },
+  "9": {
+   "A": "Disclosure without consent breaches confidentiality, causes stigma and harm, and worsens engagement.",
+   "C": "Ignoring the barrier leaves nonadherence unaddressed, leading to viremia and resistance.",
+   "D": "Stopping ART causes viral rebound and disease progression; the barrier should be solved, not the treatment withdrawn."
+  },
+  "10": {
+   "A": "Scabies causes itchy skin lesions and does not explain chronic cough or alter ART initiation.",
+   "B": "Rubella is an acute self-limiting exanthem, not a cause of chronic cough needing pre-ART evaluation.",
+   "D": "Tetanus is a toxin-mediated neuromuscular illness unrelated to chronic cough."
+  },
+  "11": {
+   "B": "Viral load matters: subtherapeutic ART from interactions can cause virologic failure.",
+   "C": "Rifampicin generally lowers, not raises, concentrations of many antiretrovirals through enzyme induction.",
+   "D": "Rifamycin-ART interactions are among the most clinically important drug interactions in HIV care."
+  },
+  "12": {
+   "A": "Mantoux tests for TB infection, not HIV.",
+   "C": "Heterophile antibody (Monospot) is used for EBV infectious mononucleosis.",
+   "D": "Urine ketones assess ketosis (fasting, DKA) and have no role in HIV diagnosis."
+  },
+  "13": {
+   "A": "Planned, age-appropriate disclosure improves adherence and wellbeing; avoiding it harms adolescent engagement.",
+   "B": "Growth faltering is an important marker of disease progression and treatment failure, so growth charts are essential.",
+   "C": "HIV-infected children should receive routine vaccines; only certain live vaccines are withheld in severe immunosuppression."
+  },
+  "14": {
+   "A": "A transient cold may cause a viral blip but is not a criterion for failure.",
+   "C": "Normal appetite is reassuring and does not suggest treatment failure.",
+   "D": "A single missed appointment is a retention issue to address, not evidence of virologic failure."
+  },
+  "15": {
+   "A": "Paediatric ARV dosing is weight-band based; adult doses risk toxicity and inappropriate formulations.",
+   "B": "Supplements do not treat HIV or OIs and delay effective care.",
+   "D": "Delay in a severely ill child risks death; untreated infant HIV progresses rapidly."
+  },
+  "16": {
+   "A": "Pinworm causes perianal itching and does not cause hypoxemia or interstitial infiltrates.",
+   "B": "Allergic rhinitis is an upper-airway condition without hypoxemia or lung infiltrates.",
+   "D": "Tinea capitis is a scalp dermatophyte infection with no pulmonary involvement."
+  },
+  "17": {
+   "A": "Oseltamivir is a neuraminidase inhibitor for influenza and has no activity against Pneumocystis.",
+   "C": "Amoxicillin has no activity against Pneumocystis jirovecii, a fungus.",
+   "D": "Acyclovir treats herpesviruses and is inactive against Pneumocystis."
+  },
+  "18": {
+   "A": "Otitis externa is a local ear canal infection, not a feature of meningitis.",
+   "C": "A transient hiccup is nonspecific and does not suggest CNS infection.",
+   "D": "A painless wart reflects HPV skin infection and does not point to cryptococcal disease."
+  },
+  "19": {
+   "A": "Empirical steroids worsen immunosuppression and can aggravate infectious diarrhoea.",
+   "B": "In an immunosuppressed child with weight loss, infection and HIV progression must be excluded before calling it functional.",
+   "C": "Stopping fluids worsens dehydration; hydration (ORS) is a core part of management."
+  },
+  "20": {
+   "A": "Ebola is not endemic in India and is not a routine concern in Indian HIV care.",
+   "B": "Yellow fever does not occur in India; the vaccine is only for travellers to endemic areas.",
+   "D": "Lyme disease is rare in India and not a particular HIV-related concern."
+  },
+  "21": {
+   "B": "IRIS is triggered by immune recovery against pathogen antigens, not by vaccines.",
+   "C": "IRIS is not a drug allergy; hypersensitivity is a separate adverse drug reaction.",
+   "D": "ART does not eradicate HIV; IRIS is an inflammatory complication of immune recovery."
+  },
+  "22": {
+   "A": "Herpangina causes vesicles and ulcers on the posterior palate and tonsillar pillars, not removable white plaques.",
+   "C": "Koplik spots are tiny bluish-white spots on buccal mucosa in the measles prodrome and do not scrape off as plaques.",
+   "D": "Kawasaki disease causes a red strawberry tongue and cracked lips, not white plaques."
+  },
+  "23": {
+   "A": "Rotavirus causes gastroenteritis and is not a cause of retinitis.",
+   "B": "Rhinovirus causes upper respiratory infections, not retinitis.",
+   "D": "Parainfluenza causes croup and respiratory infections, not retinitis."
+  },
+  "24": {
+   "A": "A malaria smear does not assess TB and cannot exclude active TB.",
+   "B": "Monotherapy for active TB selects for drug resistance; active TB needs a full multidrug regimen.",
+   "C": "Cough and fever are key TB screening symptoms; ignoring them risks giving TPT to active disease."
+  },
+  "25": {
+   "A": "Ascaris lumbricoides is an intestinal roundworm and does not cause encephalitis.",
+   "B": "Giardia lamblia is an intestinal protozoan causing diarrhoea and malabsorption.",
+   "D": "Entamoeba coli is a nonpathogenic intestinal commensal amoeba."
+  },
+  "26": {
+   "B": "Scabies is a skin mite infestation and does not cause CNS lesions.",
+   "C": "Viral croup is a laryngotracheobronchitis with no neurological lesions.",
+   "D": "Migraine does not produce ring-enhancing lesions; structural lesions in HIV must not be attributed to migraine."
+  },
+  "27": {
+   "B": "School grade is not a clinical determinant of immunosuppression or OI risk.",
+   "C": "Blood group has no bearing on OI risk or prophylaxis decisions.",
+   "D": "Hair colour has no relation to immune status or prophylaxis."
+  },
+  "28": {
+   "B": "Widal is typhoid serology and does not diagnose TB.",
+   "C": "Serum calcium may be raised in granulomatous disease but is not a diagnostic test for TB.",
+   "D": "HIV antibody titre confirms HIV status but says nothing about TB."
+  },
+  "29": {
+   "A": "Mucosal involvement suggests SJS/TEN, which needs urgent assessment rather than observation.",
+   "B": "Continuing the culprit drug worsens SJS/TEN and increases mortality.",
+   "C": "Increasing the dose of a drug causing severe hypersensitivity worsens the reaction."
+  },
+  "30": {
+   "A": "No TB test is perfectly sensitive, particularly in children and immunosuppressed patients.",
+   "B": "Children develop TB, often severe and disseminated, especially with HIV.",
+   "C": "Childhood and HIV-associated TB is frequently smear negative and paucibacillary."
+  },
+  "31": {
+   "A": "HPV vaccine is given to adolescent girls (9-14 years), not at birth.",
+   "C": "The second MR dose is given at 16-24 months in UIP (second MMR at 15 months per IAP), not at birth.",
+   "D": "Td boosters are given at 10 and 16 years, not at birth."
+  },
+  "32": {
+   "A": "Giving the first dose at 5 years misses the critical perinatal transmission window.",
+   "B": "A dose at 10 years does not prevent perinatal infection, which carries about 90 percent risk of chronicity.",
+   "D": "Delaying until after adolescence leaves the child unprotected during the highest-risk period for chronic infection."
+  },
+  "33": {
+   "B": "IPV contains formalin-inactivated poliovirus and is not live.",
+   "C": "Hepatitis B vaccine is a recombinant HBsAg subunit vaccine, not live.",
+   "D": "Tetanus toxoid is an inactivated toxin (toxoid), not a live vaccine."
+  },
+  "34": {
+   "A": "MR is given at 9-12 months and 16-24 months, not at 6/10/14 weeks.",
+   "B": "Td boosters are given at 10 and 16 years.",
+   "C": "HPV is an adolescent vaccine given from 9 years."
+  },
+  "35": {
+   "A": "Past iron deficiency is not a contraindication to any vaccine.",
+   "B": "Stable eczema is not a contraindication to routine vaccines; vaccination can proceed.",
+   "D": "A mild illness without fever is not a contraindication and should not delay vaccination."
+  },
+  "36": {
+   "A": "Sterility depends on manufacturing and aseptic technique, not cold storage.",
+   "B": "The cold chain protects the vaccine itself, not the recipient's antibody titre.",
+   "C": "Brand colour is irrelevant; potency, monitored by the vaccine vial monitor, is what matters."
+  },
+  "37": {
+   "B": "BCG protects mainly against severe childhood TB (miliary, meningitis).",
+   "C": "OPV protects against poliomyelitis.",
+   "D": "Rotavirus vaccine prevents severe rotavirus gastroenteritis."
+  },
+  "38": {
+   "A": "Conjugate vaccines such as Hib, PCV and typhoid conjugate are given intramuscularly, not orally.",
+   "C": "Conjugate vaccines are subunit vaccines and contain no live bacteria.",
+   "D": "Conjugation specifically induces T-cell help and immune memory with booster responses."
+  },
+  "39": {
+   "A": "Daily dosing violates minimum intervals and does not improve immunity.",
+   "C": "Restarting is unnecessary because immune memory from prior doses persists.",
+   "D": "A missed dose is a reason for catch-up, not for stopping vaccination."
+  },
+  "40": {
+   "A": "Infections before vaccination are not AEFIs; AEFIs occur after immunization.",
+   "B": "AEFI does not imply causality; many are coincidental and need causality assessment.",
+   "C": "AEFI covers minor and serious events, not only anaphylaxis."
+  },
+  "41": {
+   "B": "Paracetamol has no role in treating anaphylaxis.",
+   "C": "Antihistamines only relieve cutaneous symptoms and do not reverse airway obstruction or shock.",
+   "D": "Oral iron is irrelevant to anaphylaxis management."
+  },
+  "42": {
+   "A": "Rabies vaccine prevents rabies and has no effect on rotavirus.",
+   "B": "Td protects against tetanus and diphtheria.",
+   "D": "BCG protects against severe childhood TB."
+  },
+  "43": {
+   "A": "Intrathecal administration is never used for vaccines.",
+   "B": "Intraperitoneal injection is not a human vaccination route.",
+   "D": "Intravenous BCG is dangerous and can cause disseminated BCG infection."
+  },
+  "44": {
+   "A": "The IAP schedule does include adolescent vaccines such as Tdap/Td and HPV.",
+   "C": "They differ in vaccines included and some timings, such as MMR versus MR and DTaP options.",
+   "D": "UIP covers many childhood vaccines including BCG, OPV, pentavalent, rotavirus, PCV, MR and JE."
+  },
+  "45": {
+   "B": "Advertisements are commercially biased and not evidence-based guidance.",
+   "C": "Undated social media posts are unverified and may be outdated or misinformation.",
+   "D": "Foreign adult schedules do not reflect Indian epidemiology or paediatric needs."
+  },
+  "46": {
+   "A": "Aggressive confrontation can retraumatize the child and compromise safety and investigation.",
+   "B": "Dismissing concerns risks repeated and escalating abuse.",
+   "D": "An inconsistent history is precisely the red flag that should prevent assuming an accident."
+  },
+  "47": {
+   "A": "Age-appropriate play is a normal source of minor accidental injury.",
+   "B": "A prompt, consistent, plausible history is reassuring rather than suspicious.",
+   "D": "An isolated mild cold is unrelated to abuse."
+  },
+  "48": {
+   "A": "Stress fractures occur in active athletes from repetitive load, not in nonambulatory infants.",
+   "B": "Clavicle fracture is a common birth injury and not by itself suggestive of abuse.",
+   "C": "Toddler's fracture (spiral tibial fracture) occurs accidentally in newly walking children, not nonambulatory infants."
+  },
+  "49": {
+   "B": "Discharge without assessment risks death or further abuse; AHT may present subtly.",
+   "C": "Neurological signs (lethargy, seizures, vomiting) indicate potentially life-threatening injury needing urgent care.",
+   "D": "Public questioning is inappropriate, traumatizing and compromises the investigation."
+  },
+  "50": {
+   "A": "Leading questions contaminate the account and reduce reliability and legal credibility.",
+   "B": "Promising secrecy is impossible given mandatory reporting duties and breaks trust later.",
+   "C": "Repeated forced interrogation retraumatizes the child and can distort testimony."
+  },
+  "51": {
+   "A": "Conclusions without objective data are not defensible and lose evidentiary value.",
+   "C": "Injury size, shape, colour and location must be measured and documented.",
+   "D": "Caregiver opinion alone is incomplete and may be biased, especially if the caregiver is the perpetrator."
+  },
+  "52": {
+   "A": "No such act exists; POCSO deals with sexual offences, not school offences.",
+   "C": "No such order exists; the acronym refers to the 2012 sexual-offences law.",
+   "D": "POCSO protects children, not clinical staff."
+  },
+  "53": {
+   "A": "21 years is not the POCSO cut-off; the Act uses below 18 years.",
+   "B": "Below 12 years is too restrictive; all persons under 18 are covered, though offences against under-12s are aggravated.",
+   "C": "Below 16 years is incorrect; the Act covers everyone under 18."
+  },
+  "54": {
+   "B": "POCSO prohibits disclosure of the child's identity (Section 23).",
+   "C": "Repeated graphic questioning retraumatizes the child; detailed interviewing is for trained personnel.",
+   "D": "Emergency care must never be delayed; treatment takes precedence over forensic procedures."
+  },
+  "55": {
+   "A": "Unlabelled containers break the chain of custody and make evidence inadmissible.",
+   "C": "Clothing may hold critical evidence and should be preserved, typically in paper bags.",
+   "D": "The child's physical and psychological safety comes before evidence collection."
+  },
+  "56": {
+   "A": "Informing classmates breaches confidentiality and identity protection and causes harm.",
+   "B": "Unconditional secrecy cannot be kept given mandatory reporting and would leave the child unprotected.",
+   "D": "Ignoring disclosure leaves the child at risk and violates the legal duty to report."
+  },
+  "57": {
+   "A": "Anogenital injuries usually heal rapidly, often without residual signs.",
+   "B": "False allegations are uncommon; disclosures should be taken seriously.",
+   "D": "Many forms of sexual abuse cause no physical injury."
+  },
+  "58": {
+   "B": "Infection is only one mimic (e.g. meningococcal purpura); restricting to it ignores bleeding disorders and other mimics.",
+   "C": "Congenital heart disease does not typically cause bruising and is not a key abuse mimic.",
+   "D": "Dehydration does not cause bruising."
+  },
+  "59": {
+   "A": "Unnecessary observers increase distress and violate privacy.",
+   "B": "Blaming the child is harmful and compounds trauma.",
+   "D": "Repeated interviews retraumatize and can contaminate the child's account."
+  },
+  "60": {
+   "A": "The Income Tax Act governs taxation, not child protection.",
+   "B": "The Companies Act governs corporate law, not child sexual offences.",
+   "D": "Traffic law is unrelated to reporting child sexual offences."
+  },
+  "61": {
+   "B": "Automatic parental disclosure deters adolescents from revealing sensitive issues.",
+   "C": "Judgmental questioning reduces honest disclosure and engagement.",
+   "D": "Time alone with the adolescent is essential for psychosocial and sensitive histories."
+  },
+  "62": {
+   "A": "The Silverman-Anderson score assesses neonatal respiratory distress.",
+   "B": "GCS assesses level of consciousness.",
+   "C": "APGAR assesses newborn condition at birth."
+  },
+  "63": {
+   "B": "Height velocity is a growth parameter, not part of the psychosocial mnemonic.",
+   "C": "Heart rate is a vital sign, not a HEADSSS domain.",
+   "D": "Haemoglobin is a laboratory value, not a HEADSSS domain."
+  },
+  "64": {
+   "A": "Routine annual follow-up ignores imminent suicide risk.",
+   "C": "A leaflet alone is inadequate for a high-risk adolescent with a plan.",
+   "D": "Dismissing self-harm thoughts can be fatal; all such disclosures need serious evaluation."
+  },
+  "65": {
+   "A": "Threats reduce honest disclosure and engagement.",
+   "B": "Appearance-based assumptions are unreliable and stigmatizing.",
+   "C": "Avoiding questions misses substance use that adolescents often will not volunteer."
+  },
+  "66": {
+   "A": "Menarche is a late pubertal event, typically at Tanner stage 4.",
+   "B": "Facial hair is not a normal pubertal onset sign in girls and suggests hyperandrogenism.",
+   "C": "Voice deepening is a male pubertal feature or a sign of virilization in girls."
+  },
+  "67": {
+   "A": "Voice break occurs in mid-to-late puberty.",
+   "C": "Facial hair appears late in male puberty.",
+   "D": "Axillary hair appears after pubic hair, later in puberty."
+  },
+  "68": {
+   "B": "Cosmetic concerns are irrelevant when bleeding and possible anaemia threaten health.",
+   "C": "Vaccine titres do not address heavy bleeding or anaemia.",
+   "D": "Vision screening does not evaluate heavy menstrual bleeding."
+  },
+  "69": {
+   "A": "Selenium excess is rare and not a typical cause of adolescent anaemia.",
+   "B": "Vitamin K excess is not a recognized cause of anaemia in adolescents.",
+   "D": "Fluoride deficiency is linked to dental caries, not anaemia."
+  },
+  "70": {
+   "A": "Shoe size is not a sensitive health issue needing confidential counselling.",
+   "C": "Blood group is a routine fact with no confidentiality concern.",
+   "D": "Handwriting is not a sensitive health concern."
+  },
+  "71": {
+   "B": "Weight shaming worsens self-esteem, disordered eating and weight gain.",
+   "C": "Unsupervised anti-obesity drugs risk adverse effects; pharmacotherapy needs specialist supervision.",
+   "D": "Crash dieting causes nutritional deficits, rebound weight gain and disordered eating."
+  },
+  "72": {
+   "A": "Anaemia may cause fatigue, but screening for it alone without context misses the psychiatric diagnosis.",
+   "B": "Allergic rhinitis does not explain persistent low mood.",
+   "C": "Otitis media is unrelated to persistent low mood."
+  },
+  "73": {
+   "A": "Stable growth is reassuring, not a warning sign.",
+   "C": "Normal appetite is not a feature of concern.",
+   "D": "Occasional dislike of food is a normal preference, not an eating-disorder sign."
+  },
+  "74": {
+   "A": "Assent respects the adolescent's developing autonomy and improves cooperation and adherence.",
+   "B": "Legal autonomy varies by age, law and context; not all adolescents can consent independently.",
+   "C": "Discussing risks is essential for informed consent and assent."
+  },
+  "75": {
+   "B": "Ignoring school schedules makes dosing impractical and worsens adherence.",
+   "C": "Threats and blame damage the therapeutic relationship and reduce adherence.",
+   "D": "Unexplained complex regimens are a major cause of nonadherence."
+  }
+ },
+ "added_explanations": {
+  "1": "Maternal IgG crosses the placenta, so infant diagnosis needs direct detection of virus: HIV DNA PCR or RNA NAT (early infant diagnosis), done at birth/6 weeks per NACO/WHO algorithms.",
+  "2": "Transplacentally acquired maternal HIV IgG can persist up to 18 months, so a positive antibody test in an exposed infant reflects exposure, not infection; virologic tests are needed before 18 months.",
+  "3": "Combination ART aims for durable suppression of HIV RNA to undetectable levels, allowing immune recovery, normal growth and development, and preventing resistance and transmission.",
+  "4": "Rising viral load on ART is most often due to poor adherence, under-dosing (outgrown weight band) or drug interactions; these must be addressed and viral load repeated before labelling failure or resistance.",
+  "5": "Plasma HIV RNA viral load is the WHO/NACO-preferred test to monitor virologic response and detect treatment failure (e.g. at 6 months and then yearly).",
+  "6": "CD4 count (CD4 percentage in children under 5) stages immunosuppression and guides OI risk and prophylaxis decisions such as cotrimoxazole and advanced-disease screening.",
+  "7": "A negative birth NAT does not exclude later intrapartum or breastfeeding transmission; the infant needs repeat virologic testing (e.g. 6 weeks) and final antibody testing after cessation of breastfeeding per algorithm.",
+  "8": "Suppressing maternal viral load with ART during pregnancy and breastfeeding, plus infant ARV prophylaxis (nevirapine with or without zidovudine), reduces vertical transmission to below 2 percent.",
+  "9": "Disclosure fears are a major adolescent adherence barrier; confidential, nonjudgmental counselling, peer support and planned disclosure improve adherence and retention.",
+  "10": "TB is the commonest OI in HIV-infected children in India; chronic cough mandates TB evaluation, since active TB changes the ART regimen and timing and risks IRIS.",
+  "11": "Rifampicin strongly induces CYP3A4 and UGT1A1, lowering levels of protease inhibitors, NNRTIs and dolutegravir; regimens need adjustment (e.g. twice-daily dolutegravir, superboosted lopinavir).",
+  "12": "HIV DNA PCR or RNA NAT detects the virus itself, independent of maternal antibody, and is the standard for diagnosing infant infection.",
+  "13": "Paediatric HIV is a chronic illness: regular growth and nutrition monitoring, development, psychosocial support and planned disclosure are core components of long-term care.",
+  "14": "Treatment failure is defined by persistent viremia confirmed on repeat viral load after adherence support (above 1000 copies/mL per WHO), which then warrants assessment for regimen switch.",
+  "15": "A severely ill child with suspected HIV needs emergency stabilization, investigation for OIs and confirmation of HIV, with urgent linkage for ART since advanced disease carries high early mortality.",
+  "16": "Hypoxemia disproportionate to signs with diffuse interstitial infiltrates in a severely immunosuppressed child (classically an HIV-infected infant of 3-6 months) is typical of Pneumocystis pneumonia.",
+  "17": "High-dose trimethoprim-sulfamethoxazole is first-line treatment for PCP (with steroids if significant hypoxemia) and is also used for prophylaxis.",
+  "18": "Cryptococcal meningitis in advanced HIV presents subacutely with headache, fever and markedly raised ICP; CSF opening pressure is high and cryptococcal antigen confirms it.",
+  "19": "Chronic diarrhoea with weight loss in HIV may be due to Cryptosporidium, Cystoisospora, microsporidia, CMV, Giardia or treatment failure; assess hydration and nutrition, identify pathogens and review ART.",
+  "20": "India has the world's highest TB burden, and TB is the leading OI and cause of death in people with HIV; screening, TPT and HIV-TB co-management are central to NACO care.",
+  "21": "IRIS is paradoxical worsening of a known infection or unmasking of a subclinical one (TB, cryptococcus, CMV) as immunity recovers after ART initiation, typically within weeks to months.",
+  "22": "White curd-like plaques that scrape off leaving an erythematous base are typical of oropharyngeal candidiasis (thrush), common in HIV-related immunosuppression.",
+  "23": "CMV retinitis occurs in severe immunosuppression (CD4 below 50 cells/mm3 in older children), causing necrotizing retinitis with haemorrhages that can lead to blindness.",
+  "24": "TPT (isoniazid or rifapentine-based) is inadequate for active disease; active TB must first be excluded by symptom screening and evaluation to avoid undertreatment and drug resistance.",
+  "25": "Toxoplasma gondii, an obligate intracellular protozoan, reactivates in severe immunosuppression to cause encephalitis with ring-enhancing brain lesions.",
+  "26": "Focal deficits with ring-enhancing lesions in HIV suggest cerebral toxoplasmosis (alongside CNS lymphoma and tuberculoma); response to empirical anti-toxoplasma therapy supports the diagnosis.",
+  "27": "OI prophylaxis thresholds differ by age because CD4 counts are physiologically higher in young children; decisions use age-specific CD4 counts/percentages and national (NACO/WHO) guidance.",
+  "28": "Gastric aspirate, induced sputum or other respiratory specimens tested by molecular assays (Xpert MTB/RIF Ultra) are recommended for rapid TB and rifampicin-resistance diagnosis in children with HIV.",
+  "29": "A severe mucocutaneous reaction (possible SJS/TEN) to cotrimoxazole is life-threatening; stop the drug immediately, give supportive care, and do not rechallenge.",
+  "30": "Advanced HIV lowers sensitivity of tuberculin/IGRA tests and smear microscopy, and causes paucibacillary or extrapulmonary disease, so a negative test cannot exclude TB.",
+  "31": "Under India's UIP, BCG, OPV-0 and the hepatitis B birth dose are given at birth (BCG up to 1 year if missed).",
+  "32": "The hepatitis B birth dose should be given within 24 hours of birth to prevent perinatal transmission from HBsAg-positive mothers.",
+  "33": "BCG contains live attenuated Mycobacterium bovis (Calmette-Guerin strain), so it is contraindicated in symptomatic HIV and severe immunodeficiency.",
+  "34": "Pentavalent vaccine (DPT-HepB-Hib) is given at 6, 10 and 14 weeks in UIP, alongside OPV, rotavirus vaccine and, for some doses, fIPV and PCV.",
+  "35": "Live vaccines can cause disseminated disease in severe immunodeficiency (e.g. SCID, high-dose immunosuppression, symptomatic HIV with low CD4), so they are generally contraindicated.",
+  "36": "The cold chain keeps vaccines at recommended temperatures (most at +2 to +8 C) from manufacture to administration, preserving potency; heat or freezing damage is irreversible.",
+  "37": "HPV vaccine prevents infection with oncogenic types (16, 18) that cause cervical, anogenital and oropharyngeal cancers; ideally given at 9-14 years.",
+  "38": "Conjugate vaccines link polysaccharide antigen to a protein carrier (e.g. CRM197, tetanus toxoid), converting a T-independent response to T-dependent, so infants respond and develop immune memory.",
+  "39": "Interrupted schedules do not need restarting; the series is resumed from where it stopped, respecting minimum ages and intervals.",
+  "40": "AEFI is any untoward medical occurrence following immunization that does not necessarily have a causal relationship with the vaccine (WHO definition); causality is assessed separately.",
+  "41": "Intramuscular adrenaline 1:1000 (0.01 mg/kg, maximum 0.5 mg) into the anterolateral thigh is first-line for anaphylaxis, repeated every 5-15 minutes as needed.",
+  "42": "Oral rotavirus vaccines (Rotavac, Rotasiil, Rotarix) are live attenuated vaccines that prevent severe rotavirus gastroenteritis; Rotavac/Rotasiil are given in UIP at 6, 10 and 14 weeks.",
+  "43": "BCG is given intradermally (0.05 mL in infants under 1 month, 0.1 mL thereafter) over the left upper arm at the deltoid insertion.",
+  "44": "UIP is the government programme schedule of free vaccines; the IAP ACVIP schedule adds vaccines (e.g. varicella, hepatitis A, typhoid conjugate, influenza) and options for office practice.",
+  "45": "Current IAP ACVIP recommendations and national UIP/MoHFW documents are the authoritative, evidence-based, India-specific sources.",
+  "46": "An injury inconsistent with the history or developmental ability is a key indicator of inflicted injury; ensure child safety, evaluate fully and follow safeguarding and reporting procedures.",
+  "47": "Changing or inconsistent explanations, delay in seeking care and histories incompatible with the injury are classic red flags for physical abuse.",
+  "48": "Posterior rib fractures in infants result from anteroposterior squeezing of the chest and are highly specific for abuse; they are rare from accidental trauma or CPR.",
+  "49": "Abusive head trauma can cause subdural haemorrhage, cerebral oedema and death; priorities are ABC stabilization and neuroimaging with simultaneous safeguarding, skeletal survey and ophthalmology review.",
+  "50": "Open-ended, nonleading questions (e.g. tell me what happened) let the child give an uncontaminated account that remains credible for forensic purposes.",
+  "51": "Records should contain objective findings (measurements, body diagrams, photographs) and the child's and caregiver's statements verbatim with timing, as they may serve as legal evidence.",
+  "52": "POCSO is the Protection of Children from Sexual Offences Act, 2012, India's law on child sexual abuse with mandatory reporting and child-friendly procedures.",
+  "53": "Section 2(d) of POCSO 2012 defines a child as any person below 18 years of age, irrespective of gender.",
+  "54": "The first priority is the child's physical safety and urgent medical needs (injuries, emergency contraception, PEP) provided in a trauma-informed, sensitive manner.",
+  "55": "Forensic evidence collection requires informed consent/assent, attention to time windows (ideally within 72-96 hours), proper labelling and chain of custody per MoHFW guidelines.",
+  "56": "Clinicians cannot promise secrecy because POCSO mandates reporting; honestly explain who must be told and why, while reassuring the child they did right to tell.",
+  "57": "Most sexually abused children have normal genital examinations because many acts cause no injury and anogenital tissues heal quickly; the child's history is the most important evidence.",
+  "58": "Bleeding disorders (ITP, haemophilia, von Willebrand disease) can cause easy bruising and must be excluded with history and coagulation workup before attributing bruises to abuse.",
+  "59": "Coordinated multidisciplinary evaluation in child-friendly settings, with a single interview by trained staff, minimizes repeated questioning and retraumatization, as POCSO intends.",
+  "60": "The POCSO Act 2012 (Sections 19-21) makes reporting of child sexual offences mandatory, with penalties for failure to report.",
+  "61": "Adolescent-friendly care offers private, respectful consultation with confidentiality explained upfront, including its limits when there is risk of serious harm.",
+  "62": "HEADSSS (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/depression, Safety) is a structured psychosocial interview for adolescents.",
+  "63": "The first H in HEADSSS stands for Home: living arrangements, family relationships and safety at home, a non-threatening opening topic.",
+  "64": "A specific suicide plan indicates high risk; ensure immediate safety (supervision, means restriction) and arrange urgent mental-health assessment.",
+  "65": "Nonjudgmental, confidential screening with validated tools (e.g. CRAFFT) followed by brief intervention or referral (SBIRT) is effective for adolescent substance use.",
+  "66": "Thelarche (breast budding, Tanner B2) is usually the first sign of puberty in girls, around 8-13 years; menarche follows about 2-2.5 years later.",
+  "67": "Testicular enlargement to 4 mL or more (length 2.5 cm or more), usually at 9-14 years, is the first sign of puberty in boys.",
+  "68": "Heavy menstrual bleeding with fatigue needs assessment of haemodynamic stability, anaemia (Hb, ferritin), pregnancy where relevant, and screening for bleeding disorders such as von Willebrand disease.",
+  "69": "Iron deficiency is the commonest cause of anaemia in Indian adolescent girls, from menstrual loss, growth demands and poor intake; it is targeted by weekly IFA under Anemia Mukt Bharat.",
+  "70": "Sexual and reproductive health concerns (contraception, STIs, pregnancy) are sensitive, and confidential counselling increases disclosure and uptake of services.",
+  "71": "Effective adolescent obesity management uses family-based, nonstigmatizing behaviour change in diet, activity, sleep and screen time, with motivational approaches.",
+  "72": "Persistent low mood should prompt screening for depression (e.g. PHQ-9 modified for adolescents) and direct questions about suicidal thoughts and self-harm.",
+  "73": "Bradycardia with restrictive intake indicates malnutrition and cardiovascular compromise in anorexia nervosa; a daytime heart rate below 50/min is a criterion for hospital admission.",
+  "74": "Adolescents should receive age-appropriate explanation and have their assent sought, while legal consent follows applicable law (in India, generally a parent or guardian under 18).",
+  "75": "Shared decision-making, simplified regimens and reminders (alarms, apps, routines) tailored to the adolescent's barriers improve adherence in chronic illness."
+ }
+}

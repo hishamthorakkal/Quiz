@@ -1,0 +1,442 @@
+{
+ "title": "PICU Integrated Revision + Grand Test",
+ "calc_items": [
+  {
+   "title": "P/F ratio",
+   "question": "PaO2 80 mmHg on FiO2 0.50. Calculate the PaO2/FiO2 ratio.",
+   "working": "80/0.50 = 160.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 160,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Anion gap",
+   "question": "Na 140, Cl 104 and HCO3 12 mmol/L. Calculate the anion gap.",
+   "working": "140 − (104 + 12) = 24 mmol/L.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 24,
+     "unit": "mmol/L"
+    }
+   ]
+  },
+  {
+   "title": "Fluid balance",
+   "question": "Input 1,300 mL and output 850 mL over 24 hours. Calculate the fluid balance.",
+   "working": "1300 − 850 = +450 mL.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 450,
+     "unit": "mL"
+    }
+   ]
+  },
+  {
+   "title": "Urine output",
+   "question": "A 20-kg child passes 180 mL of urine in 6 hours. Calculate the urine output.",
+   "working": "180/(20 × 6) = 1.5 mL/kg/h.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 1.5,
+     "unit": "mL/kg/h"
+    }
+   ]
+  },
+  {
+   "title": "Oxygenation index",
+   "question": "Mean airway pressure 14 cmH2O, FiO2 0.60, PaO2 70 mmHg. Calculate the oxygenation index = MAP × FiO2 × 100 / PaO2.",
+   "working": "14 × 0.60 × 100/70 = 12.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 12,
+     "unit": ""
+    }
+   ]
+  }
+ ],
+ "added_why_not": {
+  "1": {
+   "A": "Cardiac arrest means no pulse or breathing; this child has measurable BP and perfusion, so arrest is clearly not present.",
+   "C": "Primary hypertension needs raised BP; here BP is normal and the findings are poor peripheral perfusion, not hypertension.",
+   "D": "Children maintain BP by tachycardia and vasoconstriction until late; delayed refill and cool limbs with normal BP define compensated shock, not absence of shock."
+  },
+  "2": {
+   "A": "New crackles and hepatomegaly after boluses signal fluid intolerance; ignoring them risks pulmonary oedema and worsening respiratory failure.",
+   "B": "Maintenance fluid is not a resuscitation strategy and does not address the emerging overload or persistent shock needing vasoactive support.",
+   "D": "Surviving Sepsis guidance requires reassessment after each bolus and stopping fluids when overload signs appear; blind repeat boluses worsen oedema."
+  },
+  "3": {
+   "B": "Tamponade would show muffled heart sounds, distended neck veins and pulsus paradoxus; this stem describes volume loss from vomiting and poor intake.",
+   "C": "Neurogenic shock follows spinal cord injury with hypotension and bradycardia; this child has tachycardia and dehydration signs.",
+   "D": "Myocarditis gives gallop, hepatomegaly and heart failure features; sunken eyes and poor intake point to fluid loss instead."
+  },
+  "4": {
+   "B": "Haemorrhagic shock causes cold peripheries and narrow pulse pressure from vasoconstriction, not warm limbs and bounding pulses with infection.",
+   "C": "Severe aortic stenosis gives a slow-rising, weak pulse and narrow pulse pressure, the opposite of bounding pulses.",
+   "D": "Tamponade lowers stroke volume, giving weak pulses, narrow pulse pressure and pulsus paradoxus rather than warm bounding pulses."
+  },
+  "5": {
+   "B": "Diuretics would further deplete intravascular volume and worsen haemorrhagic shock.",
+   "C": "Haemoglobin may be normal early in acute bleeding; waiting for serial values delays life-saving haemorrhage control.",
+   "D": "Pallor, tachycardia and hypotension after injury are objective shock signs, not anxiety; this misattribution is dangerous."
+  },
+  "6": {
+   "A": "VF is chaotic disorganised activity; organised electrical activity without a pulse is PEA, which is nonshockable.",
+   "B": "Stable SVT implies a pulse and adequate perfusion; this child is pulseless.",
+   "C": "Sinus rhythm with a pulse is not an arrest; the defining feature here is an absent pulse despite organised rhythm."
+  },
+  "7": {
+   "A": "Oral drugs have no role in cardiac arrest; IV/IO amiodarone or lidocaine is only added after shocks for refractory VF.",
+   "B": "Synchronised cardioversion needs an R wave to sync to and is for tachyarrhythmias with a pulse; VF requires unsynchronised defibrillation.",
+   "D": "Atropine is not a VF treatment; relying on it delays defibrillation, which lowers survival in shockable arrest."
+  },
+  "8": {
+   "B": "Ventilation is integral to paediatric CPR because most arrests are asphyxial; stopping it does not fix the problem of compression pauses.",
+   "C": "Pulse oximetry is unreliable during arrest; waiting for a signal only adds further interruptions.",
+   "D": "Longer pauses reduce coronary perfusion pressure; PALS keeps rhythm or pulse checks to under about 10 seconds."
+  },
+  "9": {
+   "A": "Bradycardia is not a shockable rhythm; treatment is oxygenation, ventilation, CPR and epinephrine, with atropine only for vagal or primary AV block causes.",
+   "C": "Heart rate below 60/min with poor perfusion despite oxygenation and ventilation needs CPR now; observation risks progression to arrest.",
+   "D": "Beta blockers further lower heart rate and contractility, worsening symptomatic bradycardia."
+  },
+  "10": {
+   "A": "Post-arrest care requires continuous core temperature monitoring precisely to detect and prevent fever.",
+   "B": "PALS recommends multimodal prognostication; no single neurologic sign is reliable, especially early or under sedation.",
+   "C": "Fever after arrest is associated with worse neurologic outcome; guidelines aim to prevent hyperthermia, not induce it."
+  },
+  "11": {
+   "A": "Radiography is nonessential while the airway is unprotected and hypoxaemia is progressing; stabilisation comes first.",
+   "B": "Oral fluids in an obtunded child with poor airway protection invite aspiration.",
+   "D": "Sedation without an airway plan can precipitate apnoea and complete loss of the airway in an already obtunded child."
+  },
+  "12": {
+   "A": "Sudden desaturation with high airway pressure and unilateral breath sounds is an acute complication, not recovery.",
+   "B": "Hypothyroidism does not cause sudden desaturation with unilateral loss of air entry in a ventilated child.",
+   "C": "Anaemia does not produce acutely high airway pressure or unilateral reduction in breath sounds."
+  },
+  "13": {
+   "B": "Seizure cessation has no relation to an absent ETCO2 waveform or absent chest rise after intubation.",
+   "C": "Metabolic acidosis would if anything raise exhaled CO2; an absent waveform implies the lungs are not being ventilated.",
+   "D": "Correct tracheal placement produces a sustained capnography waveform and chest rise; their absence argues against it."
+  },
+  "14": {
+   "A": "Stridor at rest with marked retractions indicates severe obstruction; discharge is unsafe.",
+   "B": "Forcing a throat examination can provoke agitation and complete obstruction, classically in epiglottitis.",
+   "C": "Feeding is irrelevant and risks aspiration; the airway must be assessed and secured first."
+  },
+  "15": {
+   "A": "Anaemia does not cause unilateral absent air entry or abrupt hypotension during positive-pressure ventilation.",
+   "B": "Fever alone does not explain sudden hypotension with absent air entry on one side.",
+   "D": "Hyponatraemia does not produce unilateral absent breath sounds; the picture fits tension pneumothorax impairing venous return."
+  },
+  "16": {
+   "A": "Respiratory alkalosis needs low PaCO2 and high pH; here PaCO2 is 70 with acidaemia.",
+   "B": "pH 7.20 and PaCO2 70 are clearly abnormal values.",
+   "C": "Metabolic alkalosis requires raised bicarbonate and alkalaemia; bicarbonate is near normal and the pH is low."
+  },
+  "17": {
+   "B": "Hyperventilation lowers PaCO2; here PaCO2 is rising.",
+   "C": "Excess minute ventilation would wash out CO2; low tidal volumes reduce minute and alveolar ventilation.",
+   "D": "Metabolic alkalosis causes compensatory hypoventilation, but the stem points to low tidal volumes as the primary problem with unchanged metabolism."
+  },
+  "18": {
+   "A": "PEEP is core to ARDS management to recruit alveoli and prevent atelectrauma; avoiding it worsens oxygenation and lung injury.",
+   "B": "Large tidal volumes cause volutrauma; PALICC-2 recommends limited, physiological tidal volumes.",
+   "C": "Plateau pressure reflects alveolar stress; PALICC-2 advises limiting it, so ignoring it increases lung injury."
+  },
+  "19": {
+   "A": "Haemoglobin electrophoresis identifies haemoglobinopathies and does not quantify oxygenation failure.",
+   "B": "Urine specific gravity reflects renal concentrating ability, not lung oxygenation.",
+   "C": "Serum potassium has no role in grading the severity of hypoxaemic respiratory failure."
+  },
+  "20": {
+   "A": "PEEP raises intrathoracic pressure and generally reduces venous return and preload, not increases it.",
+   "C": "PEEP does not treat shock and can worsen hypotension in a preload-dependent child.",
+   "D": "PEEP has no direct effect on blood glucose; the hypotension is haemodynamic."
+  },
+  "21": {
+   "B": "Sinus tachycardia from mild fever has gradual onset, beat-to-beat variability and usually a rate well below 220/min in children.",
+   "C": "VF is chaotic and pulseless, not a regular narrow-complex rhythm in a stable child.",
+   "D": "Complete heart block causes bradycardia, not a rate of 230/min."
+  },
+  "22": {
+   "A": "Hypotension and altered consciousness define unstable SVT; observation risks cardiovascular collapse.",
+   "B": "Unsynchronised shocks are for pulseless VT/VF; with a pulse, synchronised cardioversion avoids shocking on the T wave.",
+   "C": "Waiting for oral fluids delays urgently needed treatment of an unstable tachyarrhythmia."
+  },
+  "23": {
+   "A": "Atrial asystole cannot generate a regular narrow-complex tachycardia.",
+   "B": "Complete AV block causes bradycardia; termination by vagal manoeuvre indicates the AV node is part of the re-entry circuit.",
+   "C": "Ventricular standstill is a form of arrest, not a tachycardia terminated by vagal manoeuvres."
+  },
+  "24": {
+   "A": "Junctional escape is a slow, regular narrow rhythm, not polymorphic VT.",
+   "B": "Atrial flutter is a regular atrial rhythm with sawtooth flutter waves, not polymorphic VT linked to long QT.",
+   "D": "Sinus arrhythmia is a benign respiratory variation in sinus rate."
+  },
+  "25": {
+   "A": "Syncope with broad-complex tachycardia is a red flag for VT; attributing it to anxiety is dangerous.",
+   "B": "Sinus tachycardia is narrow-complex unless conduction is aberrant; with syncope, broad-complex tachycardia must be treated as VT until proven otherwise.",
+   "D": "Continuous monitoring is essential because VT can degenerate into VF."
+  },
+  "26": {
+   "B": "Lactate is a marker of hypoperfusion, not a diagnosis; treatment must target the underlying septic shock.",
+   "C": "In septic shock, antibiotics within the first hour should not wait for culture positivity.",
+   "D": "Normal saturation does not exclude shock; mottling and altered sensorium show poor tissue perfusion."
+  },
+  "27": {
+   "A": "Waiting for final culture results would delay antibiotics by days; septic shock needs antimicrobials within one hour.",
+   "B": "Prolonged attempts at culture sampling must not delay antimicrobial therapy.",
+   "D": "Cultures guide targeted therapy and de-escalation, so they are useful when obtained without delaying treatment."
+  },
+  "28": {
+   "B": "Beta blockade reduces cardiac output and would worsen fluid-refractory shock.",
+   "C": "Unmonitored repeated boluses risk fluid overload; fluid-refractory shock needs titrated vasoactives instead.",
+   "D": "Antihistamines have no role in septic shock and do not support perfusion."
+  },
+  "29": {
+   "B": "Withholding surgical review delays definitive control of the perforation driving the sepsis.",
+   "C": "Serial CRP monitors inflammation but does nothing to remove the septic source.",
+   "D": "Septic shock from perforation is life-threatening and needs intensive care and surgery, not discharge."
+  },
+  "30": {
+   "A": "Raised lactate is nonspecific and does not prove meningitis.",
+   "B": "Rising lactate indicates ongoing hypoperfusion or metabolic stress and warrants closer monitoring, not less.",
+   "D": "Normal BP with rising lactate suggests persisting occult shock, not cure."
+  },
+  "31": {
+   "A": "Seizures beyond 5 minutes are unlikely to stop spontaneously and become harder to control; benzodiazepine should be given now.",
+   "C": "Oral iron has no role in status epilepticus, and oral intake is unsafe in a convulsing child.",
+   "D": "Airway assessment is the first step of stabilisation alongside benzodiazepine, never to be delayed."
+  },
+  "32": {
+   "B": "Dehydration does not cause anisocoria and bradycardia with falling GCS.",
+   "C": "Uncomplicated concussion does not produce focal pupillary signs or Cushing-type bradycardia.",
+   "D": "Migraine does not follow trauma with declining GCS and anisocoria."
+  },
+  "33": {
+   "A": "Observing until afebrile delays antibiotics in a child with suspected CNS infection and shock.",
+   "B": "LP is contraindicated in shock and impaired consciousness; antibiotics must not wait for it.",
+   "C": "Imaging should never delay empirical antibiotics and stabilisation in suspected CNS infection with shock."
+  },
+  "34": {
+   "B": "A new fixed dilated pupil is an emergency sign of herniation or third-nerve compression; documentation alone is inadequate.",
+   "C": "Sedatives cause symmetric pupillary changes, not a new unilateral fixed dilated pupil.",
+   "D": "A new focal sign calls for intensified, not discontinued, monitoring."
+  },
+  "35": {
+   "A": "Anaesthetic infusions cause respiratory depression and hypotension and require intensive care, not home observation.",
+   "C": "An unmonitored ward bed cannot support airway, haemodynamics or EEG-guided titration.",
+   "D": "Refractory status epilepticus is an acute emergency, not an outpatient matter."
+  },
+  "36": {
+   "A": "Vitamin K reverses warfarin or superwarfarin anticoagulation, not opioid toxicity.",
+   "B": "Flumazenil reverses benzodiazepines, not opioids, and is not routine because it can precipitate seizures.",
+   "D": "Atropine treats muscarinic excess or bradycardia; it does not reverse opioid respiratory depression."
+  },
+  "37": {
+   "B": "Pralidoxime is an oxime used in organophosphate poisoning, not paracetamol overdose.",
+   "C": "Antivenom is for envenomation such as snakebite.",
+   "D": "Deferoxamine chelates iron in iron poisoning."
+  },
+  "38": {
+   "B": "High-dose insulin is used for calcium channel or beta-blocker toxicity, not cholinergic toxidrome.",
+   "C": "Beta blockers would worsen bradycardia and bronchospasm in cholinergic poisoning.",
+   "D": "Vitamin K treats anticoagulant poisoning and has no effect on muscarinic excess."
+  },
+  "39": {
+   "B": "Airway assessment is appropriate because caustic ingestion can cause oropharyngeal and laryngeal oedema.",
+   "C": "Early evaluation, including endoscopy when indicated, is appropriate to define the extent of injury.",
+   "D": "Poison-centre consultation is appropriate and recommended in caustic ingestion."
+  },
+  "40": {
+   "B": "Toxicology screens are slow and rarely change initial management; ABC stabilisation comes first.",
+   "C": "Gastric lavage is no longer routine and is hazardous in an unconscious child with an unprotected airway.",
+   "D": "Oral fluids in an unconscious child risk aspiration."
+  },
+  "41": {
+   "A": "CT requires a haemodynamically stable patient; sending an unstable child to the scanner delays resuscitation and haemorrhage control.",
+   "C": "Abdominal tenderness with persistent shock suggests intra-abdominal bleeding needing urgent action.",
+   "D": "Skull films do not assess abdominal injury and have no role in this stem."
+  },
+  "42": {
+   "A": "An obtunded child cannot have the cervical spine cleared clinically; removing the collar and discharging is unsafe.",
+   "B": "Forceful hyperextension can worsen cord injury; jaw thrust with manual inline stabilisation is used instead.",
+   "C": "An obtunded child cannot ambulate safely, and movement with suspected cervical injury risks further cord damage."
+  },
+  "43": {
+   "B": "Glucose matters, but hypoxia and hypotension are the major preventable causes of secondary brain injury.",
+   "C": "Oxygen delivery is central to cerebral outcome; even brief hypoxia is linked to worse prognosis after head injury.",
+   "D": "Hypoxia worsens neuronal injury and is never protective."
+  },
+  "44": {
+   "A": "Prophylactic systemic antibiotics are not recommended in acute burns and promote resistance.",
+   "B": "Toothpaste and similar home remedies contaminate the wound and hamper assessment.",
+   "C": "Prolonged direct ice deepens tissue injury and causes hypothermia; cool running water for about 20 minutes is advised."
+  },
+  "45": {
+   "A": "Diuretics do not address the hypoxia that drives drowning-related arrest.",
+   "B": "Abdominal thrusts to expel water delay ventilation and risk vomiting and aspiration.",
+   "C": "Waiting for water to drain wastes time; rescue breaths should begin immediately."
+  },
+  "46": {
+   "A": "Obstruction is not the usual cause of oliguria following hypotension; renal hypoperfusion is.",
+   "B": "Hypercalciuria does not cause acute oliguria after shock.",
+   "C": "Congenital nephrotic syndrome presents in early infancy with oedema and proteinuria, not oliguria after hypotension."
+  },
+  "47": {
+   "A": "With potassium 7.0 and ECG changes, continuous cardiac monitoring is mandatory.",
+   "C": "Giving potassium would worsen life-threatening hyperkalaemia.",
+   "D": "ECG changes signal imminent arrhythmia risk; treatment cannot be delayed."
+  },
+  "48": {
+   "A": "Free water would lower sodium further and worsen cerebral oedema.",
+   "C": "Hypotonic fluid lowers sodium further and is contraindicated in symptomatic hyponatraemia.",
+   "D": "Hyponatraemic seizures signal cerebral oedema and need emergency hypertonic saline."
+  },
+  "49": {
+   "A": "Refractory overload with respiratory failure needs urgent nephrology and PICU input, not delay.",
+   "C": "More fluid worsens overload and respiratory failure.",
+   "D": "Oral rehydration adds fluid and cannot remove it in oliguric AKI."
+  },
+  "50": {
+   "A": "NSAIDs reduce renal blood flow and are nephrotoxic in AKI.",
+   "C": "Renally cleared drugs accumulate in AKI, so doses must be adjusted.",
+   "D": "Higher aminoglycoside doses increase nephrotoxicity; dosing should be reduced or guided by drug levels."
+  },
+  "51": {
+   "B": "pH 7.08 with Kussmaul breathing is severe acidaemia, not a normal state.",
+   "C": "Hyperventilation here is compensation for metabolic acidosis; the pH is low, not alkalaemic.",
+   "D": "Metabolic alkalosis would give high pH and bicarbonate; DKA produces ketoacidosis."
+  },
+  "52": {
+   "A": "Otitis externa does not cause bradycardia and altered consciousness during DKA treatment.",
+   "C": "Headache, bradycardia and falling consciousness are warning signs of cerebral injury, not expected recovery.",
+   "D": "Hunger does not explain bradycardia and reduced consciousness."
+  },
+  "53": {
+   "A": "Total body potassium is usually depleted in DKA from osmotic diuresis and vomiting, even when serum levels are normal or high.",
+   "B": "Insulin drives potassium into cells, lowering serum potassium.",
+   "C": "Serum potassium shifts substantially with insulin and fluids, which is why ISPAD advises frequent monitoring."
+  },
+  "54": {
+   "A": "Fasting studies belong to later investigation; a seizing hypoglycaemic infant needs immediate glucose.",
+   "C": "Oral feeding is unsafe with lethargy, seizures and poor airway protection; IV glucose is needed.",
+   "D": "Imaging can wait; ongoing hypoglycaemia causes neurologic injury and must be corrected first."
+  },
+  "55": {
+   "B": "Ongoing losses must be accounted for to plan safe, gradual correction.",
+   "C": "Unrestricted hypotonic boluses drop sodium too fast and risk cerebral oedema.",
+   "D": "Rapid unmonitored correction of hypernatraemia risks cerebral oedema and seizures."
+  },
+  "56": {
+   "A": "Neurogenic shock follows spinal cord injury with hypotension and bradycardia, not gallop and hepatomegaly.",
+   "B": "Hepatomegaly and gallop reflect congestion from pump failure, not hypovolaemia.",
+   "D": "Anaphylaxis presents with urticaria, angioedema or bronchospasm after an allergen, not myocarditis-related heart failure."
+  },
+  "57": {
+   "A": "Gastroenteritis causes hypovolaemia with flat neck veins, not muffled heart sounds and venous distension.",
+   "B": "Bronchiolitis does not explain muffled heart sounds, distended neck veins and hypotension.",
+   "C": "Fever does not produce the obstructive picture of Beck triad."
+  },
+  "58": {
+   "A": "Ibuprofen promotes ductal closure and would worsen a duct-dependent lesion.",
+   "B": "Diuretics do not restore systemic or pulmonary flow through a closing duct.",
+   "D": "Ductal closure can cause rapid collapse; prostaglandin E1 is needed immediately."
+  },
+  "59": {
+   "A": "Sweating with feeds and tachypnoea in a large VSD reflect heart failure, not dehydration.",
+   "B": "Adrenal crisis gives shock, hyponatraemia and hyperkalaemia, not this heart failure pattern.",
+   "C": "A foreign body presents with acute choking or focal wheeze, not feeding difficulty with sweating in a large VSD."
+  },
+  "60": {
+   "A": "Unassessed fluid boluses can worsen right ventricular failure in a pulmonary hypertensive crisis.",
+   "B": "Monitoring is critical because crises can progress rapidly to collapse.",
+   "D": "Agitation triggers pulmonary vasoconstriction; it should be reduced, not increased."
+  },
+  "61": {
+   "B": "Pulmonary embolism is rare in children and does not typically follow pneumonia with loculated fluid and persistent fever.",
+   "C": "Mesothelioma is exceedingly rare in children and unrelated to parapneumonic infection.",
+   "D": "Asthma does not produce loculated pleural fluid or persistent fever."
+  },
+  "62": {
+   "A": "An unwell febrile neutropenic child can deteriorate rapidly into sepsis; discharge is unsafe.",
+   "C": "Antipyretics treat fever but not the underlying infection.",
+   "D": "Neutrophil recovery may take days; delaying antibiotics increases mortality."
+  },
+  "63": {
+   "A": "Eczema is not associated with fever, toxicity and rapidly progressive pain.",
+   "B": "Tinea versicolor is a benign fungal pigment change without pain or toxicity.",
+   "C": "A stable insect bite does not cause toxicity and spreading discoloration with severe pain."
+  },
+  "64": {
+   "A": "LP is contraindicated in shock and extensive purpura and must not delay antibiotics.",
+   "C": "Antihistamines have no role in meningococcal sepsis.",
+   "D": "Purpura with shock can progress within hours; observation is dangerous."
+  },
+  "65": {
+   "A": "Erythema at the line in a febrile immunocompromised child requires examination and line evaluation, not continued blind use.",
+   "C": "Blood cultures from the line and peripherally are key to diagnosing line-associated bloodstream infection.",
+   "D": "Assuming a viral cause risks missing line sepsis in an immunocompromised child."
+  },
+  "66": {
+   "A": "Urine culture is unrelated to rising ETCO2 and falling tidal volume.",
+   "B": "Thyroid ultrasound has no role in acute ventilation failure.",
+   "D": "Cholesterol testing is irrelevant to an acute airway or ventilation problem."
+  },
+  "67": {
+   "A": "Pulse oximetry measures arterial oxygen saturation and cannot detect bleeding.",
+   "B": "SpO2 measures haemoglobin saturation, not cardiac output.",
+   "C": "SpO2 can be normal in shock; poor pulses and prolonged refill show hypoperfusion."
+  },
+  "68": {
+   "A": "Continuing infusion through an extravasated site worsens local tissue ischaemia.",
+   "B": "Blanching indicates vasoconstrictor tissue injury and needs immediate action.",
+   "C": "Heat is not routinely recommended for vasopressor extravasation; protocols use measures such as phentolamine instead."
+  },
+  "69": {
+   "A": "EEG can detect nonconvulsive seizures masked by sedation, so its indications should not be ignored.",
+   "B": "Sedation holds or titration allow neurologic assessment when clinically appropriate.",
+   "C": "Pupil checks are a key bedside sign of intracranial deterioration."
+  },
+  "70": {
+   "A": "Normal systolic BP does not exclude shock in children, who compensate until late.",
+   "B": "Low urine output is a key marker of renal hypoperfusion.",
+   "D": "Severe lactic acidosis signals tissue hypoperfusion and carries prognostic weight."
+  },
+  "71": {
+   "A": "Categorical exclusion is not supported; family presence is offered when feasible.",
+   "B": "Disclosing information to media breaches confidentiality.",
+   "D": "Stopping CPR for discussion interrupts compressions and harms outcome."
+  },
+  "72": {
+   "A": "Discharge does not end needs; arrest survivors often have deficits requiring structured follow-up.",
+   "B": "Cardiac follow-up alone ignores the cognitive and functional deficits described.",
+   "C": "School planning supports cognitive rehabilitation and reintegration and should not be avoided."
+  },
+  "73": {
+   "B": "Delaying life-saving care for consent risks death or harm; emergency doctrine permits treatment.",
+   "C": "Unrelated visitors have no legal authority to consent for the child.",
+   "D": "The child's safety and best interests are the basis of emergency care."
+  },
+  "74": {
+   "A": "Documentation of discussions is essential for continuity, clarity and medicolegal safety.",
+   "B": "Unilateral unsupported predictions undermine trust; shared multidisciplinary decision-making is advised.",
+   "C": "Prognosis is uncertain; promising certainty is misleading and erodes trust."
+  },
+  "75": {
+   "A": "Near misses reveal system weaknesses and should be reported even without harm.",
+   "B": "Deleting records is concealment and undermines safety learning.",
+   "D": "Blaming the family is inappropriate; the focus should be on system factors."
+  }
+ }
+}
