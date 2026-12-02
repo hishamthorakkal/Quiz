@@ -36,6 +36,29 @@ def nice(title):
 
 # h1 text -> (page id, kind, group, title)
 RULES = [
+    # Days 57–58 (2 Dec 2026, "Neurology Examiner V2 DISTRACTORS REBUILT" editions)
+    (r'^locked scope and examiner blueprint$|^executive examiner blueprint$|^five-hour study pathway$', 'overview'),
+    (r'^part i — original 100-question examiner paper$|^part iii — question-by-question teaching explanations$'
+     r'|^examiner mcq paper \(100 questions\)$|^individual explanations and option discrimination$', 'mcq'),
+    (r'^cns infection differential matrix$', 'tables'), (r'^five data/eeg/neuroimaging stations$', 'data'),
+    (r'^part x — examination traps \(15\)$|^25 active recall / 25 pearls / 15 traps$', 'pearls'), (r'^part ix — rapid revision pearls \(25\)$', 'revision'),
+    (r'^part xiv — stage-by-stage and section accounting$|^part xv — v2 distractor rebuild|^five-stage qa with per-stage and section counts$'
+     r'|^v2 distractor rebuild and blind-solve record', 'references'),
+    # Days 53–56 (2 Dec 2026, "V13/V14 DISTRACTORS REBUILT" editions)
+    (r'^five-hour learning timetable$|^schedule and scoring$|^five-hour plan$', 'overview'),
+    (r'^100 four-option mcqs\b|^80 original mcqs$|^100 original mcqs — |^provisional answer key \(separate from questions\)$'
+     r'|^answer explanations and discriminators$|^actual notebook retest \(additional and unscored\)$', 'mcq'),
+    (r'^five calculations \(additional practice', 'calc'), (r'^ten applied clinical cases$|^clinical integration cases \(10\)$', 'cases'),
+    (r'^five data-interpretation stations$|^data interpretation stations \(5\)$', 'data'),
+    (r'^active recall: 25$', 'recall'), (r'^rapid revision: 25$|^25 rapid-revision facts$', 'revision'), (r'^traps: 15$|^15 exam(?:iner)? traps$', 'pearls'),
+    (r'^notebook-sourced retests — |^error notebook: six source-mapped retests|^notebook reconciliation$|^eight notebook-linked retest prompts', 'plan'),
+    (r'^editorial correction notice$|^truthful source register \(accessed|^question-level examiner ledger|^five-stage qa and six controls$'
+     r'|^specific corrected rationale records$|^five-stage review$|^six controls and ten (?:v4|release) gates$|^consulted sources vs unavailable'
+     r'|^question-level ledger interpretation$|^release decision$|^v1[234] (?:flagged-item corrections|distractor rebuild)'
+     r'|^source register and safety boundaries$|^full question-level v4 ledger$|^five stages: reviewed|^per-section accounting$'
+     r'|^verifiable source register$|^revised v4 qa accounting$|^source register — directly consulted|^question-level v4 release ledger$'
+     r'|^v4 five-stage, six-control|^v4 question-level ledger \(100|^v4 stage and section accounting$|^v10 dated correction'
+     r'|^post-critique correction / scope notice', 'references'),
     (r'^five-hour study workflow$|^five-hour study flow$|^study flow \(5 hours\)$|^study plan \(5 hours\)$|^scope and study schedule$', 'overview'),   # Days 36–41
     (r'^part [bcg]  \|  |^notebook retest answer and stage audit$|^75 mcqs — |^practice questions$|^original mcqs — 30|^30 distinct provisional mcqs', 'mcq'),
     (r'^part d  \|  nine clinical cases|^clinical application — 8 cases$|^eight clinical mini-cases|^clinical mini-cases \(8\)$|^clinical case discussion$', 'cases'),
@@ -377,6 +400,22 @@ def build(day, docx, keep_order=False):
             pages.setdefault('cases', {'id': 'cases', 'title': PAGES['cases'][0], 'group': PAGES['cases'][1], 'kind': 'cases', 'sections': []})
             pages['cases']['sections'] += [s for s in moved if s['blocks'] or not re.search(r'case workbook', s['title'], re.I)]
     # Day 26: one combined "ACTIVE RECALL, EXAM TRAPS AND RAPID REVISION" part (landed on Pearls): recall and rapid-revision
+    # Day 58: one part "25 active recall / 25 pearls / 15 traps" holds "AR1. …", "P1. …" and "T1. …" paragraphs ->
+    # Active Recall and Rapid Revision sections (moved to their pages below); the traps stay on Pearls & Traps
+    for s_ in list(pages.get('pearls', {}).get('sections', [])):
+        txt_ = lambda b: re.sub(r'<[^>]+>', '', b.get('html', '')) if b['t'] == 'p' else ''
+        ar_ = [b for b in s_['blocks'] if re.match(r'^AR\d+\.\s', txt_(b))]
+        pp_ = [b for b in s_['blocks'] if re.match(r'^P\d+\.\s', txt_(b))]
+        if len(pp_) < 5:     # "P1. …" lines numbered by Word arrive as one ordered list block
+            pp_ = [b for b in s_['blocks'] if b['t'] == 'list' and len(b.get('items', [])) >= 5]
+        if len(ar_) < 5 or not pp_ or not any(re.match(r'^T\d+\.\s', txt_(b)) for b in s_['blocks']):
+            continue
+        i_ = pages['pearls']['sections'].index(s_)
+        s_['blocks'] = [b for b in s_['blocks'] if b not in ar_ and b not in pp_]
+        ar_ = [{**b, 'html': re.sub(r'^(AR\d+\.\s*)Without the options, answer:\s*', r'\1', b['html'])} for b in ar_]
+        s_['title'] = s_['h1'] = 'Examination traps (15)'
+        pages['pearls']['sections'][i_:i_] = [{'title': 'Active recall (25)', 'h1': 'Active recall (25)', 'blocks': ar_},
+                                             {'title': 'Rapid revision pearls (25)', 'h1': 'Rapid revision pearls (25)', 'blocks': pp_}]
     # sections move to their own pages; "AR01. prompt" + "Answer: …" paragraphs become recall cards
     if 'pearls' in pages:
         for s_ in list(pages['pearls']['sections']):
@@ -402,6 +441,17 @@ def build(day, docx, keep_order=False):
                     total_blocks -= 2 * len(items) - 1
                     s_ = {**s_, 'title': '', 'blocks': [{'t': 'list', 'ordered': True, 'items': items}] + rest_}
             pages[dest]['sections'].append(s_)
+    # Day 57: a station paragraph "data<br>Interpretation: …" -> data paragraph + interpretation paragraph
+    for s_ in pages.get('data', {}).get('sections', []):
+        nb_ = []
+        for b in s_['blocks']:
+            m_ = b['t'] == 'p' and re.match(r'^(.+?)<br>\s*((?:Interpretation|Examiner resolution):.+)$', b['html'], re.S)
+            if m_:
+                nb_ += [{'t': 'p', 'html': m_[1].strip()}, {'t': 'p', 'html': m_[2].strip()}]
+                total_blocks += 1
+            else:
+                nb_.append(b)
+        s_['blocks'] = nb_
     # Day 26: a case or station given as ONE paragraph (stem and answer run together): the first sentence stays visible,
     # the rest is hidden behind the reveal
     for pid_, lab_ in (('cases', 'Answer'), ('data', 'Interpretation')):
@@ -439,7 +489,7 @@ def build(day, docx, keep_order=False):
     # Day 21: case titles "3 • Incessant long-RP" name the answer -> "Case 3 — …" (the portal hides the topic until the reveal);
     # station titles "S2 — P/QRS dissociation" -> "Visual Station 2 — …" (same)
     for s_ in pages.get('cases', {}).get('sections', []):
-        m_ = re.match(r'^(\d+)\s*•\s*(.+)$', s_['title']) or re.match(r'^Case (\d+)\.\s+(.+)$', s_['title']) or re.match(r'^\d+\.\s+Case (\d+)\s*[—–-]\s*(.+)$', s_['title']) or re.match(r'^Case (\d+):\s*(.+)$', s_['title']) or re.match(r'^C(\d+)\s*[|—–-]\s*(.+)$', s_['title']) or re.match(r'^Case 0*(\d+)\s*[—–-]\s*(.+)$', s_['title'], re.I)   # Days 30–34: "C01 | topic", "Case 01 — topic", "CASE 1 — topic"; Day 23: "1. Case 1 — rural clinic"
+        m_ = re.match(r'^(\d+)\s*•\s*(.+)$', s_['title']) or re.match(r'^Case (\d+)\.\s+(.+)$', s_['title']) or re.match(r'^\d+\.\s+Case (\d+)\s*[—–-]\s*(.+)$', s_['title']) or re.match(r'^Case (\d+):\s*(.+)$', s_['title']) or re.match(r'^C(\d+)\s*[|—–-]\s*(.+)$', s_['title']) or re.match(r'^Case 0*(\d+)\s*[—–-]\s*(.+)$', s_['title'], re.I) or re.match(r'^C(\d+)\.\s+(.+)$', s_['title'])   # Days 30–34: "C01 | topic", "Case 01 — topic", "CASE 1 — topic"; Day 23: "1. Case 1 — rural clinic"
         if m_:
             s_['title'] = f'Case {int(m_[1])} — {m_[2]}'
     # Days 37/38/40: cases written as plain paragraphs "Case 1. task" / "Case ALL: task" -> one section each ("Case N");
@@ -449,7 +499,8 @@ def build(day, docx, keep_order=False):
     def case_line(h):
         h = re.sub(r'^(?:<[^>]+>)*', '', h)
         m = (re.match(r'^(?:Case|C)\s*0*(\d+)\s*[—–]\s*([^:<]{2,50}):\s+(.+)$', h) or re.match(r'^C0*(\d+)\.\s+([^:<]{2,40}):\s+(.+)$', h)
-             or re.match(r'^Case 0*(\d+):\s+([^.:<]{2,40})\.\s+(\d.+)$', h) or re.match(r'^Case 0*(\d+)\s*\[([^\]]+)\]\s+(.+)$', h))
+             or re.match(r'^Case 0*(\d+):\s+([^.:<]{2,40})\.\s+(\d.+)$', h) or re.match(r'^(?:Case|C)\s*0*(\d+)\s*\[([^\]]+)\]:?\s+(.+)$', h)
+             or re.match(r'^C0*(\d+)\.\s+([^:<—–]{2,40}?)\s+[—–]\s+(.+)$', h))   # Day 53 "Case 1 [HIE]: text"; Day 54 "C1 [Growth] text"; Day 55 "C1. topic — text"
         if m:
             return m[1], m[2].strip(), m[3]
         m = re.match(r'^Case ([^:.<]{1,30}?)(?:</[^>]+>)*\s*[:.]\s+(.+)$', h)
@@ -462,7 +513,8 @@ def build(day, docx, keep_order=False):
                 secs_.append(s_)
                 continue
             for b, x in zip(s_['blocks'], ps_):
-                ma = not x and b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*C0*(\d+)\.\s+(.+)$', b['html'])
+                ma = not x and b['t'] == 'p' and (re.match(r'^(?:<[^>]+>)*C0*(\d+)\.\s+(.+)$', b['html'])
+                                                  or re.match(r'^(?:<[^>]+>)*C0*(\d+) examiner response:\s*(.+)$', b['html']))   # Day 55
                 tg = ma and next((s for s in secs_ if re.match(rf'^Case {int(ma[1])}\b', s['title'])), None)
                 if tg:     # Day 52: answers listed after the cases as "C1. answer" -> hidden under case 1
                     tg['blocks'].append({'t': 'p', 'html': f'<strong>Answer:</strong> {ma[2]}'})
@@ -509,7 +561,7 @@ def build(day, docx, keep_order=False):
         def st_line(h):
             h = re.sub(r'^(?:<[^>]+>)*', '', h)
             return (re.match(r'^(?:Station|S)\s*0*(\d+)\s*[—–]\s*([^:<]{2,40}):\s+(.+)$', h) or re.match(r'^S0*(\d+)\.\s+([^:<]{2,40}):\s+(.+)$', h)
-                    or re.match(r'^Station 0*(\d+)\s*\[([^\]]+)\]:\s+(.+)$', h))
+                    or re.match(r'^Station 0*(\d+)\s*\[([^\]]+)\]:\s+(.+)$', h) or re.match(r'^S0*(\d+)\.\s+([^:<—–]{2,40}?)\s+[—–]\s+(.+)$', h))   # Day 55 "S1. topic — data"
         secs_ = []
         for s_ in pages['data']['sections']:
             ps_ = [b['t'] == 'p' and st_line(b['html']) for b in s_['blocks']]
@@ -517,7 +569,7 @@ def build(day, docx, keep_order=False):
                 secs_.append(s_)
                 continue
             for b, x in zip(s_['blocks'], ps_):
-                ma = not x and b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*S0*(\d+) answer:\s*(.+)$', b['html'])
+                ma = not x and b['t'] == 'p' and re.match(r'^(?:<[^>]+>)*(?:S|Station )0*(\d+) (?:answer|examiner response|interpretation):\s*(.+)$', b['html'])   # Days 52/55/56
                 tg = ma and next((s for s in secs_ if re.match(rf'^Visual Station {int(ma[1])}\b', s['title'])), None)
                 if tg:     # Day 52: "S1 answer: …" listed after the stations -> hidden under station 1
                     tg['blocks'].append({'t': 'p', 'html': f'<strong>Interpretation:</strong> {ma[2]}'})
@@ -553,7 +605,7 @@ def build(day, docx, keep_order=False):
         if plain:
             pages['data']['sections'] = [s_ for s_ in secs_ if s_['blocks']]
     for s_ in pages.get('data', {}).get('sections', []):
-        m_ = re.match(r'^S(\d+)\s*[—–-]\s*(.+)$', s_['title']) or re.match(r'^Station (\d+)\.\s+(.+)$', s_['title']) or (lambda m: m and (m[0], str('ABCDEFGH'.index(m[1]) + 1), m[2]))(re.match(r'^Station ([A-H])\s*[—–-]\s*(.+)$', s_['title'])) or re.match(r'^Station 0*(\d+)\s*[—–-]\s*(.+)$', s_['title'], re.I) or re.match(r'^D0*(\d+)\s*\|\s*(.+)$', s_['title']) or re.match(r'^\d+\.\s+Station (\d+)\s*[—–-]\s*(.+)$', s_['title'])
+        m_ = re.match(r'^S(\d+)\s*[—–-]\s*(.+)$', s_['title']) or re.match(r'^S(\d+)\.\s+(.+)$', s_['title']) or re.match(r'^Station (\d+)\.\s+(.+)$', s_['title']) or (lambda m: m and (m[0], str('ABCDEFGH'.index(m[1]) + 1), m[2]))(re.match(r'^Station ([A-H])\s*[—–-]\s*(.+)$', s_['title'])) or re.match(r'^Station 0*(\d+)\s*[—–-]\s*(.+)$', s_['title'], re.I) or re.match(r'^D0*(\d+)\s*\|\s*(.+)$', s_['title']) or re.match(r'^\d+\.\s+Station (\d+)\s*[—–-]\s*(.+)$', s_['title'])
         if m_:
             s_['title'] = f'Visual Station {int(m_[1])} — {m_[2]}'
     # extras "reveal_images": {"image2.png": "Visual Station 1"} — a document picture above the stations that labels a

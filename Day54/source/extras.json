@@ -1,0 +1,65 @@
+{
+ "title": "Growth, Development, Nutrition, Genetics & IEM — Revision",
+ "calc_items": [
+  {
+   "title": "Body mass index",
+   "question": "A child weighs 18 kg and is 1.10 m tall. Calculate the BMI.",
+   "working": "BMI = weight ÷ height² = 18 ÷ (1.10 × 1.10) = 18 ÷ 1.21 = 14.9 kg/m²; interpret on a sex- and age-specific BMI chart.",
+   "trap": "A child's BMI has no fixed adult cut-off; plot it on the age- and sex-specific chart.",
+   "parts": [
+    {
+     "answer": 14.9,
+     "unit": "kg/m²"
+    }
+   ]
+  },
+  {
+   "title": "Recurrence risk",
+   "question": "Both parents are heterozygous carriers of an autosomal recessive disorder. Calculate the probability that exactly one of their two children is affected.",
+   "working": "Each child: affected 0.25, unaffected 0.75. Exactly one of two = 2 × 0.25 × 0.75 = 0.375 = 37.5%.",
+   "trap": "Multiply by 2 because either the first or the second child can be the affected one.",
+   "parts": [
+    {
+     "answer": 37.5,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "MUAC in millimetres",
+   "question": "A 22-month-old has a mid-upper arm circumference (MUAC) of 11.2 cm. Express it in mm.",
+   "working": "11.2 × 10 = 112 mm — below the 115 mm severe-wasting threshold for 6–59 months.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 112,
+     "unit": "mm"
+    }
+   ]
+  },
+  {
+   "title": "Height velocity",
+   "question": "Standing height rises from 108 cm to 113.5 cm over 12 months. Calculate the height velocity.",
+   "working": "113.5 − 108 = 5.5 cm over 12 months = 5.5 cm/year.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 5.5,
+     "unit": "cm/year"
+    }
+   ]
+  },
+  {
+   "title": "Unit conversion",
+   "question": "Urine copper is 0.08 mg/day. Express it in µg/day.",
+   "working": "0.08 × 1000 = 80 µg/day.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 80,
+     "unit": "µg/day"
+    }
+   ]
+  }
+ ]
+}

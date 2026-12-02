@@ -1,0 +1,81 @@
+{
+ "title": "Cardiology Revision I — CHD Physiology, Murmurs, ECG/CXR, ASD/VSD/PDA/AVSD",
+ "retests": {
+  "101": {
+   "stage": "R2",
+   "from": "Day 17 Q44 — Krichenko PDA types"
+  }
+ },
+ "added_explanations": {
+  "101": "Krichenko type E is an elongated, oddly shaped duct whose constriction lies away from the anterior edge of the tracheal air column."
+ },
+ "added_why_not": {
+  "101": {
+   "A": "Type A is conical, narrowest at the pulmonary end, with a well-defined aortic ampulla — not elongated.",
+   "B": "Type B is a short, window-like duct whose narrowing is at the aortic end.",
+   "C": "Type C is tubular with no discrete constriction."
+  }
+ },
+ "calc_items": [
+  {
+   "title": "Doppler pressure gradient",
+   "question": "A peak Doppler velocity of 4.5 m/s is recorded across a stenotic valve. Calculate the peak pressure gradient.",
+   "working": "Simplified Bernoulli: ΔP = 4v² = 4 × 4.5² = 4 × 20.25 = 81 mmHg.",
+   "trap": "Square the velocity before multiplying by 4.",
+   "parts": [
+    {
+     "answer": 81,
+     "unit": "mmHg"
+    }
+   ]
+  },
+  {
+   "title": "Pressure difference",
+   "question": "LV systolic pressure is 90 mmHg and RV systolic pressure is 25 mmHg. Calculate the LV–RV pressure difference.",
+   "working": "90 − 25 = 65 mmHg.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 65,
+     "unit": "mmHg"
+    }
+   ]
+  },
+  {
+   "title": "Shunt ratio",
+   "question": "Pulmonary flow is 8 L/min and systemic flow is 4 L/min. Calculate Qp:Qs.",
+   "working": "Qp:Qs = 8 ÷ 4 = 2.0.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 2.0,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Arm–leg pressure gap",
+   "question": "Right-arm systolic pressure is 110 mmHg and leg systolic pressure is 80 mmHg. Calculate the gradient.",
+   "working": "110 − 80 = 30 mmHg; recheck with simultaneous measurements and the clinical context.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 30,
+     "unit": "mmHg"
+    }
+   ]
+  },
+  {
+   "title": "Body surface area",
+   "question": "A child is 110 cm tall and weighs 20 kg. Estimate the body surface area with the Mosteller formula.",
+   "working": "BSA = √(height cm × weight kg ÷ 3600) = √(110 × 20 ÷ 3600) = √0.611 = 0.78 m².",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 0.78,
+     "unit": "m²"
+    }
+   ]
+  }
+ ]
+}

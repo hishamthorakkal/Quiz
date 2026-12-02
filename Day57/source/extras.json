@@ -1,0 +1,65 @@
+{
+ "title": "Neurology Revision I — Seizures, Epilepsy Syndromes, ASMs, Status Epilepticus & EEG",
+ "calc_items": [
+  {
+   "title": "Weight-based rescue dose (arithmetic only)",
+   "question": "A hypothetical verified rescue protocol prescribes 0.1 mg/kg with a maximum of 4 mg. Calculate the arithmetic dose for a 28 kg child.",
+   "working": "0.1 × 28 = 2.8 mg, which is below the 4 mg maximum, so 2.8 mg.",
+   "trap": "Always compare with the stated maximum. This is arithmetic practice, not a prescription — check the active local protocol.",
+   "parts": [
+    {
+     "answer": 2.8,
+     "unit": "mg"
+    }
+   ]
+  },
+  {
+   "title": "Infusion rate",
+   "question": "100 mL of a drug solution must be infused over 20 minutes. Calculate the rate in mL/h.",
+   "working": "Rate = volume ÷ time in hours = 100 ÷ (20 ÷ 60) = 100 ÷ 0.333 = 300 mL/h.",
+   "trap": "Convert minutes to hours first. Not a recommended antiseizure infusion rate.",
+   "parts": [
+    {
+     "answer": 300,
+     "unit": "mL/h"
+    }
+   ]
+  },
+  {
+   "title": "Volume from concentration",
+   "question": "A hypothetical vial contains 200 mg in 4 mL. How many mL provide 150 mg?",
+   "working": "Concentration = 200 ÷ 4 = 50 mg/mL; volume = 150 ÷ 50 = 3 mL.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 3,
+     "unit": "mL"
+    }
+   ]
+  },
+  {
+   "title": "Seizure burden",
+   "question": "In a 6-hour EEG, electrographic seizure activity totals 18 minutes. Calculate the seizure burden as a percentage.",
+   "working": "18 ÷ (6 × 60) × 100 = 18 ÷ 360 × 100 = 5%.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 5,
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "title": "Event rate",
+   "question": "Six absence seizures occur during a 30-minute EEG. Calculate the events per hour.",
+   "working": "6 ÷ 0.5 h = 12 per hour.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 12,
+     "unit": "per hour"
+    }
+   ]
+  }
+ ]
+}

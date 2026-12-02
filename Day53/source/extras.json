@@ -1,0 +1,65 @@
+{
+ "title": "Neonatology Revision II — HIE, Seizures, NEC, PDA/PPHN, Glucose, IEM & ROP",
+ "calc_items": [
+  {
+   "title": "Glucose infusion rate",
+   "question": "A 3 kg infant is on 10% dextrose at 9 mL/h. Calculate the glucose infusion rate (GIR).",
+   "working": "GIR = % dextrose × rate (mL/h) ÷ (6 × weight in kg) = 10 × 9 ÷ (6 × 3) = 90 ÷ 18 = 5.0 mg/kg/min.",
+   "trap": "The document's shortcut (× 0.167 instead of ÷ 6) gives 5.01; both round to 5.0. A numerical estimate is not a bedside prescription.",
+   "parts": [
+    {
+     "answer": 5.0,
+     "unit": "mg/kg/min"
+    }
+   ]
+  },
+  {
+   "title": "Oxygenation index",
+   "question": "A ventilated neonate has MAP 12 cmH2O, FiO2 0.8 and PaO2 60 mmHg. Calculate the oxygenation index (OI).",
+   "working": "OI = MAP × FiO2 × 100 ÷ PaO2 = 12 × 0.8 × 100 ÷ 60 = 16.",
+   "trap": "Use FiO2 as a fraction (0.8) multiplied by 100, or as a percentage (80) without the extra × 100 — not both.",
+   "parts": [
+    {
+     "answer": 16,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Postmenstrual age",
+   "question": "An infant born at 29 weeks' gestation is now 8 weeks old. Calculate the postmenstrual age (PMA).",
+   "working": "PMA = gestational age at birth + chronological age = 29 + 8 = 37 weeks.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 37,
+     "unit": "weeks"
+    }
+   ]
+  },
+  {
+   "title": "Corrected age",
+   "question": "An infant born at 32 weeks' gestation has a chronological age of 16 weeks. Calculate the corrected age.",
+   "working": "Corrected age = chronological age − (40 − gestational age) = 16 − (40 − 32) = 8 weeks.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 8,
+     "unit": "weeks"
+    }
+   ]
+  },
+  {
+   "title": "Parenteral protein",
+   "question": "A 1.4 kg infant receives parenteral protein at 4 g/kg/day. Calculate the total protein per day.",
+   "working": "1.4 × 4 = 5.6 g/day.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 5.6,
+     "unit": "g/day"
+    }
+   ]
+  }
+ ]
+}

@@ -340,6 +340,35 @@ def parse_calc(sections):
 LEVELS = {'basic', 'clinical', 'conceptual', 'high', 'integrated', 'applied', 'advanced', 'recall', 'application', 'analysis', 'retest'}
 
 
+def strip_option(q, letter, s, fixed, label):
+    """Drop a repeated option text (and an optional label such as "Reason:") from the start of an explanation line."""
+    s = s.strip()
+    opt = q['options'][int('ABCD'.index(letter))] if len(q['options']) == 4 else ''
+    if opt and s.startswith(opt):
+        s = s[len(opt):].lstrip('.:— ').strip()
+    elif opt:
+        fixed.append(f"Q{q['num']}: explanation wording differs from option {letter}")
+    if label:
+        s = re.sub(r'^(?:' + label + r')\s*', '', s)
+    return s
+
+
+def v14_reasons(q, s, problems):
+    """V14 rebuilt editions: "A: KEY | B: reason | C: reason | D: reason" (the keyed letter says KEY or is absent)."""
+    for seg in re.split(r'\s*\|\s*(?=[A-D]: )', s.strip()):
+        ms = re.match(r'^([A-D]):\s*(.+)$', seg.strip())
+        if not ms:
+            continue
+        if ms[1] == q['ans']:
+            if ms[2].strip() != 'KEY':
+                problems.append(f"Q{q['num']}: reason given for the keyed option {ms[1]}")
+            continue
+        if ms[2].strip() == 'KEY':
+            problems.append(f"Q{q['num']}: audit marks {ms[1]} as KEY, key {q['ans']}")
+            continue
+        q['why_not'][ms[1]] = ms[2].strip()
+
+
 def parse_inline_v5(doc, parts):
     """Days 36–41 (Nov 2026 "Examiner REVIEW EDITION" family). Returns (qs, problems, stats) or None.
 
@@ -353,19 +382,22 @@ def parse_inline_v5(doc, parts):
     Generic distractor lines ("Distractor audit:", "Option audit:", "Distractor review:", "Other options: …") are dropped.
     """
     paras = [(h, el) for h, els in parts for el in els if el.tag == W + 'p']
-    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|D\d+-Q\d+:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$)')   # Days 44–52 variants
+    keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|D\d+-Q\d+:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$'
+                       r'|D\d+-Q\d+\s*\|\s*Provisional key [A-D]:|D\d+-Q\d+\s+\|\s+Answer [A-D]:)')   # Days 44–52 variants; Day 56 "D56-Q001 | Provisional key D: …"; Day 58 "D58-Q001  |  Answer D: …"
     if not any(keyrx.match(text(el)) for _, el in paras):
         return None
     qs, by, problems, fixed = [], {}, [], []
     cur, tgt, part = None, None, None
     nbase = 0
+    table_key = {}
     for h, el in paras:
         t = text(el)
         if h is not part:
             part, cur, tgt = h, None, None
         m = (re.match(r'^Q(\d+)\s+\[(D\d+-[QR]\d+)\]\s+(\S.+)$', t) or re.match(r'^Q(\d+)\s+\[([^\]]+)\]\s+(\S.+)$', t)
-             or re.match(r'^D\d+-[QP](\d+)\s+\[([^\]]+)\]\s+(\S.+)$', t))
-        rt = re.match(r'^RT(\d+)\s+\[ERR-D(\d+)-Q(\d+)\]\s+(?![—–-]\s*KEY\b)(\S.+)$', t)
+             or re.match(r'^D\d+R?-[QP](\d+)\s+\[([^\]]+)\]\s+(\S.+)$', t))     # Day 55 "D55R-Q001 [Topic] stem"
+        rt = (re.match(r'^RT(\d+)\s+\[ERR-D(\d+)-Q(\d+)\]\s+(?![—–-]\s*KEY\b)(\S.+)$', t)
+              or re.match(r'^D\d+R-R(\d+)\s+\[ERR-D(\d+)-Q(\d+)\]\s+(\S.+)$', t))           # Day 55 "D55R-R01 [ERR-D17-Q44] stem"
         # Day 52: heading "RET-D52-01 | source ERR-D5-Q34 | DOPE / equipment failure", stem in the next paragraph
         r52 = re.match(r'^RET-D\d+-(\d+)\s*\|\s*source\s+(?:ERR|CALC)-D(\d+)-([QC])(\d+)\s*\|\s*(.+)$', t)
         if r52:
@@ -377,13 +409,13 @@ def parse_inline_v5(doc, parts):
         if m or rt:
             if m:
                 tag = m[2].strip()      # Day 44 "[PID | High-difficulty]": a level may follow the topic after "|"
-                lev = next(('High' if x.lower() == 'high-difficulty' else x for x in (p_.strip() for p_ in tag.split('|'))
+                lev = next(('High' if x.lower() == 'high-difficulty' else x for x in (p_.strip() for p_ in re.split(r'[|;]', tag))   # Day 58 "[CP; High-difficulty]"
                             if x.lower() in LEVELS or x.lower() == 'high-difficulty'), '')
-                cur = {'num': int(m[1]), 'level': lev, 'question': m[3].strip(), 'options': [], 'ans': None, 'core': '', 'why_not': {}}
+                cur = {'num': int(m[1]), 'level': lev, 'question': m[3].strip(), 'options': [], 'ans': None, 'core': '', 'why_not': {}, 'pearl': ''}
                 nbase = max(nbase, cur['num'])
             else:
                 cur = {'num': nbase + int(rt[1]), 'level': '', 'question': rt[4].strip(), 'options': [], 'ans': None, 'core': '',
-                       'why_not': {}, 'retest_from': rt_src, 'rt': int(rt[1])}
+                       'why_not': {}, 'pearl': '', 'retest_from': rt_src, 'rt': int(rt[1])}
             if cur['num'] in by:
                 problems.append(f"Q{cur['num']}: numbered twice")
             by[cur['num']] = cur
@@ -398,6 +430,26 @@ def parse_inline_v5(doc, parts):
             if 'ABCD'[len(cur['options'])] != mo[1]:
                 problems.append(f"Q{cur['num']}: option {mo[1]} out of order")
             cur['options'].append(mo[2].strip())
+            continue
+        # Day 56 key table "D56-Q001 D  D56-Q002 B  …" (cross-checked below) and explanation list
+        # "D56-Q001 | Provisional key D: <option>. Clinical reasoning (V14 rebuilt): core" + "A not selected — <option>. reason" lines
+        if re.match(r'^(?:D\d+-Q\d+ [A-D]\s+)+D\d+-Q\d+ [A-D]$', t) or re.match(r'^(?:Q\d+ [A-D]\s+)+Q\d+ [A-D]$', t):   # Day 57 "Q001 A  Q002 C …"
+            for n_, a_ in re.findall(r'(?:D\d+-)?Q(\d+) ([A-D])', t):
+                table_key[int(n_)] = a_
+            continue
+        mk = re.match(r'^D\d+-Q(\d+)\s*\|\s*Provisional key ([A-D]):\s*(.+)$', t)
+        if mk:
+            q_ = by.get(int(mk[1]))
+            if not q_:
+                problems.append(f'explanation for unknown Q{mk[1]}')
+                continue
+            q_['ans'] = mk[2]
+            head, *nots = re.split(r'(?=[A-D] not selected — )', mk[3])
+            q_['core'] = strip_option(q_, mk[2], head, fixed, r'Clinical reasoning(?: \([^)]*\))?:')
+            for seg in nots:
+                ms = re.match(r'^([A-D]) not selected — (.+)$', seg.strip())
+                if ms and ms[1] != mk[2]:
+                    q_['why_not'][ms[1]] = strip_option(q_, ms[1], ms[2], fixed, '')
             continue
         # Day 36 key part: "Q001  D33-Q57  |  Clinical  |  KEY A" / "RT01 [ERR-D17-Q44] — KEY B. core"
         mk = re.match(r'^Q(\d+)\s+D\d+-[QR]\d+\s*\|\s*([^|]+?)\s*\|\s*KEY ([A-D])\s*$', t)
@@ -424,6 +476,16 @@ def parse_inline_v5(doc, parts):
             elif opt:
                 fixed.append(f"Q{tgt['num']}: key-part option wording differs from option {mk[2]}")
             tgt['core'] = rest
+            continue
+        mk = re.match(r'^D\d+-Q(\d+)\s+\|\s+Answer ([A-D]):\s*(.+)$', t)
+        if mk:     # Day 58 V2: "D58-Q001  |  Answer D: <option>" + "Correct reasoning:", "B — <option>: reason", "Exam pearl:"
+            tgt = by.get(int(mk[1]))
+            if not tgt:
+                problems.append(f'key for unknown Q{mk[1]}')
+                continue
+            tgt['ans'] = mk[2]
+            if strip_option(tgt, mk[2], mk[3], fixed, ''):
+                fixed.append(f"Q{tgt['num']}: explanation heading differs from option {mk[2]}")
             continue
         mk = re.match(r'^RT(\d+)\s*\[ERR-D\d+-Q\d+\]\s*[—–-]\s*KEY ([A-D])\.\s*(.+)$', t)
         if mk:
@@ -476,6 +538,36 @@ def parse_inline_v5(doc, parts):
             core = re.split(r'\s*(?:COMPETING OPTIONS\b|Second-best alternatives:)', core)[0].strip()   # Days 44, 50 audit tails
             core = re.sub(r'^Rationale:\s*', '', core)                                                  # Day 47
             tgt['core'] = re.sub(r'\s*Four-option second-best audit[^.]*pending\.?\s*$', '', core).strip()
+            if tgt.get('rt'):    # Day 55 retest "Key D: core. Current retest status PENDING learner attempt."
+                tgt['core'] = re.sub(r'\s*Current retest status[^.]*\.?$', '', tgt['core']).strip()
+            # Days 53–55 V14 rebuilt editions: "<option>. Reason: core" (53), "<option>. Clinical rationale / option audit
+            # (V14 rebuilt): core Distractors — B: reason | C: …" (54), "<option>: core Distractors (V14 rebuilt) — A: …" (55)
+            v14 = re.match(r'^(.*?)\s+Distractors(?: \(V14 rebuilt\))? — ((?:[A-D]: .*))$', tgt['core'])
+            opt = tgt['options'][int('ABCD'.index(mk[1]))] if len(tgt['options']) == 4 else ''
+            if v14 or (opt and re.match(re.escape(opt) + r'\.\s+Reason:\s', tgt['core'])):
+                body = v14[1] if v14 else tgt['core']
+                tgt['core'] = strip_option(tgt, mk[1], body, fixed, r'Reason:|Clinical rationale / option audit \(V14 rebuilt\):')
+                if v14:
+                    v14_reasons(tgt, v14[2], problems)
+            continue
+        mk = re.match(r'^(?:Decisive|Correct) reasoning:\s*(.+)$', t)
+        if mk:          # Days 57/58 V2: core reasoning under the "D57-Q001: C — <option>" / "D58-Q001  |  Answer D: <option>" heading
+            tgt['core'] = mk[1].strip()
+            continue
+        mk = re.match(r'^([A-D]) is inferior:\s*“(.+?)”\s*[—–]\s*(.+)$', t) or re.match(r'^([A-D]) — (.+?): (.+)$', t)
+        if mk and len(tgt['options']) == 4 and mk[2] == tgt['options']['ABCD'.index(mk[1])]:
+            if mk[1] == tgt['ans']:      # Day 57 "B is inferior: “<option>” — reason"; Day 58 "B — <option>: reason"
+                problems.append(f"Q{tgt['num']}: a why-not reason is given for the keyed option {mk[1]}")
+            else:
+                tgt['why_not'][mk[1]] = mk[3].strip()
+            continue
+        mk = re.match(r'^Exam pearl:\s*(.+)$', t)
+        if mk and tgt.get('ans'):        # Days 57/58 V2 explanation pearl
+            tgt['pearl'] = mk[1].strip()
+            continue
+        mk = re.match(r'^(?:Distractor audit|Focused option-by-option critique) \(V14 rebuilt[^)]*\):\s*(.+)$', t)
+        if mk:          # Day 53 V14: "Distractor audit (V14 rebuilt): A: KEY | B: reason | C: reason | D: reason"
+            v14_reasons(tgt, mk[1], problems)
             continue
         mk = re.match(r'^([A-D]) audit:\s*(.+)$', t)
         if mk:          # Day 40: one line per option; the keyed one starts "Correct:"
@@ -487,6 +579,12 @@ def parse_inline_v5(doc, parts):
             continue
         if re.match(r'^(Distractor audit|Option audit|Distractor review|Original source|Notebook status before)\b', t):
             continue
+    for n_, a_ in table_key.items():     # Day 56 separate key table vs explanation list
+        q_ = by.get(n_)
+        if not q_:
+            problems.append(f'key table: unknown Q{n_}')
+        elif q_['ans'] != a_:
+            problems.append(f"Q{n_}: key table {a_} != explanation key {q_['ans']}")
     out = []
     for q in sorted(qs, key=lambda q: q['num']):
         n = q['num']
@@ -502,7 +600,7 @@ def parse_inline_v5(doc, parts):
         if q['ans'] in q['why_not']:
             problems.append(f'Q{n}: a why-not reason is given for the keyed option')
         item = {'num': n, 'level': q['level'], 'question': q['question'], 'options': q['options'], 'answer': a, 'core': q['core'],
-                'why_not': {'ABCD'.index(k): v for k, v in q['why_not'].items()}, 'pearl': ''}
+                'why_not': {'ABCD'.index(k): v for k, v in q['why_not'].items()}, 'pearl': q.get('pearl', '')}
         if 'rt' in q:
             item['retest'] = {'stage': 'R1', 'from': q['retest_from']}
         item['explanation'] = compose_explanation(item)

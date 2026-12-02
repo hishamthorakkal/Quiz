@@ -1,0 +1,65 @@
+{
+ "title": "Neurology Revision II — CP, Neuromuscular, CNS Infections, Neurocutaneous & Raised ICP",
+ "calc_items": [
+  {
+   "title": "CSF:blood glucose ratio",
+   "question": "CSF glucose is 27 mg/dL and near-simultaneous blood glucose is 108 mg/dL. Calculate the CSF:blood glucose ratio.",
+   "working": "27 ÷ 108 = 0.25 — reduced.",
+   "trap": "Use a near-simultaneous blood sample; interpret with the cell count, protein and treatment history.",
+   "parts": [
+    {
+     "answer": 0.25,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Paediatric GCS",
+   "question": "Eye opening to pain = 2, incomprehensible words = 3, localises pain = 5. Calculate the GCS.",
+   "working": "2 + 3 + 5 = 10 out of 15.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 10,
+     "unit": "/15"
+    }
+   ]
+  },
+  {
+   "title": "Weight-based amount (arithmetic only)",
+   "question": "A medication is ordered at 0.2 mg/kg for a hypothetical 18 kg child. Calculate the amount.",
+   "working": "0.2 × 18 = 3.6 mg.",
+   "trap": "Illustration only: drug, route and maximum dose are not given and are not clinically cleared.",
+   "parts": [
+    {
+     "answer": 3.6,
+     "unit": "mg"
+    }
+   ]
+  },
+  {
+   "title": "CSF:blood glucose ratio (2)",
+   "question": "CSF glucose is 44 mg/dL and simultaneous serum glucose is 88 mg/dL. Calculate the ratio.",
+   "working": "44 ÷ 88 = 0.50 — borderline in context, not diagnostic on its own.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 0.5,
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "title": "Cerebral perfusion pressure",
+   "question": "Mean arterial pressure is 75 mmHg and measured ICP is 21 mmHg. Calculate the CPP.",
+   "working": "CPP = MAP − ICP = 75 − 21 = 54 mmHg; age-specific targets need specialist interpretation.",
+   "trap": "",
+   "parts": [
+    {
+     "answer": 54,
+     "unit": "mmHg"
+    }
+   ]
+  }
+ ]
+}
