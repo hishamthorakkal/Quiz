@@ -46,7 +46,7 @@ def build(mock_id, docx, title=None):
         Q.append({'num': q['num'], 'pos': q['num'], 'section': q['section'], 'topic': q.get('topic', ''),
                   'question': q['question'], 'options': q['options'], 'answer': q['answer'],
                   'explanation': expl, 'pearl': q.get('pearl', ''),
-                  'note': f"From Day {q['day']} · {q.get('level', '')}" if q.get('day') else ''})
+                  'note': f"From Day {q['day']}" + (f" · {q['level']}" if q.get('level') else '') if q.get('day') else ''})
     if missing and added:
         raise SystemExit('extras why_not missing for: ' + ', '.join(missing))
     secs = sorted({q['section'] for q in Q})
@@ -64,7 +64,8 @@ def build(mock_id, docx, title=None):
     open(f'{D}/exam.html', 'w', encoding='utf-8', newline='\n').write(page)
     # landing / instructions page: the document's status lines are shown as written
     pre_lines = [mp.dp.text(p) for p in meta['pre'] if p.tag == mp.dp.W + 'p' and mp.dp.text(p)]
-    intro = next((els for h, els in meta['parts'] if not re.match(r'^(SECTION|ANSWER KEY|DETAILED)', h)), [])
+    intro = next((els for h, els in meta['parts'] if re.search(r'exam mechanics', h, re.I)), None) or \
+        next((els for h, els in meta['parts'] if not re.match(r'^(SECTION|ANSWER KEY|DETAILED)', h)), [])   # Days 62–65: "Five-hour delivery and exam mechanics"
     notes = [mp.dp.text(p) for p in intro if p.tag == mp.dp.W + 'p' and mp.dp.text(p)][:5]
     topics = {}
     for q in Q:

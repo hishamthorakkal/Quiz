@@ -383,7 +383,7 @@ def parse_inline_v5(doc, parts):
     """
     paras = [(h, el) for h, els in parts for el in els if el.tag == W + 'p']
     keyrx = re.compile(r'^(?:Key:\s*[A-D]\s*[—–|-]|(?i:provisional (?:key|answer)):?\s*[A-D]\s*[.:—–-]|Answer:\s*[A-D]\s*[—–]|D\d+-Q\d+:\s*[A-D]\s*[—–]|Q\d+\s+D\d+-[QR]\d+\s*\|.*\|\s*KEY [A-D]\s*$'
-                       r'|D\d+-Q\d+\s*\|\s*Provisional key [A-D]:|D\d+-Q\d+\s+\|\s+Answer [A-D]:)')   # Days 44–52 variants; Day 56 "D56-Q001 | Provisional key D: …"; Day 58 "D58-Q001  |  Answer D: …"
+                       r'|D\d+-Q\d+\s*\|\s*Provisional key [A-D]:|D\d+-Q\d+\s+\|\s+Answer [A-D]:|Best answer:\s*[A-D]\s*[—–])')   # Days 44–52 variants; Day 56 "D56-Q001 | Provisional key D: …"; Day 58 "D58-Q001  |  Answer D: …"; Days 59–65 "Best answer: C — …"
     if not any(keyrx.match(text(el)) for _, el in paras):
         return None
     qs, by, problems, fixed = [], {}, [], []
@@ -408,10 +408,13 @@ def parse_inline_v5(doc, parts):
             rt_src = rt and f'Day {rt[2]} Q{rt[3]}'
         if m or rt:
             if m:
-                tag = m[2].strip()      # Day 44 "[PID | High-difficulty]": a level may follow the topic after "|"
+                tag, q_ = m[2].strip(), m[3].strip()      # Day 44 "[PID | High-difficulty]": a level may follow the topic after "|"
+                mt = re.match(r'^(?:NEW-)?D\d+-[QR]\d+$', tag) and re.match(r'^\[([^\]]*)\]\s+(\S.+)$', q_)
+                if mt:                  # Days 60–61 "Q001 [D35-Q075]  [KD | Discriminator] stem": topic/level tag after the source ID
+                    tag, q_ = mt[1].strip(), mt[2]
                 lev = next(('High' if x.lower() == 'high-difficulty' else x for x in (p_.strip() for p_ in re.split(r'[|;]', tag))   # Day 58 "[CP; High-difficulty]"
                             if x.lower() in LEVELS or x.lower() == 'high-difficulty'), '')
-                cur = {'num': int(m[1]), 'level': lev, 'question': m[3].strip(), 'options': [], 'ans': None, 'core': '', 'why_not': {}, 'pearl': ''}
+                cur = {'num': int(m[1]), 'level': lev, 'question': q_, 'options': [], 'ans': None, 'core': '', 'why_not': {}, 'pearl': ''}
                 nbase = max(nbase, cur['num'])
             else:
                 cur = {'num': nbase + int(rt[1]), 'level': '', 'question': rt[4].strip(), 'options': [], 'ans': None, 'core': '',
@@ -436,6 +439,18 @@ def parse_inline_v5(doc, parts):
         if re.match(r'^(?:D\d+-Q\d+ [A-D]\s+)+D\d+-Q\d+ [A-D]$', t) or re.match(r'^(?:Q\d+ [A-D]\s+)+Q\d+ [A-D]$', t):   # Day 57 "Q001 A  Q002 C …"
             for n_, a_ in re.findall(r'(?:D\d+-)?Q(\d+) ([A-D])', t):
                 table_key[int(n_)] = a_
+            continue
+        if re.match(r'^(?:\d{3}:[A-D]\s+)*\d{3}:[A-D]$', t):     # Days 59–65 key grid "001:C    002:D …"
+            for n_, a_ in re.findall(r'(\d{3}):([A-D])', t):
+                table_key[int(n_)] = a_
+            continue
+        mk = re.match(r'^Q(\d+)\s+•\s+\S+\s+•\s+key ([A-D])$', t)
+        if mk:     # Days 59–65 V2 explanation heading "Q001 • D31-Q069 • key D"; "Best answer:", "B — not best: …", "Exam pearl:" follow
+            tgt = by.get(int(mk[1]))
+            if not tgt:
+                problems.append(f'explanation for unknown Q{mk[1]}')
+                continue
+            tgt['ans'] = mk[2]
             continue
         mk = re.match(r'^D\d+-Q(\d+)\s*\|\s*Provisional key ([A-D]):\s*(.+)$', t)
         if mk:
@@ -549,6 +564,23 @@ def parse_inline_v5(doc, parts):
                 tgt['core'] = strip_option(tgt, mk[1], body, fixed, r'Reason:|Clinical rationale / option audit \(V14 rebuilt\):')
                 if v14:
                     v14_reasons(tgt, v14[2], problems)
+            continue
+        mk = re.match(r'^Best answer:\s*([A-D])\s*[—–]\s*(.+)$', t)
+        if mk:          # Days 59–65 V2: "Best answer: C — <option>. core"
+            if mk[1] != tgt.get('ans'):
+                problems.append(f"Q{tgt['num']}: best answer {mk[1]} != heading key {tgt.get('ans')}")
+            tgt['ans'] = mk[1]
+            tgt['core'] = strip_option(tgt, mk[1], mk[2], fixed, '')
+            continue
+        mk = re.match(r'^([A-D]) — (correct|not best): (.+)$', t)
+        if mk:          # Days 59–65 V2: "C — correct: <option>." / "A — not best: <option>. reason"
+            if mk[2] == 'correct':
+                if mk[1] != tgt.get('ans'):
+                    problems.append(f"Q{tgt['num']}: option marked correct {mk[1]} != key {tgt.get('ans')}")
+            elif mk[1] == tgt.get('ans'):
+                problems.append(f"Q{tgt['num']}: a why-not reason is given for the keyed option {mk[1]}")
+            else:
+                tgt['why_not'][mk[1]] = strip_option(tgt, mk[1], mk[3], fixed, '')
             continue
         mk = re.match(r'^(?:Decisive|Correct) reasoning:\s*(.+)$', t)
         if mk:          # Days 57/58 V2: core reasoning under the "D57-Q001: C — <option>" / "D58-Q001  |  Answer D: <option>" heading

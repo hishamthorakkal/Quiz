@@ -1,0 +1,66 @@
+{
+ "title": "Multisystem Rapid Revision — Endocrine, Immunology/Rheumatology, Infectious Diseases, Respiratory & PICU",
+ "calc_items": [
+  {
+   "title": "Serum anion gap",
+   "question": "Na 140, Cl 110 and HCO3 16 mmol/L. Calculate the serum anion gap (without potassium).",
+   "working": "140 − (110 + 16) = 14 mmol/L.",
+   "trap": "Correct for low albumin before calling a gap normal.",
+   "parts": [
+    {
+     "answer": 14,
+     "unit": "mmol/L"
+    }
+   ]
+  },
+  {
+   "title": "Winter's formula",
+   "question": "A child with metabolic acidosis has HCO3 12 mmol/L. Calculate the expected PCO2 by Winter’s formula (central value).",
+   "working": "1.5 × 12 + 8 = 26 mmHg (range 24–28 mmHg).",
+   "trap": "A measured PCO2 outside 24–28 mmHg means a second respiratory disorder.",
+   "tol": 2,
+   "parts": [
+    {
+     "answer": 26,
+     "unit": "mmHg"
+    }
+   ]
+  },
+  {
+   "title": "Urine anion gap",
+   "question": "Urine Na 28, K 24 and Cl 65 mmol/L. Calculate the urine anion gap.",
+   "working": "28 + 24 − 65 = −13 mmol/L — negative, implying adequate NH4+ excretion.",
+   "trap": "A negative gap points to gut bicarbonate loss; a positive gap in NAGMA suggests distal RTA.",
+   "parts": [
+    {
+     "answer": -13,
+     "unit": "mmol/L"
+    }
+   ]
+  },
+  {
+   "title": "Holliday–Segar maintenance fluid",
+   "question": "Calculate the daily maintenance fluid volume for an 18 kg child (Holliday–Segar).",
+   "working": "100 × 10 + 50 × 8 = 1000 + 400 = 1400 mL/day.",
+   "trap": "This is maintenance, not a shock bolus or deficit replacement.",
+   "parts": [
+    {
+     "answer": 1400,
+     "unit": "mL/day"
+    }
+   ]
+  },
+  {
+   "title": "Percentage change",
+   "question": "A value rises from 35 to 42. Calculate the percentage change.",
+   "working": "(42 − 35) / 35 × 100 = 20%.",
+   "trap": "Divide by the starting value, not the final one.",
+   "parts": [
+    {
+     "answer": 20,
+     "unit": "%"
+    }
+   ]
+  }
+ ]
+}

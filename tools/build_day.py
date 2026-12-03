@@ -36,6 +36,11 @@ def nice(title):
 
 # h1 text -> (page id, kind, group, title)
 RULES = [
+    (r'^release decision and editorial provenance$|^five-hour delivery and exam mechanics$', 'overview'),   # Days 59–61 V2
+    (r'^clinical source register — what was checked$|^part f — complete v4 ledger$|^five stages • six controls • ten acceptance gates$'
+     r'|^v2 distractor rebuild and blind-solve record', 'references'),
+    (r'^part [abc] — (?:\d+ four-option examiner questions|provisional answer key|examiner reasoning and four-option assessment)$', 'mcq'),
+    (r'^part d — applied clinical review and numerical checks$', 'examD'), (r'^part e — high-yield consolidation$', 'examE'),
     # Days 57–58 (2 Dec 2026, "Neurology Examiner V2 DISTRACTORS REBUILT" editions)
     (r'^locked scope and examiner blueprint$|^executive examiner blueprint$|^five-hour study pathway$', 'overview'),
     (r'^part i — original 100-question examiner paper$|^part iii — question-by-question teaching explanations$'
@@ -289,6 +294,62 @@ def build(day, docx, keep_order=False):
         if kind == 'stationanswers':          # "Station N: answer" lines -> hidden interpretation of station N
             station_answers = secs
             total_blocks += sum(len(s['blocks']) for s in secs)
+            continue
+        if kind in ('examD', 'examE'):
+            # Days 59–61 V2: one part holds several page types as numbered paragraphs.
+            # D: "Clinical oral-viva station N: stem Examiner target — answer. Source: …" -> Clinical Cases;
+            #    "Data interpretation prompt N: … (stem); expected answer: X. No actual image supplied." -> Data Interpretation;
+            #    "Calculation N: …" -> the Calculation Drill (extras calc_items), not a study page.
+            # E: "Active recall N: stem Answer: X." -> Active Recall cards; "Rapid pearl N: …" -> Rapid Revision;
+            #    "Exam trap N: …" -> Pearls & Traps; "Algorithm (review): …" -> Tables & Algorithms.
+            got = {}
+            for s_ in secs:
+                for b in s_['blocks']:
+                    t_ = html.unescape(re.sub(r'<[^>]+>', '', b.get('html', ''))) if b['t'] == 'p' else ''
+                    m_ = re.match(r'^Clinical oral-viva station (\d+): (.+?) Examiner target — (.+?)\. (Source: .+)$', t_)
+                    if m_:
+                        got.setdefault('cases', []).append({'title': f'Case {m_[1]}', 'blocks': [
+                            {'t': 'p', 'html': html.escape(m_[2])},
+                            {'t': 'p', 'html': f'<strong>Answer:</strong> {html.escape(m_[3])}. <em>{html.escape(m_[4])}</em>'}]})
+                        continue
+                    m_ = re.match(r'^Data interpretation prompt (\d+): Identify the decisive diagnostic measurement or finding in (\S+) \((.+)\); '
+                                  r'expected answer: (.+?)\.? No actual image supplied\.$', t_)
+                    if m_:
+                        got.setdefault('data', []).append({'title': f'Practice Station {m_[1]} — {m_[2]}', 'blocks': [
+                            {'t': 'p', 'html': 'Identify the decisive finding: ' + html.escape(m_[3])},
+                            {'t': 'p', 'html': f'<strong>Interpretation:</strong> {html.escape(m_[4])}.'}]})
+                        continue
+                    if re.match(r'^Calculation \d+: ', t_):
+                        continue
+                    m_ = re.match(r'^Active recall \d+: (.+?) Answer: (.+)$', t_)
+                    if m_:
+                        got.setdefault('recall', []).append(f'{html.escape(m_[1])}<br>Answer: {html.escape(m_[2])}')
+                        continue
+                    m_ = re.match(r'^Rapid pearl \d+: (.+)$', t_)
+                    if m_:
+                        got.setdefault('revision', []).append(html.escape(m_[1]))
+                        continue
+                    m_ = re.match(r'^Exam trap \d+: (.+)$', t_)
+                    if m_:
+                        got.setdefault('pearls', []).append(html.escape(m_[1]))
+                        continue
+                    m_ = re.match(r'^Algorithm \(review\): (.+)$', t_)
+                    if m_:
+                        got.setdefault('tables', []).append(html.escape(m_[1]))
+                        continue
+                    if b['t'] != 'p' or t_.strip():
+                        raise SystemExit(f'{h1}: unrecognised paragraph {t_[:70]}')
+            for pid_, v_ in got.items():
+                pg_ = pages.setdefault(pid_, {'id': pid_, 'title': PAGES[pid_][0], 'group': PAGES[pid_][1], 'kind': PAGES[pid_][2], 'sections': []})
+                if pid_ in ('cases', 'data'):
+                    pg_['sections'] += v_
+                    total_blocks += sum(len(x['blocks']) for x in v_)
+                    continue
+                title_ = {'recall': f'Active recall ({len(v_)})', 'revision': f'Rapid revision pearls ({len(v_)})',
+                          'pearls': f'Examination traps ({len(v_)})', 'tables': 'Review algorithms'}[pid_]
+                pg_['sections'].append({'title': '' if pid_ == 'recall' else title_, 'h1': title_,
+                                        'blocks': [{'t': 'list', 'ordered': pid_ != 'tables', 'items': v_}]})
+                total_blocks += 1
             continue
         if kind == 'calc':                 # numeric drill -> its own page under Quizzes (calc.html), not a study page
             calc = dp.parse_calc(secs)
